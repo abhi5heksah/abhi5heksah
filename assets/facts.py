@@ -305,4 +305,56 @@ IMPACT = [
 
 EARLIER = []
 
+# Verified commit & scale telemetry for private/org repositories (from oct-dec.txt)
+PRIVATE_ACTIVITY = [
+    dict(
+        name="Ek Jyot Monorepo",
+        scope="NERDITIA",
+        commits=89,
+        period="Oct 29 – Dec 7, 2026",
+        scale="28 modules · 61 tests · MinIO S3 · PayU Wallet",
+        accent="blue",
+    ),
+    dict(
+        name="Safar-e-90s (safar)",
+        scope="PERSONAL",
+        commits=52,
+        period="Nov 24 – Dec 2, 2026",
+        scale="React 19.3 · Vite 8 · Web Audio · 792 tracks",
+        accent="yellow",
+    ),
+    dict(
+        name="ArogyaDesk",
+        scope="PERSONAL",
+        commits=45,
+        period="Nov 26 – Dec 4, 2026",
+        scale="18 NestJS modules · 217 Jest + Playwright · WebRTC",
+        accent="green",
+    ),
+    dict(
+        name="abhisheksah_wise",
+        scope="PERSONAL",
+        commits=43,
+        period="Updated Nov 2026",
+        scale="Next.js 16.3 · React Three Fiber · Groq AI",
+        accent="purple",
+    ),
+    dict(
+        name="DailyEarn",
+        scope="NERDITIA",
+        commits=33,
+        period="Oct 21 – Nov 6, 2026",
+        scale="AES-256-GCM AAD · Blind Index · Tesseract OCR",
+        accent="orange",
+    ),
+    dict(
+        name="Ek Jyot Mobile",
+        scope="NERDITIA",
+        commits=20,
+        period="Dec 3 – Dec 7, 2026",
+        scale="Expo SDK 58 · RN 0.88 · 42 screens · Push + GPS",
+        accent="cyan",
+    ),
+]
+
 CAREER_LINE = "Full Stack & React Native Developer @ Nerditia (Noida) · B.Tech CS, 2020–24"

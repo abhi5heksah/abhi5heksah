@@ -741,7 +741,7 @@ def squarify(sizes, x, y, dx, dy):
 
 
 def langmix(p, d):
-    W, H = 850, 346
+    W, H = 850, 368
     idn = "l"
     lb = d["lang_bytes"] or {
         "TypeScript": 226853, "Python": 68509, "CSS": 12089,
@@ -752,9 +752,9 @@ def langmix(p, d):
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "09", "CODEBASE COMPOSITION",
-                  "every byte across active public repositories, area-proportional · computed live from the API",
+                  "public repositories via live GitHub API (private TypeScript/RN repos tracked in Private Activity)",
                   "cyan", live=True))
-    tx, ty, tw, th = 24, 86, W - 48, 214
+    tx, ty, tw, th = 24, 86, W - 48, 210
     area = tw * th
     rects = squarify([v / total * area for _, v in items], tx, ty, tw, th)
     # tile fills first, then a unified ink border grid on top for clean shared edges
@@ -784,7 +784,7 @@ def langmix(p, d):
                           weight=800, font=MONO, anchor="middle", p=p))
     s.append(rect(tx, ty, tw, th, fill="none", rx=2, stroke="ink", sw=3.5, p=p))
     # Compact legend strip so small treemap slices are always readable
-    lx, ly = 24, 322
+    lx, ly = 24, 318
     for lang, v in items[:7]:
         pct = v / total * 100
         lbl = f"{lang} {pct:.1f}%"
@@ -794,6 +794,9 @@ def langmix(p, d):
         s.append(rect(lx, ly - 10, 11, 11, fill=c, rx=2, stroke="ink", sw=1.5, p=p))
         s.append(text(lx + 16, ly, lbl, size=10, fill="muted", weight=700, font=MONO, p=p))
         lx += len(lbl) * 6.4 + 28
+    s.append(text(24, 348,
+                  "NOTE: Private & Nerditia systems (282 commits · TypeScript / React Native / PostgreSQL) are omitted by GitHub's public API.",
+                  size=9.5, fill="faint", weight=700, font=MONO, p=p))
     s.append("</svg>")
     return "".join(s)
 
@@ -1274,10 +1277,85 @@ def research(p, d):
 
 
 # ---------------------------------------------------------------------------
+# Instrument — Verified Private & Org Repository Activity (Recruiter View)
+# ---------------------------------------------------------------------------
+def private_activity(p, d):
+    rows = facts.PRIVATE_ACTIVITY
+    W = 850
+    row_h = 46
+    H = 148 + len(rows) * row_h + 26
+    idn = "v"
+    total_commits = sum(r["commits"] for r in rows)
+    max_commits = max((r["commits"] for r in rows), default=1) or 1
+
+    s = [frame(W, H, p, idn)]
+    s.append(corner_marks(W, H, p))
+    s.append(head(p, W, "04B", "PRIVATE & ORG REPOSITORY ACTIVITY",
+                  "verified production commits & scope across private systems (source stays private; metrics & impact verified)",
+                  "purple"))
+
+    chips = [
+        (f"{total_commits}", "VERIFIED COMMITS", "purple"),
+        ("239+", "OCT–DEC 2026", "sig"),
+        (f"{len(rows)}", "PRIVATE SYSTEMS", "cyan"),
+    ]
+    cx = 24
+    for val, lab, c in chips:
+        label = f"{val} {lab}"
+        cw = len(label) * 7.2 + 26
+        s.append(rect(cx + 4, 82 + 4, cw, 24, fill="ink", rx=3, p=p))
+        s.append(rect(cx, 82, cw, 24, fill="card", rx=3, stroke="ink", sw=2, p=p))
+        s.append(text(cx + 13, 98, val, size=12, fill=c, weight=800, font=MONO, p=p))
+        s.append(text(cx + 13 + len(val) * 8 + 6, 98, lab, size=10, fill="muted",
+                      weight=700, font=MONO, p=p))
+        cx += cw + 12
+
+    y0 = 124
+    bar_x = 340
+    bar_max_w = 270
+    for i, r in enumerate(rows):
+        y = y0 + i * row_h
+        acc = r["accent"]
+        if i % 2 == 0:
+            s.append(rect(20, y - 4, W - 40, row_h - 4, fill="ink", rx=3, opacity=0.04, p=p))
+        # Left column: repo name + scale details
+        badge = r["scope"]
+        bw = len(badge) * 6.2 + 12
+        bcol = "blue" if badge == "NERDITIA" else "green"
+        s.append(rect(28, y + 3, bw, 15, fill=bcol, rx=2, stroke="ink", sw=1.5, p=p))
+        s.append(text(28 + bw / 2, y + 13.5, badge, size=8.5, fill="on_accent", weight=800,
+                      font=MONO, anchor="middle", p=p))
+        s.append(text(28 + bw + 10, y + 14.5, r["name"], size=12, fill="ink", weight=800,
+                      font=MONO, p=p))
+        s.append(text(28, y + 32, r["scale"], size=9.5, fill="muted", weight=600,
+                      font=MONO, p=p))
+
+        # Middle column: proportional brutalist commit bar
+        s.append(rect(bar_x, y + 6, bar_max_w, 12, fill="card", rx=2, stroke="ink", sw=1.8, p=p))
+        fw = max(8, (r["commits"] / max_commits) * bar_max_w)
+        s.append(rect(bar_x, y + 6, fw, 12, fill=acc, rx=1, p=p))
+        s.append(line(bar_x + fw, y + 6, bar_x + fw, y + 18, stroke="ink", sw=1.8, p=p))
+        s.append(text(bar_x, y + 32, r["period"], size=9, fill="faint", weight=700,
+                      font=MONO, p=p))
+
+        # Right column: commit count callout
+        s.append(text(W - 28, y + 16, f"{r['commits']} COMMITS", size=12, fill=acc,
+                      weight=800, font=MONO, anchor="end", p=p))
+        s.append(text(W - 28, y + 32, "PRIVATE REPO", size=8.5, fill="faint",
+                      weight=700, font=MONO, anchor="end", p=p))
+
+    s.append(text(24, H - 10,
+                  "Note: Private & Nerditia repositories do not appear in GitHub's public API; architectural summaries are documented in README & PROJECTS.md.",
+                  size=8.8, fill="faint", weight=700, font=MONO, p=p))
+    s.append("</svg>")
+    return "".join(s)
+
+
+# ---------------------------------------------------------------------------
 INSTRUMENTS = {"boot": boot, "hero": hero, "status": status_board, "domains": radar,
-               "pulse": pulse, "timeline": timeline, "benchmarks": benchmarks,
-               "pqc-clock": pqc_clock, "langmix": langmix, "research": research,
-               "arch": arch}
+               "pulse": pulse, "private": private_activity, "timeline": timeline,
+               "benchmarks": benchmarks, "pqc-clock": pqc_clock, "langmix": langmix,
+               "research": research, "arch": arch}
 
 
 def main():

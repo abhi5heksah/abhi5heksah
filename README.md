@@ -53,15 +53,26 @@ I architect and ship **production multi-portal web platforms**, **cross-platform
 
 ## ▌ ENGINEERING SPOTLIGHT (OCT – DEC 2026)
 
-> **239+ commits** shipped between October and December 2026 across **personal flagship systems** and **production platforms at Nerditia** (org case studies summarized without exposing proprietary code).
+> **239+ commits** shipped between October and December 2026 (**282 total commits** across my active private & company systems). Source code for company/private repositories remains private, while architecture, scale, and deliverables are documented below.
 
-| System | Scope & Visibility | Stack | Key Engineering Highlights |
-| :--- | :--- | :--- | :--- |
-| **Ek Jyot Monorepo** | **Nerditia** (`codemathub` org · case study) | Next.js 16.4, React 19.2, Express 5.2, Prisma 7.8, PostgreSQL, MinIO | 28 backend modules, 61 test suites, dual-bucket MinIO S3 with magic-byte sniffing, PayU SHA-512 multi-installment & double-entry `VendorWallet` ledger, `/explore` city ranking, Coolify/Nginx/PM2. |
-| **Ek Jyot Mobile** | **Nerditia** (`codemathub` org · case study) | Expo SDK 58, React Native 0.88.1, Expo Router, Zustand 5, Zod v4 | 42 screens & 21 components for Devotee + Vendor roles, `expo-secure-store` refresh rotation, PayU WebView checkout, `expo-glass-effect`, GPS & Expo Push. |
-| **DailyEarn** | **Nerditia** (`codemathub` org · case study) | Express 4.21, PostgreSQL, React 18, Vite 5, Tailwind + DaisyUI | Zero-plaintext AES-256-GCM (AAD) KYC encryption, HMAC-SHA256 blind indexing, Verhoeff $D_5$ checksum, `tesseract.js` v7 + `sharp` OCR, fuzzy payout matching, `FOR UPDATE` redemptions, 7 background workers. |
-| **ArogyaDesk** | **Personal Flagship** (`abhi5heksah/ArogyaDesk`) | Next.js 15.5, React 19, NestJS 10, Prisma 5.22, PostgreSQL 16, Redis | 18 NestJS modules, 33 Prisma models, `btree_gist` `EXCLUDE` constraints, `pg_advisory_xact_lock`, `Prisma.Decimal` math, 4-role portals, `@Sse()` streams, Jitsi WebRTC, RFC 6238 TOTP 2FA, **217 Jest tests + Playwright E2E**. |
-| **Safar-e-90s (`safar`)** | **Personal Flagship** (`abhi5heksah/safar`) | React 19.3, TypeScript 7, Vite 8.3, Tailwind v4.3, `oxlint` | 4 atmospheric modes (Highway Windshield, Gold Cassette Deck, Dhaba, CRT TV), Web Audio API procedural sound synthesis, MediaSession lock-screen controls, 792-track catalog. |
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/private-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/private-light.svg">
+  <img alt="Verified commit counts and scale across private and Nerditia repositories" src="./assets/private-dark.svg" width="850">
+</picture>
+
+</div>
+
+| System | Commits | Scope & Visibility | Stack | Key Engineering Highlights |
+| :--- | :---: | :--- | :--- | :--- |
+| **Ek Jyot Monorepo** | **89** | **Nerditia** (Private · Case Study) | Next.js 16.4, React 19.2, Express 5.2, Prisma 7.8, PostgreSQL, MinIO | 28 backend modules, 61 test suites, dual-bucket MinIO S3 with magic-byte sniffing, PayU SHA-512 multi-installment & double-entry `VendorWallet` ledger, `/explore` city ranking, Coolify/Nginx/PM2. |
+| **Safar-e-90s (`safar`)** | **52** | **Personal** (Private Flagship) | React 19.3, TypeScript 7, Vite 8.3, Tailwind v4.3, `oxlint` | 4 atmospheric modes (Highway Windshield, Gold Cassette Deck, Dhaba, CRT TV), Web Audio API procedural sound synthesis, MediaSession lock-screen controls, 792-track catalog. |
+| **ArogyaDesk** | **45** | **Personal** (Private Flagship) | Next.js 15.5, React 19, NestJS 10, Prisma 5.22, PostgreSQL 16, Redis | 18 NestJS modules, 33 Prisma models, `btree_gist` `EXCLUDE` constraints, `pg_advisory_xact_lock`, `Prisma.Decimal` math, 4-role portals, `@Sse()` streams, Jitsi WebRTC, RFC 6238 TOTP 2FA, **217 Jest tests + Playwright E2E**. |
+| **abhisheksah_wise** | **43** | **Personal** (Private · Live) | Next.js 16.3, React 19.2, R3F / Three.js, Framer Motion, Groq AI | Personal 3D developer portfolio ([abhi5heksah.in](https://abhi5heksah.in/)) with AI career assistant, interactive resume modal, and case studies. |
+| **DailyEarn** | **33** | **Nerditia** (Private · Case Study) | Express 4.21, PostgreSQL, React 18, Vite 5, Tailwind + DaisyUI | Zero-plaintext AES-256-GCM (AAD) KYC encryption, HMAC-SHA256 blind indexing, Verhoeff $D_5$ checksum, `tesseract.js` v7 + `sharp` OCR, fuzzy payout matching, `FOR UPDATE` redemptions, 7 background workers. |
+| **Ek Jyot Mobile** | **20** | **Nerditia** (Private · Case Study) | Expo SDK 58, React Native 0.88.1, Expo Router, Zustand 5, Zod v4 | 42 screens & 21 components for Devotee + Vendor roles, `expo-secure-store` refresh rotation, PayU WebView checkout, `expo-glass-effect`, GPS & Expo Push. |
 
 <details>
 <summary><b>🔍 Expand Architectural Breakdowns (Ek Jyot · DailyEarn · ArogyaDesk · Safar-e-90s)</b></summary>
