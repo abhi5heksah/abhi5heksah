@@ -39,7 +39,8 @@ jobs:
         # API sees higher rate limits; otherwise the repo-scoped GITHUB_TOKEN is
         # enough for all public data. generate.py degrades gracefully either way.
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 assets/generate.py
 
       - name: Commit refreshed assets

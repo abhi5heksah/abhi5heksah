@@ -37,7 +37,8 @@ import facts  # noqa: E402
 
 OWNER = facts.OWNER
 OUT = Path(__file__).resolve().parent
-TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+TOKEN = os.environ.get("GH_PROFILE_TOKEN") or os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+FALLBACK_TOKEN = os.environ.get("GITHUB_TOKEN") or ""
 NOW = datetime.now(timezone.utc)
 
 MONO = "ui-monospace,'SF Mono','Cascadia Code','DejaVu Sans Mono',Menlo,Consolas,monospace"
@@ -76,22 +77,36 @@ _RATE_LIMITED = False
 
 
 def api(path, params=None):
-    global _RATE_LIMITED
+    global _RATE_LIMITED, TOKEN
     if _RATE_LIMITED:
         return None
     url = f"https://api.github.com{path}"
     if params:
         from urllib.parse import urlencode
         url += "?" + urlencode(params)
-    req = urllib.request.Request(url)
-    req.add_header("Accept", "application/vnd.github+json")
-    req.add_header("User-Agent", "abhi5heksah-profile-generator")
-    if TOKEN:
-        req.add_header("Authorization", f"Bearer {TOKEN}")
-    try:
+
+    def _do(tok):
+        req = urllib.request.Request(url)
+        req.add_header("Accept", "application/vnd.github+json")
+        req.add_header("User-Agent", "abhi5heksah-profile-generator")
+        if tok:
+            req.add_header("Authorization", f"Bearer {tok}")
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())
+
+    try:
+        return _do(TOKEN)
     except urllib.error.HTTPError as e:
+        if e.code == 401 and TOKEN:
+            # Expired or invalid PAT (e.g. GH_PROFILE_TOKEN): fall back to GITHUB_TOKEN or unauth
+            TOKEN = FALLBACK_TOKEN if FALLBACK_TOKEN != TOKEN else ""
+            try:
+                return _do(TOKEN)
+            except urllib.error.HTTPError as e2:
+                if e2.code == 403:
+                    _RATE_LIMITED = True
+                print(f"  ! api {path} failed after token fallback: {e2}", file=sys.stderr)
+                return None
         if e.code == 403:
             _RATE_LIMITED = True
         print(f"  ! api {path} failed: {e}", file=sys.stderr)
@@ -1272,6 +1287,9 @@ def main():
           f"langs={list(d['lang_bytes'])}", file=sys.stderr)
     print(f"  ci={d['ci']}", file=sys.stderr)
     for base, fn in INSTRUMENTS.items():
+        if _RATE_LIMITED and base in ("status", "pulse") and not d["commits"]:
+            print(f"  ~ skipped {base} (API rate-limited; preserving existing live SVG)", file=sys.stderr)
+            continue
         for theme, pal in (("dark", DARK), ("light", LIGHT)):
             svg = fn(pal, d)
             (OUT / f"{base}-{theme}.svg").write_text(svg, encoding="utf-8")
