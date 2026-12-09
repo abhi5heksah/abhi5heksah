@@ -40,7 +40,7 @@ developer: Abhishek Kumar Sah (@abhi5heksah)
 current_role: Full Stack cum React Native Developer @ Nerditia (Noida, India) · Oct 2026 – Present
 previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Oct 2026
 education: B.Tech in Computer Science & Engineering, Gandhi Engineering College (2020 – 2024)
-focus: Multi-Portal Next.js · React 19 · Expo / React Native · PostgreSQL Concurrency · FinTech & Applied Crypto
+focus: Full-Stack Web Architecture · React Native · PostgreSQL Concurrency · Zero-Plaintext Cryptography
 ```
 
 I architect and ship **production multi-portal web platforms**, **cross-platform Expo / React Native mobile apps**, and **high-integrity financial, clinical, and cryptographic systems** — moving cleanly from PostgreSQL schema locks and S3 object pipelines to React 19 compilers and Web Audio interfaces.
