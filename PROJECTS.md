@@ -72,8 +72,8 @@ An atmospheric, nostalgic 90s Indian highway radio and cassette deck web experie
 
 ---
 
-## 6. 🌐 Personal 3D Portfolio (`abhisheksah_wise`)
-**Timeline:** Updated Nov 2026 | **Commits:** 43 | **Ownership:** Personal (`abhi5heksah/abhisheksah_wise`) · [abhi5heksah.in](https://abhi5heksah.in/)
+## 6. 🌐 Personal 3D Portfolio (`abhisheksah_portfolio`)
+**Timeline:** Updated Nov 2026 | **Commits:** 43 | **Ownership:** Personal (`abhi5heksah/abhisheksah_portfolio`) · [abhi5heksah.in](https://abhi5heksah.in/)
 
 Interactive 3D developer portfolio featuring React Three Fiber / Three.js scenes, Framer Motion choreography, Groq AI career assistant, and live resume/case-study modals.
 

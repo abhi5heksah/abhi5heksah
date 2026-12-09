@@ -1,6 +1,6 @@
 # 🎯 Engineering Skills & Tech Inventory (December 2026)
 
-> Production tech stack across **Ek Jyot Web & Mobile**, **DailyEarn**, **ArogyaDesk**, **Safar-e-90s**, and **abhisheksah_wise**.
+> Production tech stack across **Ek Jyot Web & Mobile**, **DailyEarn**, **ArogyaDesk**, **Safar-e-90s**, and **abhisheksah_portfolio**.
 
 ---
 

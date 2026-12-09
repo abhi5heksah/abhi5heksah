@@ -70,7 +70,7 @@ FLAGSHIPS = [
         blurb="90s Indian highway radio & cassette player: React 19, Vite 8, Web Audio API synth, Canvas & MediaSession.",
     ),
     dict(
-        name="abhisheksah_wise",
+        name="abhisheksah_portfolio",
         domain="Frontend & UI",
         lang="TypeScript",
         tag="LIVE",
@@ -332,7 +332,7 @@ PRIVATE_ACTIVITY = [
         accent="green",
     ),
     dict(
-        name="abhisheksah_wise",
+        name="abhisheksah_portfolio",
         scope="PERSONAL",
         commits=43,
         period="Updated Nov 2026",

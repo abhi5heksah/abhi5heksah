@@ -45,7 +45,7 @@ focus: Full-Stack Web Architecture · React Native · PostgreSQL Concurrency · 
 
 I architect and ship **production multi-portal web platforms**, **cross-platform Expo / React Native mobile apps**, and **high-integrity financial, clinical, and cryptographic systems** — moving cleanly from PostgreSQL schema locks and S3 object pipelines to React 19 compilers and Web Audio interfaces.
 
-- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_wise`).
+- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_portfolio`).
 - 🔐 **Systems Depth:** AES-256-GCM envelope encryption (AAD), HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusion constraints, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, and self-hosted MinIO S3.
 - 🧭 **Explore Docs:** [Projects Deep-Dive](./PROJECTS.md) · [Skills Matrix](./SKILLS.md) · [Roadmap](./ROADMAP.md) · [Certifications](./CERTIFICATIONS.md) · [Writing](./BLOG.md) · [Open Source](./OPEN_SOURCE.md) · [FAQs](./FAQS.md) · [Contact](./CONTACT.md)
 
@@ -70,7 +70,7 @@ I architect and ship **production multi-portal web platforms**, **cross-platform
 | **Ek Jyot Monorepo** | **89** | **Nerditia** (Private · Case Study) | Next.js 16.4, React 19.2, Express 5.2, Prisma 7.8, PostgreSQL, MinIO | 28 backend modules, 61 test suites, dual-bucket MinIO S3 with magic-byte sniffing, PayU SHA-512 multi-installment & double-entry `VendorWallet` ledger, `/explore` city ranking, Coolify/Nginx/PM2. |
 | **Safar-e-90s (`safar`)** | **52** | **Personal** (Private Flagship) | React 19.3, TypeScript 7, Vite 8.3, Tailwind v4.3, `oxlint` | 4 atmospheric modes (Highway Windshield, Gold Cassette Deck, Dhaba, CRT TV), Web Audio API procedural sound synthesis, MediaSession lock-screen controls, 792-track catalog. |
 | **ArogyaDesk** | **45** | **Personal** (Private Flagship) | Next.js 15.5, React 19, NestJS 10, Prisma 5.22, PostgreSQL 16, Redis | 18 NestJS modules, 33 Prisma models, `btree_gist` `EXCLUDE` constraints, `pg_advisory_xact_lock`, `Prisma.Decimal` math, 4-role portals, `@Sse()` streams, Jitsi WebRTC, RFC 6238 TOTP 2FA, **217 Jest tests + Playwright E2E**. |
-| **abhisheksah_wise** | **43** | **Personal** (Private · Live) | Next.js 16.3, React 19.2, R3F / Three.js, Framer Motion, Groq AI | Personal 3D developer portfolio ([abhi5heksah.in](https://abhi5heksah.in/)) with AI career assistant, interactive resume modal, and case studies. |
+| **abhisheksah_portfolio** | **43** | **Personal** (Private · Live) | Next.js 16.3, React 19.2, R3F / Three.js, Framer Motion, Groq AI | Personal 3D developer portfolio ([abhi5heksah.in](https://abhi5heksah.in/)) with AI career assistant, interactive resume modal, and case studies. |
 | **DailyEarn** | **33** | **Nerditia** (Private · Case Study) | Express 4.21, PostgreSQL, React 18, Vite 5, Tailwind + DaisyUI | Zero-plaintext AES-256-GCM (AAD) KYC encryption, HMAC-SHA256 blind indexing, Verhoeff $D_5$ checksum, `tesseract.js` v7 + `sharp` OCR, fuzzy payout matching, `FOR UPDATE` redemptions, 7 background workers. |
 | **Ek Jyot Mobile** | **20** | **Nerditia** (Private · Case Study) | Expo SDK 58, React Native 0.88.1, Expo Router, Zustand 5, Zod v4 | 42 screens & 21 components for Devotee + Vendor roles, `expo-secure-store` refresh rotation, PayU WebView checkout, `expo-glass-effect`, GPS & Expo Push. |
 
@@ -157,7 +157,7 @@ I architect and ship **production multi-portal web platforms**, **cross-platform
 | System / Repo | Stack | Scope | What it does |
 |------|-------|:-------:|--------------|
 | **Safar-e-90s (`safar`)** `🔒 private` | React 19.3, Vite 8.3, Tailwind v4, TS 7 | `v1.0` | Nostalgic 90s Indian highway radio & cassette player with Web Audio API procedural sound synthesis & MediaSession lock-screen playback. |
-| **abhisheksah_wise** `🔒 private` | Next.js 16.3, R3F, Framer Motion, Groq | `LIVE` | Interactive 3D personal portfolio ([abhi5heksah.in](https://abhi5heksah.in/)) with AI assistant, resume modal & engineering case studies. |
+| **abhisheksah_portfolio** `🔒 private` | Next.js 16.3, R3F, Framer Motion, Groq | `LIVE` | Interactive 3D personal portfolio ([abhi5heksah.in](https://abhi5heksah.in/)) with AI assistant, resume modal & engineering case studies. |
 
 ### 📱 Mobile Development
 
