@@ -150,7 +150,7 @@ DOMAINS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Verified engineering benchmarks (Oct–Dec 2026 + flagship test suites).
+# Verified engineering benchmarks across flagship systems.
 # ---------------------------------------------------------------------------
 BENCHMARKS = [
     dict(
@@ -159,7 +159,7 @@ BENCHMARKS = [
         value="217 TESTS",
         detail="8 Jest/Supertest suites + Playwright E2E + GitHub Actions CI",
         env="NestJS 10 · PostgreSQL 16 · Dec 2026",
-        source="Oct–Dec Engineering Report",
+        source="ArogyaDesk CI · Jest + Playwright",
         bar=0.96,
     ),
     dict(
@@ -285,7 +285,7 @@ JOURNEY_MILES = [
 PUBLICATIONS = dict(
     counts=[
         ("2+", "YEARS", "Production Experience"),
-        ("239+", "COMMITS", "Oct–Dec 2026 Sprint"),
+        ("282+", "COMMITS", "Private & Prod Systems"),
         ("15+", "SHIPPED", "Web & Mobile Systems"),
     ],
     venues=[

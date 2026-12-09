@@ -1,6 +1,6 @@
 # 🎯 Engineering Skills & Tech Inventory (December 2026)
 
-> Updated following the **Oct – Dec 2026 engineering sprint** (239+ commits across Ek Jyot Web & Mobile, DailyEarn, ArogyaDesk, Safar-e-90s, and `abhisheksah_wise`).
+> Production tech stack across **Ek Jyot Web & Mobile**, **DailyEarn**, **ArogyaDesk**, **Safar-e-90s**, and **abhisheksah_wise**.
 
 ---
 

@@ -418,7 +418,7 @@ def hero(p, d):
     langs = len([k for k in d["lang_bytes"] if k in facts.LANG_COLORS])
     tiles = [
         (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", "blue"),
-        ("239+", "OCT–DEC COMMITS", "green"),
+        ("282+", "PRIVATE COMMITS", "green"),
         (str(langs or 6), "LANGUAGES", "purple"),
         (str(d["public_source_repos"]), "PUBLIC REPOS", "cyan"),
         (str(d["followers"]), "FOLLOWERS", "orange"),
@@ -898,7 +898,7 @@ def status_board(p, d):
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "02", "LIVE SYSTEM STATUS",
-                  "live GitHub API telemetry for public repos + verified Oct–Dec 2026 case studies",
+                  "live GitHub API telemetry for public repos + verified private case studies",
                   "green", live=True))
     # summary chips
     chips = [(op, "PUBLIC LIVE", "green"), (case, "PRIVATE / ORG", "purple"), (deg, "DEGRADED", "red")]
@@ -1196,7 +1196,7 @@ def arch(p, d):
     # --- Middle rail: 4 specialized engineering pillars ---
     py = 208
     s.append(line(24, py - 8, W - 24, py - 8, stroke="grid", sw=2, p=p))
-    s.append(text(28, py + 8, "SPECIALIZED CAPABILITIES (NEW IN OCT–DEC 2026)", size=9.5,
+    s.append(text(28, py + 8, "SPECIALIZED ENGINEERING CAPABILITIES", size=9.5,
                   fill="faint", weight=800, font=MONO, spacing=1, p=p))
 
     pillars = [
@@ -1219,11 +1219,11 @@ def arch(p, d):
     s.append(rect(24, fy, W - 48, 42, fill="card", rx=3, stroke="ink", sw=2.5, p=p))
     s.append(rect(24, fy, 7, 42, fill="sig", rx=0, p=p))
     s.append(line(31, fy, 31, fy + 42, stroke="ink", sw=2.5, p=p))
-    s.append(text(44, fy + 18, "VERIFIED OCT–DEC 2026 PRODUCTION OUTPUT", size=11, fill="ink",
+    s.append(text(44, fy + 18, "VERIFIED PRODUCTION SYSTEMS", size=11, fill="ink",
                   weight=800, font=MONO, spacing=0.5, p=p))
     s.append(text(44, fy + 34, "Ek Jyot (Web + Expo) · DailyEarn (KYC + Payouts) · ArogyaDesk (EMR) · Safar-e-90s",
                   size=9.5, fill="muted", weight=600, font=MONO, p=p))
-    s.append(text(W - 36, fy + 26, "239+ COMMITS", size=11, fill="sig", weight=800,
+    s.append(text(W - 36, fy + 26, "282+ COMMITS", size=11, fill="sig", weight=800,
                   font=MONO, anchor="end", p=p))
     s.append("</svg>")
     return "".join(s)
@@ -1296,7 +1296,7 @@ def private_activity(p, d):
 
     chips = [
         (f"{total_commits}", "VERIFIED COMMITS", "purple"),
-        ("239+", "OCT–DEC 2026", "sig"),
+        ("239+", "ACTIVE SPRINT", "sig"),
         (f"{len(rows)}", "PRIVATE SYSTEMS", "cyan"),
     ]
     cx = 24

@@ -4,7 +4,7 @@ My engineering trajectory from production full-stack & React Native development 
 
 ---
 
-## ✅ Completed in H2 2026 (Oct – Dec 2026)
+## ✅ Completed in H2 2026
 - Upgraded production apps to **Next.js 15 / 16 App Router**, **React 19** (with React Compiler), **Tailwind CSS v4**, and **Vite 8 / TypeScript 7**.
 - Shipped **Expo SDK 58 / React Native 0.88** cross-platform mobile architecture (`Ek Jyot Mobile`, 42 screens).
 - Engineered **zero-plaintext AES-256-GCM (AAD) + HMAC blind index KYC**, **PayU SHA-512 double-entry wallets**, **self-hosted MinIO S3 storage**, and **PostgreSQL `btree_gist` concurrency locks**.

@@ -13,7 +13,7 @@ Channels where I publish technical deep-dives, architecture notes, and lessons l
 
 ---
 
-## 🛠️ Core Technical Topics (From Oct – Dec 2026 Production Work)
+## 🛠️ Core Technical Topics
 
 ### 1. Applied Cryptography & Zero-Plaintext KYC in Node.js
 - Envelope encryption with **AES-256-GCM** and **Associated Authenticated Data (AAD)** to prevent ciphertext transplant attacks.

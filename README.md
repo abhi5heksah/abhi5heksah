@@ -45,15 +45,15 @@ focus: Multi-Portal Next.js · React 19 · Expo / React Native · PostgreSQL Con
 
 I architect and ship **production multi-portal web platforms**, **cross-platform Expo / React Native mobile apps**, and **high-integrity financial, clinical, and cryptographic systems** — moving cleanly from PostgreSQL schema locks and S3 object pipelines to React 19 compilers and Web Audio interfaces.
 
-- 🚀 **Recent Output (Oct – Dec 2026):** **239+ commits** across **5 active full-stack & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`) plus updates to `abhisheksah_wise`.
+- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_wise`).
 - 🔐 **Systems Depth:** AES-256-GCM envelope encryption (AAD), HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusion constraints, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, and self-hosted MinIO S3.
 - 🧭 **Explore Docs:** [Projects Deep-Dive](./PROJECTS.md) · [Skills Matrix](./SKILLS.md) · [Roadmap](./ROADMAP.md) · [Certifications](./CERTIFICATIONS.md) · [Writing](./BLOG.md) · [Open Source](./OPEN_SOURCE.md) · [FAQs](./FAQS.md) · [Contact](./CONTACT.md)
 
 ---
 
-## ▌ ENGINEERING SPOTLIGHT (OCT – DEC 2026)
+## ▌ ENGINEERING SPOTLIGHT
 
-> **239+ commits** shipped between October and December 2026 (**282 total commits** across my active private & company systems). Source code for company/private repositories remains private, while architecture, scale, and deliverables are documented below.
+> **282 verified commits** across my active private & company systems (**239+ commits** in recent production sprints). Source code for company/private repositories remains private, while architecture, scale, and deliverables are documented below.
 
 <div align="center">
 
