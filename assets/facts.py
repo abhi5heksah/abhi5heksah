@@ -1,45 +1,144 @@
 """
 Verified, hand-curated facts for the profile dashboard.
+Updated December 2026 from verified engineering logs & GitHub repositories.
 """
 
 OWNER = "abhi5heksah"
 NAME = "Abhishek Kumar Sah"
-TAGLINE = "Full Stack Developer (MERN & React Native)"
-SUBLINE = "I build responsive, scalable, and user-friendly interfaces with modern web technologies."
+TAGLINE = "Full Stack & React Native Developer @ Nerditia"
+SUBLINE = "Multi-portal Next.js systems, Expo mobile apps & high-integrity FinTech/HealthTech."
 
 # ---------------------------------------------------------------------------
 # The flagship portfolio.
+# Public repos are queried live from the GitHub REST API.
+# Private / org case studies carry verified metadata without mocking live API telemetry.
 # ---------------------------------------------------------------------------
 FLAGSHIPS = [
     # Full Stack Development
-    dict(name="beautyparlour", domain="Full Stack Development", lang="TypeScript", tag="v1.0.0", private=True,
-         blurb="Complete Parlour Booking System with online service booking, dynamic discount management, and Google SSO authentication."),
-    dict(name="Accessibitity-Tool-", domain="Full Stack Development", lang="HTML", tag=None,
-         blurb="Complete WCAG 2.2 AA accessibility compliance documentation, system architecture, and implementation checklist."),
-    
+    dict(
+        name="ArogyaDesk",
+        domain="Full Stack Development",
+        lang="TypeScript",
+        tag="v1.0",
+        private=True,
+        status_note="DEC 2026 · 45 COMMITS",
+        blurb="Healthcare EMR & telehealth: Next.js 15, NestJS 10, PostgreSQL GiST, SSE, Jitsi WebRTC & RFC 6238 TOTP 2FA.",
+    ),
+    dict(
+        name="EKJYOT",
+        owner="codemathub",
+        display="Ek Jyot Monorepo",
+        domain="Full Stack Development",
+        lang="TypeScript",
+        tag="NERDITIA",
+        private=True,
+        org=True,
+        status_note="DEC 2026 · 89 COMMITS",
+        blurb="Faith-tech marketplace monorepo: Next.js 16, Express 5, Prisma 7, MinIO S3 & PayU double-entry wallet.",
+    ),
+    dict(
+        name="Dailyearn_web",
+        owner="codemathub",
+        display="DailyEarn Platform",
+        domain="Full Stack Development",
+        lang="JavaScript",
+        tag="NERDITIA",
+        private=True,
+        org=True,
+        status_note="NOV 2026 · 33 COMMITS",
+        blurb="Survey & KYC platform: AES-256-GCM AAD encryption, HMAC blind indexing, Tesseract OCR & atomic payouts.",
+    ),
+    dict(
+        name="parlour_booking_system",
+        display="parlour_booking_system",
+        domain="Full Stack Development",
+        lang="TypeScript",
+        tag="v1.0.0",
+        private=False,
+        blurb="Full-stack parlour booking system with dynamic discount management and Google SSO authentication.",
+    ),
+
     # Frontend & UI
-    dict(name="abhisheksah_wise", domain="Frontend & UI", lang="TypeScript", tag=None, private=True,
-         blurb="A modern, responsive, and accessible web application theme with real-world inspiration, featuring reusable UI components."),
-    dict(name="3dportfolio", domain="Frontend & UI", lang="JavaScript", tag=None, private=True,
-         blurb="Highly interactive 3D portfolio built with modern UI systems, dynamic rendering, and micro-animations."),
-    
+    dict(
+        name="safar",
+        display="Safar-e-90s (safar)",
+        domain="Frontend & UI",
+        lang="TypeScript",
+        tag="v1.0",
+        private=True,
+        status_note="DEC 2026 · 52 COMMITS",
+        blurb="90s Indian highway radio & cassette player: React 19, Vite 8, Web Audio API synth, Canvas & MediaSession.",
+    ),
+    dict(
+        name="abhisheksah_wise",
+        domain="Frontend & UI",
+        lang="TypeScript",
+        tag="LIVE",
+        private=True,
+        status_note="NOV 2026 · 43 COMMITS",
+        blurb="Interactive 3D developer portfolio with Next.js 16, React Three Fiber, Framer Motion & Groq AI assistant.",
+    ),
+
     # Backend & APIs
-    dict(name="beauty_parlour", domain="Backend & APIs", lang="TypeScript", tag=None, private=True,
-         blurb="Secure backend API for the Beauty Parlour management system, handling bookings, users, and administrative workflows."),
-    dict(name="SyncHub", domain="Backend & APIs", lang="Go", tag=None, private=True,
-         blurb="Secure, real-time team communication platform offering instant messaging, voice/video calling, and file sharing."),
-    dict(name="rest_graphql_tanstack_api_integration_with_expressjs", domain="Backend & APIs", lang="TypeScript", tag=None,
-         blurb="Robust backend API architecture integrating both REST and GraphQL APIs with Express.js."),
-    
+    dict(
+        name="SyncHub",
+        domain="Backend & APIs",
+        lang="Go",
+        tag=None,
+        private=True,
+        status_note="2026 · GO + TS",
+        blurb="Real-time team communication backend with instant messaging, voice/video calling & file sharing.",
+    ),
+    dict(
+        name="rest_graphql_tanstack_api_integration_with_expressjs",
+        display="rest_graphql_expressjs",
+        domain="Backend & APIs",
+        lang="TypeScript",
+        tag=None,
+        private=False,
+        blurb="Backend API architecture integrating REST and GraphQL with Express.js and TanStack Query.",
+    ),
+
     # Security
-    dict(name="CompliSec", domain="Security", lang="Python", tag="v0.1.0",
-         blurb="Full-stack security and vulnerability scanning platform built with Next.js, Python, and PostgreSQL."),
-    
+    dict(
+        name="compli_sec",
+        domain="Security",
+        lang="Python",
+        tag="v0.1.0",
+        private=False,
+        blurb="Automated security & vulnerability scanning platform built with Next.js, Python, Nmap & Nikto.",
+    ),
+    dict(
+        name="Accessibitity-Tool-",
+        domain="Security",
+        lang="HTML",
+        tag="WCAG",
+        private=False,
+        blurb="WCAG 2.2 AA accessibility compliance architecture, audit checklist & implementation guide.",
+    ),
+
     # Mobile Development
-    dict(name="BP_Mobile_apps", domain="Mobile Development", lang="TypeScript", tag=None, private=True,
-         blurb="React Native mobile application for Puja Beauty Parlour, featuring service browsing and appointment booking."),
-    dict(name="ppv_flutter_widgets_ui", domain="Mobile Development", lang="Dart", tag=None, private=True,
-         blurb="Collection of reusable, performant Flutter UI components and widgets for mobile applications."),
+    dict(
+        name="Ek_Jyot_Mobile",
+        owner="codemathub",
+        display="Ek Jyot Mobile",
+        domain="Mobile Development",
+        lang="TypeScript",
+        tag="NERDITIA",
+        private=True,
+        org=True,
+        status_note="DEC 2026 · 20 COMMITS",
+        blurb="Expo SDK 58 / RN 0.88 app: 42 screens, SecureStore, PayU WebView checkout, GPS & Expo Push.",
+    ),
+    dict(
+        name="BP_Mobile_apps",
+        domain="Mobile Development",
+        lang="TypeScript",
+        tag=None,
+        private=True,
+        status_note="2026 · EXPO",
+        blurb="Cross-platform React Native companion app with service browsing, booking & Reanimated UI.",
+    ),
 ]
 
 DOMAINS = [
@@ -51,98 +150,159 @@ DOMAINS = [
 ]
 
 # ---------------------------------------------------------------------------
-# Verified benchmark numbers.
+# Verified engineering benchmarks (Oct–Dec 2026 + flagship test suites).
 # ---------------------------------------------------------------------------
 BENCHMARKS = [
-    dict(repo="beautyparlour", metric="lighthouse performance",
-         value="98/100", detail="Optimized React rendering & GSAP animations",
-         env="Vercel · Chrome Desktop · 2026-07-21", source="lighthouse-report.json",
-         bar=0.98),
-    dict(repo="CompliSec", metric="scan coverage",
-         value="10,000+ PORTS", detail="Accurate network & security scans via Nmap and Nikto integration",
-         env="Kali Linux · Local Network · 2025", source="reports/summary.md",
-         bar=0.95),
-    dict(repo="SyncHub", metric="api response time",
-         value="~45 ms", detail="Optimized Go backend & PostgreSQL indexing",
-         env="Go 1.22 · AWS EC2 · 2026", source="tests/load-test.yml",
-         bar=0.15),
-    dict(repo="BP_Mobile_apps", metric="bundle size",
-         value="< 15 MB", detail="Hermes engine enabled, optimized assets and code splitting",
-         env="Expo EAS Build · Android APK", source="eas.json",
-         bar=None), 
+    dict(
+        repo="ArogyaDesk",
+        metric="TEST & CI SUITE",
+        value="217 TESTS",
+        detail="8 Jest/Supertest suites + Playwright E2E + GitHub Actions CI",
+        env="NestJS 10 · PostgreSQL 16 · Dec 2026",
+        source="Oct–Dec Engineering Report",
+        bar=0.96,
+    ),
+    dict(
+        repo="Ek Jyot Monorepo",
+        metric="SYSTEM SCALE",
+        value="28 MODULES",
+        detail="61 test suites · 30+ Prisma migrations · MinIO S3 + PayU",
+        env="Next.js 16 · Express 5 · Prisma 7.8",
+        source="Nerditia Production · Dec 2026",
+        bar=0.92,
+    ),
+    dict(
+        repo="DailyEarn",
+        metric="ZERO-PLAINTEXT KYC",
+        value="AES-256-GCM",
+        detail="AAD binding + HMAC blind index + Verhoeff D5 + Tesseract OCR",
+        env="Express 4 · PostgreSQL · Sharp",
+        source="Nerditia Production · Nov 2026",
+        bar=0.98,
+    ),
+    dict(
+        repo="Safar-e-90s",
+        metric="MEDIA & AUDIO",
+        value="792 TRACKS",
+        detail="Procedural Web Audio synth · MediaSession lock-screen · Vite 8",
+        env="React 19.3 · TypeScript 7 · Tailwind v4",
+        source="abhi5heksah/safar · Dec 2026",
+        bar=0.90,
+    ),
 ]
 
 # ---------------------------------------------------------------------------
-# Regulatory / Roadmap Deadlines
+# Engineering Roadmap Deadlines (Forward-looking 2027–2030)
 # ---------------------------------------------------------------------------
 PQC_DEADLINES = [
-    dict(date="2026-10-01", label="Frontend Migration",
-         note="Upgrade all legacy React apps to React 19 and Next.js 15"),
-    dict(date="2027-02-01", label="Mobile Excellence",
-         note="Publish full React Native and Flutter UI kits to open source"),
-    dict(date="2028-01-01", label="System Architecture",
-         note="Master microservices and scalable cloud deployments (AWS/Docker)"),
-    dict(date="2030-01-01", label="Full Stack Master",
-         note="Architect enterprise-grade MERN + Mobile systems globally"),
+    dict(
+        date="2027-03-01",
+        label="Open-Source Kits",
+        note="Release Expo UI primitives, TOTP 2FA & MinIO S3 starter kits",
+    ),
+    dict(
+        date="2027-09-01",
+        label="Cloud & AWS SAA",
+        note="Master Kubernetes, Terraform & AWS Solutions Architect",
+    ),
+    dict(
+        date="2028-06-01",
+        label="Distributed Scale",
+        note="High-throughput Go/Node microservices & DevSecOps CI",
+    ),
+    dict(
+        date="2030-01-01",
+        label="Systems Architect",
+        note="Lead enterprise multi-region web & mobile platforms",
+    ),
 ]
 
 # GitHub linguist colors
 LANG_COLORS = {
-    "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Python": "#3572A5",
-    "Dart": "#00B4AB", "HTML": "#e34c26", "CSS": "#563d7c", "Go": "#00ADD8",
-    "Java": "#b07219", "Shell": "#89e051"
+    "JavaScript": "#f1e05a",
+    "TypeScript": "#3178c6",
+    "Python": "#3572A5",
+    "Dart": "#00B4AB",
+    "HTML": "#e34c26",
+    "CSS": "#563d7c",
+    "Go": "#00ADD8",
+    "Java": "#b07219",
+    "Shell": "#89e051",
 }
 
 # ===========================================================================
-# Real professional background
+# Verified Professional Background
 # ===========================================================================
 
 JOURNEY_ERAS = [
-    dict(key="2020", label="FOUNDATIONS", accent="cyan",
-         note="B.Tech CS begins — The software engineering journey starts"),
-    dict(key="2022", label="FIRST BUILDS", accent="blue",
-         note="Learning HTML, CSS, JavaScript, and building early UIs"),
-    dict(key="2024", label="MERN STACK", accent="purple",
-         note="Mastering React, Node.js, and completing certifications"),
-    dict(key="2025", label="BUILD & SHIP", accent="orange",
-         note="Hackathons, CompliSec, Parlour Booking System & Internship"),
-    dict(key="2026", label="FULL STACK PRO", accent="red",
-         note="Working as Full Stack Developer at RnR Consulting"),
+    dict(
+        key="2020",
+        label="FOUNDATIONS",
+        accent="cyan",
+        note="B.Tech CS begins — software engineering foundations",
+    ),
+    dict(
+        key="2022",
+        label="FIRST BUILDS",
+        accent="blue",
+        note="Mastering HTML, CSS, JavaScript, and responsive interfaces",
+    ),
+    dict(
+        key="2024",
+        label="MERN STACK",
+        accent="purple",
+        note="React, Node.js, SQL/NoSQL certifications & Codesquadz internship",
+    ),
+    dict(
+        key="2025",
+        label="BUILD & SHIP",
+        accent="orange",
+        note="Hackathons, CompliSec, Parlour System & RnR Consulting",
+    ),
+    dict(
+        key="2026",
+        label="PRODUCTION SCALE",
+        accent="red",
+        note="Nerditia: Ek Jyot, DailyEarn, ArogyaDesk, Safar-e-90s & Expo",
+    ),
 ]
 
 JOURNEY_MILES = [
-    dict(date="2020-05", label="Class XII", sub="Ram Krishna College", lane="down", accent="cyan"),
-    dict(date="2020-09", label="B.Tech CS begins", sub="Gandhi Engineering College", lane="down", accent="cyan"),
-    dict(date="2022-11", label="First UIs", sub="Learning HTML/CSS/JS", lane="up", accent="blue"),
-    dict(date="2024-03", label="Web Dev Cert", sub="Internshala MERN Stack", lane="down", accent="purple"),
-    dict(date="2024-05", label="SQL Cert", sub="HackerRank SQL Expert", lane="down", accent="purple"),
-    dict(date="2024-09", label="Codesquadz Intern", sub="MERN Stack Developer", lane="up", accent="orange"),
-    dict(date="2025-01", label="Parlour System", sub="React & Node.js platform", lane="up", accent="orange"),
-    dict(date="2025-04", label="Yukti Sangam", sub="Hackathon 2025 Participant", lane="down", accent="orange"),
-    dict(date="2025-07", label="CompliSec", sub="Automated Vuln Scanner", lane="up", accent="orange"),
-    dict(date="2025-11", label="Full Stack Dev", sub="RnR Consulting", lane="up", accent="red"),
-    dict(date="2026-06", label="React Native", sub="Mobile Development", lane="up", accent="red"),
+    dict(date="2020-09", label="B.Tech CS", sub="Gandhi Engg College", lane="down", accent="cyan"),
+    dict(date="2022-11", label="First UIs", sub="HTML / CSS / JS", lane="up", accent="blue"),
+    dict(date="2024-03", label="Web Dev Cert", sub="Internshala MERN", lane="down", accent="purple"),
+    dict(date="2024-05", label="SQL Cert", sub="HackerRank SQL", lane="down", accent="purple"),
+    dict(date="2024-11", label="Codesquadz", sub="MERN Stack Intern", lane="up", accent="orange"),
+    dict(date="2025-04", label="RnR Consulting", sub="Full Stack Dev", lane="down", accent="orange"),
+    dict(date="2025-07", label="CompliSec", sub="Yukti Sangam 2025", lane="up", accent="orange"),
+    dict(date="2026-06", label="React Native", sub="Mobile Companion", lane="up", accent="red"),
+    dict(date="2026-10", label="Nerditia", sub="Full Stack & RN Dev", lane="down", accent="red"),
+    dict(date="2026-10", label="DailyEarn", sub="AES-GCM + OCR KYC", lane="up", accent="red"),
+    dict(date="2026-11", label="ArogyaDesk", sub="EMR, GiST & WebRTC", lane="down", accent="red"),
+    dict(date="2026-12", label="Ek Jyot", sub="Monorepo + Expo 58", lane="up", accent="red"),
 ]
 
 PUBLICATIONS = dict(
-    counts=[("2+", "YEARS", "Experience"),
-            ("10+", "PROJECTS", "Full Stack & Mobile"),
-            ("2", "CERTIFICATIONS", "2024")],
+    counts=[
+        ("2+", "YEARS", "Production Experience"),
+        ("239+", "COMMITS", "Oct–Dec 2026 Sprint"),
+        ("15+", "SHIPPED", "Web & Mobile Systems"),
+    ],
     venues=[
-        "Full Stack Developer @ RnR Consulting Private Limited (Apr 2025 - Present)",
-        "MERN Stack Developer Intern @ Codesquadz, Noida (Nov 2024 - Apr 2025)",
-        "Yukti Sangam Hackathon 2025 Participant - Built CompliSec",
-        "Certifications: Web Development (Internshala), SQL (HackerRank)"
+        "Full Stack cum React Native Dev @ Nerditia, Noida (Oct 2026 – Present)",
+        "Full Stack Developer @ RnR Consulting Pvt Ltd (Apr 2025 – Oct 2026)",
+        "MERN Stack Developer Intern @ Codesquadz, Noida (Nov 2024 – Apr 2025)",
+        "Yukti Sangam Hackathon 2025 (CompliSec) · Certs: Internshala, HackerRank SQL",
     ],
 )
 
 IMPACT = [
-    ("100%", "Responsive UI", "Tailwind CSS, ShadCN UI, Material UI and Bootstrap"),
-    ("REST", "API Integration", "Secure client-server communication and dynamic data flow"),
-    ("NoSQL/SQL", "Database Design", "MongoDB and MySQL optimized CRUD operations"),
-    ("SSO", "Authentication", "Google SSO and secure token-based user login workflows"),
+    ("AES-256", "Zero-Plaintext KYC", "GCM + AAD, HMAC blind index, Verhoeff D5 & Tesseract OCR"),
+    ("GiST+Lock", "DB Concurrency", "PostgreSQL btree_gist, advisory locks & Decimal ledger"),
+    ("PayU+S3", "FinTech & Storage", "SHA-512 multi-installments, double-entry wallet & MinIO"),
+    ("Expo 58", "RN 0.88 Mobile", "42 screens, SecureStore, PayU WebView & Push alerts"),
 ]
 
 EARLIER = []
 
-CAREER_LINE = "Full Stack Developer @ RnR Consulting · B.Tech CS — Gandhi Engineering College, 2020–24"
+CAREER_LINE = "Full Stack & React Native Developer @ Nerditia (Noida) · B.Tech CS, 2020–24"

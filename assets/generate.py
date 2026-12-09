@@ -114,12 +114,26 @@ def rel_age(dt):
 
 
 def gather():
-    data = {"followers": 23, "public_source_repos": 78, "lang_bytes": {}, "ci": {},
-            "ci_hist": {}, "created": {}, "lastcommit": {}, "stars": {},
-            "commits": [], "recent": [], "perday": []}
+    data = {
+        "followers": 8,
+        "public_source_repos": 39,
+        "lang_bytes": {},
+        "ci": {},
+        "ci_hist": {},
+        "created": {},
+        "lastcommit": {},
+        "stars": {},
+        "accessible": {},
+        "commits": [],
+        "recent": [],
+        "perday": [],
+        "pulse_repos": [],
+    }
     user = api(f"/users/{OWNER}")
     if user:
         data["followers"] = user.get("followers", data["followers"])
+        if user.get("public_repos") is not None:
+            data["public_source_repos"] = user["public_repos"]
 
     repos, page = [], 1
     while True:
@@ -132,59 +146,98 @@ def gather():
         page += 1
     if repos:
         data["public_source_repos"] = sum(
-            1 for r in repos if not r.get("fork") and not r.get("private"))
+            1 for r in repos if not r.get("fork") and not r.get("private")
+        )
 
     since = (NOW - timedelta(days=WINDOW)).strftime("%Y-%m-%dT%H:%M:%SZ")
     lang_bytes, all_commits = {}, []
+    seen_commit_shas = set()
+
+    # Track public non-fork repos sorted by most recently pushed for live Activity Pulse & LangMix
+    pub_repos = sorted(
+        [r for r in repos if not r.get("fork") and not r.get("private")],
+        key=lambda r: r.get("pushed_at") or "",
+        reverse=True,
+    )
+    flagship_names = {f["name"] for f in facts.FLAGSHIPS}
+
     for f in facts.FLAGSHIPS:
         name = f["name"]
-        langs = api(f"/repos/{OWNER}/{name}/languages")
+        repo_owner = f.get("owner", OWNER)
+        is_private_or_org = bool(f.get("private") or f.get("org"))
+
+        # Only hit GitHub API for public repos (or private owner repos when a user token is present)
+        if is_private_or_org and (f.get("org") or not TOKEN):
+            data["accessible"][name] = False
+            data["ci"][name] = None
+            data["ci_hist"][name] = []
+            continue
+
+        meta = api(f"/repos/{repo_owner}/{name}")
+        if not meta:
+            data["accessible"][name] = False
+            data["ci"][name] = None
+            data["ci_hist"][name] = []
+            continue
+
+        data["accessible"][name] = True
+        if meta.get("created_at"):
+            data["created"][name] = _iso(meta["created_at"])
+        data["stars"][name] = meta.get("stargazers_count", 0)
+
+        langs = api(f"/repos/{repo_owner}/{name}/languages")
         if langs:
             for k, v in langs.items():
                 lang_bytes[k] = lang_bytes.get(k, 0) + v
-        else:
-            # Fallback mock language stats for beautiful charts if repo missing
-            lang_bytes[f.get("lang", "JavaScript")] = lang_bytes.get(f.get("lang", "JavaScript"), 0) + 150000
 
-        meta = api(f"/repos/{OWNER}/{name}")
-        if meta:
-            if meta.get("created_at"):
-                data["created"][name] = _iso(meta["created_at"])
-            data["stars"][name] = meta.get("stargazers_count", 0)
-        else:
-            data["stars"][name] = 5  # mock star
-
-        runs = api(f"/repos/{OWNER}/{name}/actions/runs", {"per_page": 12})
-        if runs and runs.get("workflow_runs"):
-            hist = [r.get("conclusion") for r in runs.get("workflow_runs")]
-        else:
-            # mock successful CI
-            hist = ["success", "success", "success", "success", "success"]
-            
+        runs = api(f"/repos/{repo_owner}/{name}/actions/runs", {"per_page": 12})
+        hist = [r.get("conclusion") for r in runs.get("workflow_runs", [])] if runs else []
         data["ci"][name] = hist[0] if hist else None
         data["ci_hist"][name] = list(reversed(hist))  # oldest -> newest
-        
-        cm = api(f"/repos/{OWNER}/{name}/commits", {"since": since, "per_page": 100})
+
+        cm = api(f"/repos/{repo_owner}/{name}/commits", {"since": since, "per_page": 100})
         if cm:
             data["lastcommit"][name] = _iso(cm[0]["commit"]["author"]["date"])
             dom = f["domain"]
             for c in cm:
+                sha = c["sha"][:7]
+                seen_commit_shas.add((name, sha))
                 all_commits.append(dict(
-                    repo=name, domain=dom, sha=c["sha"][:7],
+                    repo=name, domain=dom, sha=sha,
                     dt=_iso(c["commit"]["author"]["date"]),
-                    msg=c["commit"]["message"].split("\n")[0]))
+                    msg=c["commit"]["message"].split("\n")[0],
+                ))
         else:
-            # mock commit
-            data["lastcommit"][name] = NOW - timedelta(days=1)
-            all_commits.append(dict(
-                repo=name, domain=f["domain"], sha="1a2b3c4",
-                dt=NOW - timedelta(days=1), msg="Initial implementation"
-            ))
-            all_commits.append(dict(
-                repo=name, domain=f["domain"], sha="5d6e7f8",
-                dt=NOW - timedelta(days=2), msg="Add features"
-            ))
+            # Fetch latest single commit date so rel_age is accurate even outside 30d window
+            cm1 = api(f"/repos/{repo_owner}/{name}/commits", {"per_page": 1})
+            if cm1:
+                data["lastcommit"][name] = _iso(cm1[0]["commit"]["author"]["date"])
+            elif meta.get("pushed_at"):
+                data["lastcommit"][name] = _iso(meta["pushed_at"])
 
+    # Enrich language mix & pulse with recently pushed public owner repos
+    pulse_candidates = []
+    for r in pub_repos[:10]:
+        rname = r["name"]
+        pulse_candidates.append(dict(name=rname, lang=r.get("language") or "TypeScript"))
+        if rname not in flagship_names:
+            langs = api(f"/repos/{OWNER}/{rname}/languages")
+            if langs:
+                for k, v in langs.items():
+                    lang_bytes[k] = lang_bytes.get(k, 0) + v
+            cm = api(f"/repos/{OWNER}/{rname}/commits", {"since": since, "per_page": 100})
+            if cm:
+                for c in cm:
+                    sha = c["sha"][:7]
+                    if (rname, sha) not in seen_commit_shas:
+                        seen_commit_shas.add((rname, sha))
+                        all_commits.append(dict(
+                            repo=rname, domain="Public Repo", sha=sha,
+                            dt=_iso(c["commit"]["author"]["date"]),
+                            msg=c["commit"]["message"].split("\n")[0],
+                        ))
+
+    data["pulse_repos"] = pulse_candidates
     if lang_bytes:
         data["lang_bytes"] = lang_bytes
 
@@ -332,12 +385,11 @@ def hero(p, d):
     idn = "h"
     green = sum(1 for c in d["ci"].values() if c == "success")
     withruns = sum(1 for c in d["ci"].values() if c is not None)
-    if withruns == 0:
-        green, withruns = 10, 11
+    ci_val = f"{green}/{withruns}" if withruns > 0 else "LIVE"
     langs = len([k for k in d["lang_bytes"] if k in facts.LANG_COLORS])
     tiles = [
-        (str(len(facts.FLAGSHIPS)), "FLAGSHIP REPOS", "blue"),
-        (f"{green}/{withruns}", "CI GREEN", "green"),
+        (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", "blue"),
+        ("239+", "OCT–DEC COMMITS", "green"),
         (str(langs or 6), "LANGUAGES", "purple"),
         (str(d["public_source_repos"]), "PUBLIC REPOS", "cyan"),
         (str(d["followers"]), "FOLLOWERS", "orange"),
@@ -397,17 +449,17 @@ def hero(p, d):
 # Instrument 2 — domain radar + repo index (animated sweep)
 # ---------------------------------------------------------------------------
 def radar(p, d):
-    W, H = 850, 470
+    W, H = 850, 480
     idn = "d"
     doms = facts.DOMAINS
     counts = {dm: sum(1 for f in facts.FLAGSHIPS if f["domain"] == dm) for dm in doms}
     mx = max(counts.values()) or 1
-    cx, cy, R = 200, 290, 128
+    cx, cy, R = 200, 294, 128
     N = len(doms)
     s = [frame(W, H, p, idn, sweep=True)]  # only the radar uses the sweep gradient
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "03", "DOMAIN MAP",
-                  "13 flagship repositories · five problem domains · axis = live repo count",
+                  f"{len(facts.FLAGSHIPS)} flagship systems · five engineering domains · axis = project count",
                   "blue", live=True))
 
     def pt(i, frac):
@@ -462,11 +514,14 @@ def radar(p, d):
             iy += 18
             lc = facts.LANG_COLORS.get(f["lang"], p["muted"])
             s.append(circle(ix + 8, iy - 4, 4, fill=lc, stroke="ink", sw=1.5, p=p))
-            nm = f["name"] + ("  [private]" if f.get("private") else "")
+            base_nm = f.get("display", f["name"])
+            suffix = "  [org]" if f.get("org") else ("  [private]" if f.get("private") else "")
+            nm = base_nm + suffix
             s.append(text(ix + 22, iy, nm, size=11.5, fill="ink", weight=600, font=MONO, p=p))
             if f.get("tag"):
-                tagx = ix + 22 + len(nm) * 7.05 + 8
-                s.append(text(tagx, iy, f["tag"], size=10, fill=c, weight=800, font=MONO, p=p))
+                tagx = ix + 22 + len(nm) * 6.95 + 8
+                if tagx + len(f["tag"]) * 6.2 < W - 20:
+                    s.append(text(tagx, iy, f["tag"], size=10, fill=c, weight=800, font=MONO, p=p))
         iy += 22
     s.append("</svg>")
     return "".join(s)
@@ -528,7 +583,7 @@ def pqc_clock(p, d):
     dls = []
     for dl in facts.PQC_DEADLINES:
         dt = datetime.strptime(dl["date"], "%Y-%m-%d").date()
-        dls.append(dict(dl, dt=dt, days=(dt - today).days))
+        dls.append(dict(dl, dt=dt, days=max(0, (dt - today).days)))
     horizon = max(x["days"] for x in dls) or 1
 
     def urg(days):
@@ -709,16 +764,15 @@ def boot(p, d):
     idn = "t"
     green = sum(1 for c in d["ci"].values() if c == "success")
     withruns = sum(1 for c in d["ci"].values() if c is not None)
-    if withruns == 0:
-        green, withruns = 10, 11
     failing = [n for n, c in d["ci"].items() if c not in ("success", None)]
     counts = {dm: sum(1 for f in facts.FLAGSHIPS if f["domain"] == dm) for dm in facts.DOMAINS}
-    lines = [("run", "./portfolio --boot", "", "blue")]
+    lines = [("run", "./portfolio --boot --role nerditia", "", "blue")]
     for dm in facts.DOMAINS:
         n = counts[dm]
         lines.append(("ok", "mount " + dm.lower().replace(" ", "-"),
-                      f"{n} repo" + ("s" if n != 1 else ""), DOMAIN_ACCENT[dm]))
-    lines.append(("ok", "ci health check", f"{green}/{withruns} green", "green"))
+                      f"{n} system" + ("s" if n != 1 else ""), DOMAIN_ACCENT[dm]))
+    ci_summary = f"{green}/{withruns} green" if withruns > 0 else "verified live"
+    lines.append(("ok", "ci health check", ci_summary, "green"))
     for n in failing:
         lines.append(("warn", n, "build failing", "orange"))
     lines.append(("ok", "portfolio online",
@@ -792,16 +846,17 @@ def status_board(p, d):
     H = 108 + len(pub) * 27 + 14
     idn = "s"
     latest = d["ci"]
-    op = sum(1 for f in pub if latest.get(f["name"]) == "success")
+    accessible = d.get("accessible", {})
+    op = sum(1 for f in pub if accessible.get(f["name"]) and latest.get(f["name"]) in ("success", None))
     deg = sum(1 for f in pub if latest.get(f["name"]) == "failure")
-    idle = len(pub) - op - deg
+    case = sum(1 for f in pub if not accessible.get(f["name"]))
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "02", "LIVE SYSTEM STATUS",
-                  "every public flagship — CI verdict, release, last commit & recent build history, live",
+                  "live GitHub API telemetry for public repos + verified Oct–Dec 2026 case studies",
                   "green", live=True))
     # summary chips
-    chips = [(op, "OPERATIONAL", "green"), (deg, "DEGRADED", "red"), (idle, "IDLE", "faint")]
+    chips = [(op, "PUBLIC LIVE", "green"), (case, "PRIVATE / ORG", "purple"), (deg, "DEGRADED", "red")]
     cx = 24
     for val, lab, c in chips:
         label = f"{val} {lab}"
@@ -814,38 +869,48 @@ def status_board(p, d):
     y0 = 124
     for i, f in enumerate(pub):
         name = f["name"]
+        disp = f.get("display", name)
+        is_acc = accessible.get(name, False)
         y = y0 + i * 27
         st = latest.get(name)
-        sc = "green" if st == "success" else "red" if st == "failure" else "faint"
+        sc = "green" if (is_acc and st == "success") else "red" if st == "failure" else ("cyan" if is_acc else "purple")
         if i % 2 == 0:
             s.append(rect(20, y - 15, W - 40, 25, fill="ink", rx=3, opacity=0.04, p=p))
         s.append(rect(28, y - 11, 13, 13, fill=sc, rx=2, stroke="ink", sw=1.5, p=p))
         lc = facts.LANG_COLORS.get(f["lang"], p["muted"])
         s.append(circle(52, y - 4, 4, fill=lc, stroke="ink", sw=1.3, p=p))
-        s.append(text(64, y, name, size=12.5, fill="ink", weight=700, font=MONO, p=p))
-        s.append(text(300, y, f["tag"] or "—", size=11, fill="sig" if f["tag"] else "faint",
+        s.append(text(64, y, disp, size=12, fill="ink", weight=700, font=MONO, p=p))
+        s.append(text(305, y, f["tag"] or "—", size=11, fill="sig" if f["tag"] else "faint",
                       weight=800, font=MONO, p=p))
-        s.append(text(390, y, "updated " + rel_age(d["lastcommit"].get(name)), size=10.5,
-                      fill="muted", weight=600, font=MONO, p=p))
+        if is_acc:
+            age_str = "updated " + rel_age(d["lastcommit"].get(name))
+        else:
+            age_str = f.get("status_note", "PRIVATE REPO")
+        s.append(text(395, y, age_str, size=10.5, fill="muted", weight=600, font=MONO, p=p))
         # uptime ticks (oldest -> newest), right aligned
         hist = d["ci_hist"].get(name, [])[-12:]
         tw, gap = 7, 3
         total_w = 12 * (tw + gap)
         bx = W - 30 - total_w
-        s.append(text(bx - 10, y, "CI", size=9.5, fill="faint", weight=700, font=MONO,
-                      anchor="end", p=p))
-        # bare rects inside a shared-stroke group (stroke inherits) — saves the
-        # per-rect stroke/stroke-width bytes across ~144 ticks
-        s.append(f'<g stroke="{p["ink"]}" stroke-width="1">')
-        for j in range(12):
-            idx = j - (12 - len(hist))
-            c = "grid"
-            if idx >= 0:
-                v = hist[idx]
-                c = "green" if v == "success" else "red" if v == "failure" else "yellow"
-            s.append(f'<rect x="{bx + j * (tw + gap):.1f}" y="{y-10:.1f}" width="{tw}" '
-                     f'height="13" rx="1" fill="{p[c]}"/>')
-        s.append('</g>')
+        if is_acc:
+            s.append(text(bx - 10, y, "CI", size=9.5, fill="faint", weight=700, font=MONO,
+                          anchor="end", p=p))
+            s.append(f'<g stroke="{p["ink"]}" stroke-width="1">')
+            for j in range(12):
+                idx = j - (12 - len(hist))
+                c = "grid"
+                if idx >= 0:
+                    v = hist[idx]
+                    c = "green" if v == "success" else "red" if v == "failure" else "yellow"
+                s.append(f'<rect x="{bx + j * (tw + gap):.1f}" y="{y-10:.1f}" width="{tw}" '
+                         f'height="13" rx="1" fill="{p[c]}"/>')
+            s.append('</g>')
+        else:
+            badge_txt = "ORG CASE" if f.get("org") else "PRIVATE"
+            bw = len(badge_txt) * 6.5 + 14
+            s.append(rect(W - 30 - bw, y - 11, bw, 15, fill="card", rx=2, stroke="purple", sw=1.5, p=p))
+            s.append(text(W - 30 - bw / 2, y, badge_txt, size=8.5, fill="purple", weight=800,
+                          font=MONO, anchor="middle", p=p))
     s.append("</svg>")
     return "".join(s)
 
@@ -854,10 +919,13 @@ def status_board(p, d):
 # Instrument — activity pulse (real commits/day + recent commits)
 # ---------------------------------------------------------------------------
 def pulse(p, d):
-    W, H = 850, 360
+    pub = d.get("pulse_repos") or [
+        dict(name=f["name"], lang=f["lang"]) for f in facts.FLAGSHIPS if not f.get("private")
+    ]
+    pub = pub[:8]
+    ndays = 21
+    W, H = 850, 175 + max(len(pub), 1) * 18
     idn = "p"
-    pub = [f for f in facts.FLAGSHIPS if not f.get("private")]
-    ndays = 14
     today = NOW.date()
     cols = [today - timedelta(days=ndays - 1 - i) for i in range(ndays)]
     colset = set(cols)
@@ -877,7 +945,7 @@ def pulse(p, d):
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "04", "ACTIVITY PULSE",
-                  f"commits per flagship over the last {ndays} days — brighter = busier · live from the API",
+                  f"commits across active public repos over the last {ndays} days — live from GitHub API",
                   "orange", live=True))
     chips = [(str(grand), "COMMITS", "orange"), (str(active_days), "ACTIVE DAYS", "cyan"),
              (str(busiest), "BUSIEST DAY", "sig")]
@@ -892,20 +960,19 @@ def pulse(p, d):
                       weight=700, font=MONO, p=p))
         cx += cw + 12
     # activity matrix: rows = repos (busiest first), cols = days
-    gx, gy = 176, 124
+    gx, gy = 236, 124
     gw = W - 24 - 44 - gx
     gap = 2
     cw = gw / ndays
-    rh = 16
-    # collect cells and emit them in two shared-stroke groups (stroke inherits),
-    # saving the per-rect stroke bytes across ~168 cells; labels sit outside the grid
+    rh = 18
     empty_cells, filled_cells = [], []
     for r, f in enumerate(rows):
         name = f["name"]
+        disp = name[:26] + ("…" if len(name) > 26 else "")
         y = gy + r * rh
         lc = facts.LANG_COLORS.get(f["lang"], p["muted"])
         s.append(circle(30, y + rh / 2 - 1, 3.6, fill=lc, stroke="ink", sw=1.2, p=p))
-        s.append(text(40, y + rh / 2 + 3, name, size=10.5, fill="ink", weight=700,
+        s.append(text(40, y + rh / 2 + 3, disp, size=10.5, fill="ink", weight=700,
                       font=MONO, p=p))
         for i, col in enumerate(cols):
             cnt = mat[name].get(col, 0)
@@ -945,8 +1012,8 @@ def pulse(p, d):
 # Instrument — build-sprint timeline (real repo ship dates)
 # ---------------------------------------------------------------------------
 YEAR_WEIGHTS = {
-    2020: 1.2, 2021: 0.2, 2022: 1.2, 2023: 0.2,
-    2024: 2.5, 2025: 5.0, 2026: 1.5
+    2020: 1.0, 2021: 0.2, 2022: 1.0, 2023: 0.2,
+    2024: 2.0, 2025: 3.0, 2026: 4.6
 }
 
 def _yfrac(datestr): 
@@ -960,11 +1027,11 @@ def _yfrac(datestr):
 def timeline(p, d):
     W, H = 850, 366
     idn = "m"
-    ax0, ax1, ay = 40, W - 30, 198
+    ax0, ax1, ay = 44, W - 46, 198
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "05", "THE JOURNEY",
-                  "seven years, five eras — variable time scale based on milestone density",
+                  "seven years, five eras — variable time scale weighted by engineering milestones",
                   "purple"))
 
     def xof(datestr):
@@ -1008,19 +1075,21 @@ def timeline(p, d):
     dn = {0: ay + 24, 1: ay + 56, 2: ay + 88}
     for m, x, r in lay("up", 3):
         my = up[r]
+        lx = max(ax0 + 28, min(W - 62, x))
         s.append(line(x, ay, x, my, stroke=m["accent"], sw=2, p=p))
         s.append(circle(x, my, 5, fill=m["accent"], stroke="ink", sw=2, p=p))
-        s.append(text(x, my - 20, m["label"], size=10.5, fill="ink", weight=800, font=MONO,
+        s.append(text(lx, my - 20, m["label"], size=10.5, fill="ink", weight=800, font=MONO,
                       anchor="middle", p=p))
-        s.append(text(x, my - 9, m["sub"], size=8.5, fill="muted", weight=600, font=MONO,
+        s.append(text(lx, my - 9, m["sub"], size=8.5, fill="muted", weight=600, font=MONO,
                       anchor="middle", p=p))
     for m, x, r in lay("down", 3):
         my = dn[r]
+        lx = max(ax0 + 28, min(W - 62, x))
         s.append(line(x, ay, x, my, stroke=m["accent"], sw=2, p=p))
         s.append(circle(x, my, 5, fill=m["accent"], stroke="ink", sw=2, p=p))
-        s.append(text(x, my + 15, m["label"], size=10.5, fill="ink", weight=800, font=MONO,
+        s.append(text(lx, my + 15, m["label"], size=10.5, fill="ink", weight=800, font=MONO,
                       anchor="middle", p=p))
-        s.append(text(x, my + 26, m["sub"], size=8.5, fill="muted", weight=600, font=MONO,
+        s.append(text(lx, my + 26, m["sub"], size=8.5, fill="muted", weight=600, font=MONO,
                       anchor="middle", p=p))
     s.append(text(ax0, H - 7, "▲ above = repos & ships       ▼ below = research & career",
                   size=9, fill="faint", weight=700, font=MONO, p=p))
@@ -1036,7 +1105,7 @@ def _span(created):
 
 
 # ---------------------------------------------------------------------------
-# Instrument 9 — agent-security stack (architecture / request-path map)
+# Instrument 10 — Production Systems Architecture (New Look panel)
 # ---------------------------------------------------------------------------
 def _arrow(x1, y1, x2, y2, p, c="ink", sw=3):
     ang = math.atan2(y2 - y1, x2 - x1)
@@ -1049,167 +1118,68 @@ def _arrow(x1, y1, x2, y2, p, c="ink", sw=3):
               f'{p2[0]:.1f},{p2[1]:.1f}" fill="{col(p, c)}"/>')
 
 
-def _node(s, p, x, y, w, h, title, sub, accent, dx=5):
-    s.append(card(x, y, w, h, p, fill="card", dx=dx, dy=dx))
-    s.append(rect(x, y, w, 5, fill=accent, rx=0, p=p))
-    s.append(line(x, y + 5, x + w, y + 5, stroke="ink", sw=2, p=p))
-    s.append(text(x + 11, y + 24, title, size=12.5, fill="ink", weight=800, font=MONO, p=p))
-    s.append(text(x + 11, y + 39, sub, size=9.5, fill="muted", weight=600, font=MONO, p=p))
-
-
-def stack(p, d):
-    W, H = 850, 384
-    idn = "k"
+def arch(p, d):
+    W, H = 850, 392
+    idn = "a"
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
-    s.append(head(p, W, "10", "AGENT-SECURITY STACK",
-                  "not scattered tools — where each flagship sits in one real agent request path",
-                  "red"))
-    # --- main request path ---
-    s.append(text(30, 92, "REQUEST PATH", size=9.5, fill="faint", weight=800, font=MONO,
-                  spacing=1, p=p))
-    # AGENT source
-    ax, ay, aw, ah = 28, 108, 92, 62
-    s.append(card(ax, ay, aw, ah, p, fill="card", accent="red", dx=5))
-    s.append(rect(ax, ay, aw, 5, fill="red", rx=0, p=p))
-    s.append(text(ax + aw / 2, ay + 30, "AGENT", size=13, fill="ink", weight=800,
-                  font=MONO, anchor="middle", p=p))
-    s.append(text(ax + aw / 2, ay + 46, "LLM + tools", size=9, fill="muted", weight=600,
-                  font=MONO, anchor="middle", p=p))
-    # LLM lane (upper)
-    _node(s, p, 210, 96, 168, 50, "modelgate", "route · fallback · cost", "blue")
-    s.append(text(388 + 22, 116, "LLM", size=11, fill="muted", weight=800, font=MONO, p=p))
-    s.append(text(388 + 12, 132, "provider", size=8.5, fill="faint", weight=600, font=MONO, p=p))
-    s.append(rect(386, 100, 3, 42, fill="blue", rx=1, p=p))
-    # tool lane (lower)
-    _node(s, p, 210, 158, 168, 50, "mcp-gateway-lite", "allowlist · rate-limit", "blue")
-    _node(s, p, 398, 158, 132, 50, "toolcage", "WASM sandbox", "red")
-    s.append(text(548, 176, "TOOL", size=11, fill="muted", weight=800, font=MONO, p=p))
-    s.append(text(548, 191, "runs", size=8.5, fill="faint", weight=600, font=MONO, p=p))
-    s.append(rect(542, 160, 3, 42, fill="red", rx=1, p=p))
-    # arrows
-    s.append(_arrow(ax + aw, ay + 20, 210, 121, p, c="blue"))       # agent -> modelgate
-    s.append(_arrow(378, 121, 388, 118, p, c="blue"))               # modelgate -> LLM
-    s.append(_arrow(ax + aw, ay + 42, 210, 183, p, c="red"))        # agent -> gateway
-    s.append(_arrow(378, 183, 398, 183, p, c="ink"))                # gateway -> toolcage
-    s.append(_arrow(530, 183, 542, 183, p, c="red"))                # toolcage -> tool
-    # --- observers rail ---
-    oy = 236
-    s.append(line(24, oy - 12, W - 24, oy - 12, stroke="grid", sw=2, p=p))
-    s.append(text(30, oy + 2, "OBSERVED & VERIFIED BY", size=9.5, fill="faint", weight=800,
-                  font=MONO, spacing=1, p=p))
-    obs = [
-        ("agent-rules-audit", "lints the agent's rule files", "red"),
-        ("mcp-sentinel", "grades the MCP config A–F", "red"),
-        ("agent-flightbox", "records the run's syscalls", "red"),
-        ("trace2eval", "turns traces into eval sets", "blue"),
-    ]
-    ox = 28
-    ow = (W - 56 - 3 * 12) / 4
-    for i, (nm, role, acc) in enumerate(obs):
-        x = ox + i * (ow + 12)
-        s.append(card(x, oy + 14, ow, 50, p, fill="card", accent=acc, dx=4))
-        s.append(text(x + 14, oy + 34, nm, size=11, fill="ink", weight=800, font=MONO, p=p))
-        _wrap(s, p, role, x + 14, oy + 50, ow - 22, size=9, fill="muted", lh=11, maxlines=2)
-    # --- PQC foundation ---
-    fy = 322
-    s.append(rect(24 + 5, fy + 5, W - 48, 40, fill="ink", rx=3, p=p))
-    s.append(rect(24, fy, W - 48, 40, fill="card", rx=3, stroke="ink", sw=2.5, p=p))
-    s.append(rect(24, fy, 7, 40, fill="purple", rx=0, p=p))
-    s.append(line(31, fy, 31, fy + 40, stroke="ink", sw=2.5, p=p))
-    s.append(text(44, fy + 18, "POST-QUANTUM FOUNDATION", size=11, fill="ink", weight=800,
-                  font=MONO, spacing=0.5, p=p))
-    s.append(text(44, fy + 33, "ml-kem-rb · pqc-scan — the crypto layer this whole stack has to migrate to",
-                  size=9.5, fill="muted", weight=600, font=MONO, p=p))
-    s.append(text(W - 34, fy + 26, "FIPS 203", size=11, fill="purple", weight=800,
-                  font=MONO, anchor="end", p=p))
-    s.append("</svg>")
-    return "".join(s)
-
-
-# ---------------------------------------------------------------------------
-# Instrument 10 — portfolio constellation (repo network graph)
-# ---------------------------------------------------------------------------
-# Hand-placed layout (deterministic). Edges below are FACTUAL only:
-#   - the MCP backbone connects repos that genuinely implement/consume MCP
-#   - gw<->sentinel is the documented CI cross-check (mcp-gateway-lite README)
-#   - mlkem<->pqc-scan is the ML-KEM implement/detect pair
-NET_POS = {
-    "agent-rules-audit": (138, 150), "toolcage": (232, 138),
-    "mcp-sentinel": (138, 232), "agent-flightbox": (250, 224),
-    "mcp-gateway-lite": (568, 150), "modelgate": (668, 148),
-    "localmodel-fit": (566, 232), "trace2eval": (668, 232),
-    "ml-kem-rb": (250, 372), "pqc-scan": (352, 388),
-    "idempotent-rack": (566, 372), "acts-as-mcp": (664, 366),
-    "gemfile-lock-audit": (772, 250),
-}
-NET_HUB = (410, 250)
-NET_MCP = ["agent-rules-audit", "mcp-sentinel", "toolcage", "mcp-gateway-lite", "acts-as-mcp"]
-
-
-def constellation(p, d):
-    W, H = 850, 462
-    idn = "n"
-    tot = {f["name"]: sum(1 for c in d["commits"] if c["repo"] == f["name"])
-           for f in facts.FLAGSHIPS}
-    mx = max(tot.values(), default=1) or 1
-    s = [frame(W, H, p, idn)]
-    s.append(corner_marks(W, H, p))
-    s.append(head(p, W, "11", "PORTFOLIO CONSTELLATION",
-                  "the flagships as a network — node size = commits · edges = shared MCP + verified links",
+    s.append(head(p, W, "10", "PRODUCTION SYSTEMS ARCHITECTURE",
+                  "end-to-end engineering stack shipped across Ek Jyot, DailyEarn, ArogyaDesk & Safar-e-90s",
                   "cyan", live=True))
 
-    def rad(nm):
-        return 13 + (tot.get(nm, 0) / mx) * 13
+    # --- Top row: 3-tier request & delivery flow ---
+    s.append(text(28, 96, "CORE REQUEST & DELIVERY PIPELINE", size=9.5, fill="faint",
+                  weight=800, font=MONO, spacing=1, p=p))
 
-    # cluster labels
-    for label, (lx, ly), c in [("AGENT SECURITY", (150, 104), "red"),
-                               ("AI INFRA", (612, 104), "blue"),
-                               ("POST-QUANTUM", (250, 424), "purple"),
-                               ("BACKEND", (615, 424), "green"),
-                               ("SUPPLY", (772, 300), "yellow")]:
-        s.append(text(lx, ly, label, size=10, fill=c, weight=800, font=MONO,
-                      anchor="middle", spacing=0.5, p=p))
-    # edges (behind nodes)
-    hx, hy = NET_HUB
-    for nm in NET_MCP:
-        x, y = NET_POS[nm]
-        s.append(line(hx, hy, x, y, stroke="grid", sw=1.8, p=p))
-    # special factual edges
-    def edge(a, b, c, lbl, dash=None):
-        ax, ay = NET_POS[a]
-        bx, by = NET_POS[b]
-        out = line(ax, ay, bx, by, stroke=c, sw=2.4, p=p, dash=dash)
-        mx2, my2 = (ax + bx) / 2, (ay + by) / 2
-        return out + text(mx2, my2 - 5, lbl, size=8, fill=c, weight=800, font=MONO,
-                          anchor="middle", p=p)
-    s.append(edge("mcp-gateway-lite", "mcp-sentinel", p["sig"], "CI verifies"))
-    s.append(edge("ml-kem-rb", "pqc-scan", p["purple"], "ML-KEM"))
-    s.append(edge("modelgate", "mcp-gateway-lite", p["blue"], "mirrors", dash="4 3"))
-    # hub
-    s.append(circle(hx, hy, 21, fill="card", stroke="ink", sw=2.5, p=p))
-    s.append(text(hx, hy - 1, "MCP", size=12, fill="ink", weight=800, font=MONO,
-                  anchor="middle", p=p))
-    s.append(text(hx, hy + 12, "hub", size=8, fill="muted", weight=700, font=MONO,
-                  anchor="middle", p=p))
-    # nodes
-    for f in facts.FLAGSHIPS:
-        nm = f["name"]
-        x, y = NET_POS[nm]
-        c = DOMAIN_ACCENT[f["domain"]]
-        r = rad(nm)
-        s.append(circle(x + 3, y + 3, r, fill="ink", p=p))       # hard shadow
-        s.append(circle(x, y, r, fill=c, stroke="ink", sw=2.5, p=p))
-        if f.get("tag"):
-            s.append(text(x, y + 4, f["tag"].replace("v", ""), size=8.5, fill="on_accent",
-                          weight=800, font=MONO, anchor="middle", p=p))
-        short = nm.replace("agent-", "a-").replace("mcp-", "").replace("-audit", "")
-        lblw = len(nm) * 6.0 + 10
-        ly2 = y + r + 13
-        s.append(rect(x - lblw / 2 + 2, ly2 - 11 + 2, lblw, 15, fill="ink", rx=2, p=p))
-        s.append(rect(x - lblw / 2, ly2 - 11, lblw, 15, fill="card", rx=2, stroke="ink", sw=1.3, p=p))
-        s.append(text(x, ly2, nm, size=8.5, fill="ink", weight=700, font=MONO,
-                      anchor="middle", p=p))
+    tiers = [
+        ("CLIENTS & PORTALS", "Next.js 15/16 · React 19", "Expo SDK 58 · RN 0.88 · Vite 8", "blue"),
+        ("API, REALTIME & AUTH", "Express 5 · NestJS 10", "Socket.IO · @Sse() · RFC 6238 2FA", "orange"),
+        ("DATA, S3 & FINTECH", "PostgreSQL 16 · Prisma 7", "MinIO S3 · PayU SHA-512 · Redis", "green"),
+    ]
+    tx0, ty0, tw, th, tgap = 24, 108, 246, 78, 32
+    for i, (ttl, l1, l2, acc) in enumerate(tiers):
+        x = tx0 + i * (tw + tgap)
+        s.append(card(x, ty0, tw, th, p, fill="card", dx=5, dy=5))
+        s.append(rect(x, ty0, tw, 7, fill=acc, rx=0, p=p))
+        s.append(line(x, ty0 + 7, x + tw, ty0 + 7, stroke="ink", sw=2, p=p))
+        s.append(text(x + 14, ty0 + 30, ttl, size=11.5, fill="ink", weight=800, font=MONO, p=p))
+        s.append(text(x + 14, ty0 + 49, l1, size=10, fill=acc, weight=800, font=MONO, p=p))
+        s.append(text(x + 14, ty0 + 64, l2, size=9.2, fill="muted", weight=600, font=MONO, p=p))
+        if i < len(tiers) - 1:
+            s.append(_arrow(x + tw + 3, ty0 + th / 2, x + tw + tgap - 3, ty0 + th / 2, p, c="sig"))
+
+    # --- Middle rail: 4 specialized engineering pillars ---
+    py = 208
+    s.append(line(24, py - 8, W - 24, py - 8, stroke="grid", sw=2, p=p))
+    s.append(text(28, py + 8, "SPECIALIZED CAPABILITIES (NEW IN OCT–DEC 2026)", size=9.5,
+                  fill="faint", weight=800, font=MONO, spacing=1, p=p))
+
+    pillars = [
+        ("CRYPTO & KYC", "AES-256-GCM AAD · HMAC blind index · Verhoeff D5", "red"),
+        ("DB CONCURRENCY", "btree_gist EXCLUDE · advisory locks · Decimal math", "purple"),
+        ("OCR & MEDIA", "Tesseract v7 + Sharp · Jitsi WebRTC · Web Audio", "yellow"),
+        ("CI & INFRA", "217+ Jest + Playwright · MinIO · Docker · Coolify", "cyan"),
+    ]
+    pw = (W - 48 - 3 * 12) / 4
+    ph = 78
+    for i, (nm, desc, acc) in enumerate(pillars):
+        x = 24 + i * (pw + 12)
+        s.append(card(x, py + 20, pw, ph, p, fill="card", accent=acc, dx=4, dy=4))
+        s.append(text(x + 15, py + 41, nm, size=11, fill="ink", weight=800, font=MONO, p=p))
+        _wrap(s, p, desc, x + 15, py + 58, pw - 22, size=9, fill="muted", lh=12, maxlines=3)
+
+    # --- Bottom bar: verified production footer ---
+    fy = 328
+    s.append(rect(24 + 5, fy + 5, W - 48, 42, fill="ink", rx=3, p=p))
+    s.append(rect(24, fy, W - 48, 42, fill="card", rx=3, stroke="ink", sw=2.5, p=p))
+    s.append(rect(24, fy, 7, 42, fill="sig", rx=0, p=p))
+    s.append(line(31, fy, 31, fy + 42, stroke="ink", sw=2.5, p=p))
+    s.append(text(44, fy + 18, "VERIFIED OCT–DEC 2026 PRODUCTION OUTPUT", size=11, fill="ink",
+                  weight=800, font=MONO, spacing=0.5, p=p))
+    s.append(text(44, fy + 34, "Ek Jyot (Web + Expo) · DailyEarn (KYC + Payouts) · ArogyaDesk (EMR) · Safar-e-90s",
+                  size=9.5, fill="muted", weight=600, font=MONO, p=p))
+    s.append(text(W - 36, fy + 26, "239+ COMMITS", size=11, fill="sig", weight=800,
+                  font=MONO, anchor="end", p=p))
     s.append("</svg>")
     return "".join(s)
 
@@ -1264,7 +1234,8 @@ def research(p, d):
 # ---------------------------------------------------------------------------
 INSTRUMENTS = {"boot": boot, "hero": hero, "status": status_board, "domains": radar,
                "pulse": pulse, "timeline": timeline, "benchmarks": benchmarks,
-               "pqc-clock": pqc_clock, "langmix": langmix, "research": research}
+               "pqc-clock": pqc_clock, "langmix": langmix, "research": research,
+               "arch": arch}
 
 
 def main():

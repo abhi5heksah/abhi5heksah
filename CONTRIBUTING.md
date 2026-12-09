@@ -1,74 +1,56 @@
 # Contributing to My Projects
 
-Thank you for your interest in contributing! I welcome contributions from everyone.
+Thank you for your interest in contributing to any of my public repositories!
 
 ## 🎯 Getting Started
 
-1. **Fork the repository** - Create your own fork of the project
-2. **Clone the fork** - Clone it to your local machine
-3. **Create a branch** - Use descriptive branch names (e.g., `feature/add-ai-model`, `fix/data-pipeline`)
-4. **Make changes** - Implement your improvements
-5. **Commit properly** - Use clear, conventional commit messages
-6. **Push & Create PR** - Submit a pull request with detailed description
+1. **Fork the repository** on GitHub.
+2. **Clone your fork** locally.
+3. **Create a feature branch** (e.g., `feat/totp-recovery-codes`, `fix/minio-mime-check`).
+4. **Make your changes** with clear tests and documentation.
+5. **Commit** using Conventional Commits.
+6. **Open a Pull Request** describing what changed and why.
 
 ## 📝 Commit Convention
 
 Follow [Conventional Commits](https://www.conventionalcommits.org/):
 
-```
-type(scope): subject
+```text
+type(scope): concise description
 
-body
-
-footer
+Optional body explaining context and trade-offs.
 ```
 
-### Types
-- `feat`: A new feature
-- `fix`: A bug fix
-- `docs`: Documentation only
-- `style`: Code style changes
-- `refactor`: Code refactoring
-- `perf`: Performance improvements
-- `test`: Test additions/modifications
-- `chore`: Build, dependency updates, etc.
+### Common Types
+- `feat`: New feature or capability
+- `fix`: Bug fix
+- `docs`: Documentation updates
+- `refactor`: Code cleanup without behavior change
+- `perf`: Performance improvement
+- `test`: Adding or updating Jest / Playwright / `node --test` suites
+- `chore`: Build, CI, or dependency maintenance
 
 ### Examples
-```
-feat(ai): add RAG pipeline support
-fix(api): handle null responses in data parser
-docs(setup): update installation instructions
+```text
+feat(auth): add RFC 6238 TOTP recovery code rotation
+fix(storage): reject spoofed MIME extensions via magic-byte check
+docs(readme): update PostgreSQL btree_gist setup instructions
 ```
 
 ## ✅ Pull Request Checklist
 
-- [ ] Code follows project style guidelines
-- [ ] Tests are added/updated
-- [ ] Documentation is updated
-- [ ] No breaking changes (or documented in PR)
-- [ ] Commits are squashed and well-formatted
-- [ ] PR description explains the change
+- [ ] Code matches the repository's TypeScript / ESLint / `oxlint` rules
+- [ ] Tests are added or updated (`jest`, `playwright`, or `node --test`)
+- [ ] Relevant docs / README sections are updated
+- [ ] No `.env` files, credentials, or database dumps are included
 
-## 🚀 Areas for Contribution
+## 🚀 Areas Welcome for Contributions
 
-1. **AI/ML Features** - Model optimization, new algorithms, RAG improvements
-2. **Bug Fixes** - Performance issues, edge cases, error handling
-3. **Documentation** - Better examples, tutorials, API documentation
-4. **Testing** - Unit tests, integration tests, edge case coverage
-5. **DevOps** - CI/CD improvements, Docker optimization, cloud setup
-6. **Frontend** - UI improvements, accessibility, responsive design
+1. **Frontend & Accessibility:** React / Next.js UI improvements and WCAG 2.2 AA compliance
+2. **Mobile (Expo / RN):** Cross-platform performance and native UI polish
+3. **Backend & Data Integrity:** PostgreSQL query optimization, validation, and error handling
+4. **Testing & CI:** Unit, integration, and Playwright E2E coverage
+5. **Documentation:** Clear setup guides, architecture notes, and examples
 
 ## 📧 Questions?
-
-- Open an issue for discussions
-- Tag me for code reviews
-- Check existing issues first
-
-## 📜 Code of Conduct
-
-- Be respectful and constructive
-- Provide helpful feedback
-- Follow inclusive language
-- Report issues professionally
-
-Thank you for contributing! 🙌
+Open an issue or reach out at [abhisheksah2711@gmail.com](mailto:abhisheksah2711@gmail.com).
