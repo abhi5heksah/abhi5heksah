@@ -72,7 +72,13 @@ SHORT_DOMAIN = {
 # ---------------------------------------------------------------------------
 # GitHub API
 # ---------------------------------------------------------------------------
+_RATE_LIMITED = False
+
+
 def api(path, params=None):
+    global _RATE_LIMITED
+    if _RATE_LIMITED:
+        return None
     url = f"https://api.github.com{path}"
     if params:
         from urllib.parse import urlencode
@@ -85,7 +91,12 @@ def api(path, params=None):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.loads(r.read().decode())
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError) as e:
+    except urllib.error.HTTPError as e:
+        if e.code == 403:
+            _RATE_LIMITED = True
+        print(f"  ! api {path} failed: {e}", file=sys.stderr)
+        return None
+    except (urllib.error.URLError, TimeoutError) as e:
         print(f"  ! api {path} failed: {e}", file=sys.stderr)
         return None
 
@@ -215,16 +226,18 @@ def gather():
             elif meta.get("pushed_at"):
                 data["lastcommit"][name] = _iso(meta["pushed_at"])
 
-    # Enrich language mix & pulse with recently pushed public owner repos
+    # Enrich language mix & pulse with public owner repos that contain code
     pulse_candidates = []
-    for r in pub_repos[:10]:
+    for idx, r in enumerate(pub_repos):
         rname = r["name"]
-        pulse_candidates.append(dict(name=rname, lang=r.get("language") or "TypeScript"))
-        if rname not in flagship_names:
+        if idx < 10:
+            pulse_candidates.append(dict(name=rname, lang=r.get("language") or "TypeScript"))
+        if rname not in flagship_names and r.get("language") is not None:
             langs = api(f"/repos/{OWNER}/{rname}/languages")
             if langs:
                 for k, v in langs.items():
                     lang_bytes[k] = lang_bytes.get(k, 0) + v
+        if idx < 10 and rname not in flagship_names:
             cm = api(f"/repos/{OWNER}/{rname}/commits", {"since": since, "per_page": 100})
             if cm:
                 for c in cm:
@@ -238,7 +251,8 @@ def gather():
                         ))
 
     data["pulse_repos"] = pulse_candidates
-    if lang_bytes:
+    # Guard against partial data if an unauthenticated local run hits GitHub's 60 req/hr limit
+    if lang_bytes and not _RATE_LIMITED:
         data["lang_bytes"] = lang_bytes
 
     all_commits.sort(key=lambda c: c["dt"], reverse=True)
@@ -712,18 +726,20 @@ def squarify(sizes, x, y, dx, dy):
 
 
 def langmix(p, d):
-    W, H = 850, 320
+    W, H = 850, 346
     idn = "l"
-    lb = d["lang_bytes"] or {"Go": 351152, "Rust": 224529, "Ruby": 156837,
-                             "Python": 118975, "JavaScript": 100465, "Shell": 26261}
+    lb = d["lang_bytes"] or {
+        "TypeScript": 226853, "Python": 68509, "CSS": 12089,
+        "JavaScript": 2711, "HTML": 2518, "Shell": 446,
+    }
     items = sorted(lb.items(), key=lambda kv: kv[1], reverse=True)
     total = sum(v for _, v in items) or 1
     s = [frame(W, H, p, idn)]
     s.append(corner_marks(W, H, p))
     s.append(head(p, W, "09", "CODEBASE COMPOSITION",
-                  "every byte across the public flagships, area-proportional · computed live from the API",
+                  "every byte across active public repositories, area-proportional · computed live from the API",
                   "cyan", live=True))
-    tx, ty, tw, th = 24, 86, W - 48, H - 100
+    tx, ty, tw, th = 24, 86, W - 48, 214
     area = tw * th
     rects = squarify([v / total * area for _, v in items], tx, ty, tw, th)
     # tile fills first, then a unified ink border grid on top for clean shared edges
@@ -748,10 +764,21 @@ def langmix(p, d):
             s.append(text(rx + 8, ry + 19, lang, size=12, fill=tcol, weight=800, font=MONO, p=p))
             s.append(text(rx + 8, ry + 34, f"{pct:.1f}%", size=11, fill=tcol, weight=700,
                           font=MONO, opacity=0.9, p=p))
-        else:
-            s.append(text(rx + rw / 2, ry + rh / 2 + 4, f"{pct:.0f}%", size=11, fill=tcol,
+        elif rw > 22 and rh > 18:
+            s.append(text(rx + rw / 2, ry + rh / 2 + 4, f"{pct:.0f}%", size=10.5, fill=tcol,
                           weight=800, font=MONO, anchor="middle", p=p))
     s.append(rect(tx, ty, tw, th, fill="none", rx=2, stroke="ink", sw=3.5, p=p))
+    # Compact legend strip so small treemap slices are always readable
+    lx, ly = 24, 322
+    for lang, v in items[:7]:
+        pct = v / total * 100
+        lbl = f"{lang} {pct:.1f}%"
+        c = facts.LANG_COLORS.get(lang, p["muted"])
+        if lx + len(lbl) * 6.4 + 26 > W - 24:
+            break
+        s.append(rect(lx, ly - 10, 11, 11, fill=c, rx=2, stroke="ink", sw=1.5, p=p))
+        s.append(text(lx + 16, ly, lbl, size=10, fill="muted", weight=700, font=MONO, p=p))
+        lx += len(lbl) * 6.4 + 28
     s.append("</svg>")
     return "".join(s)
 
