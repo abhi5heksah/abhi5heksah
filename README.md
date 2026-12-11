@@ -38,7 +38,7 @@
 ```yaml
 developer: Abhishek Kumar Sah (@abhi5heksah)
 current_role: Full Stack cum React Native Developer @ Nerditia (Noida, India) · Oct 2026 – Present
-previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Oct 2026
+previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Aug 2026
 education: B.Tech in Computer Science & Engineering, Gandhi Engineering College (2020 – 2024)
 focus: Full-Stack Web Architecture · React Native · PostgreSQL Concurrency · Zero-Plaintext Cryptography
 ```
