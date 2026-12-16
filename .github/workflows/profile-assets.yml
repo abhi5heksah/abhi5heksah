@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-assets
+  group: profile-main-writer
   cancel-in-progress: false
 
 jobs:
@@ -40,5 +40,6 @@ jobs:
             echo "No asset changes."
           else
             git commit -m "chore: refresh live Stark profile data [skip ci]"
+            git pull --rebase origin main
             git push
           fi
