@@ -237,9 +237,9 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- ⏳ BENCHMARKS & TIME-STONE ROADMAP -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg?v=3">
-  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg?v=4">
+  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg?v=4" width="100%"/>
 </picture>
 
 <br/><br/>

@@ -285,7 +285,7 @@ ROADMAP_DEADLINES = [
     dict(
         date="2027-09-01",
         label="Cloud & AWS SAA",
-        note="Master Kubernetes, Terraform & AWS Solutions Architect Associate",
+        note="Master Kubernetes, Terraform & AWS Solutions Architect",
         accent="gold",
     ),
     dict(

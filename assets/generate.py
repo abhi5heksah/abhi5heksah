@@ -949,58 +949,230 @@ def build_squad_domains(p):
 
 
 # ---------------------------------------------------------------------------
-# 6. VERIFIED BENCHMARKS & TIME-STONE ROADMAP (1280 x 540)
+# 6. STARK INFINITY BENCHMARK REACTORS & EYE OF AGAMOTTO ROADMAP (1280 x 640)
 # ---------------------------------------------------------------------------
 def build_benchmarks_roadmap(p):
-    defs_shell, rect_shell = panel_shell(1280, 540, p, "br", "green", "gold")
+    extra = (
+        ".pulse-ring{animation:pring 2.8s ease-out infinite}\n"
+        "@keyframes pring{0%{transform:scale(1);opacity:.75}100%{transform:scale(1.95);opacity:0}}\n"
+        ".eq1{transform-box:fill-box;transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}\n"
+        ".eq2{transform-box:fill-box;transform-origin:bottom;animation:eq .7s ease-in-out .2s infinite alternate}\n"
+        ".eq3{transform-box:fill-box;transform-origin:bottom;animation:eq 1.1s ease-in-out .4s infinite alternate}\n"
+        "@keyframes eq{from{transform:scaleY(.35)}to{transform:scaleY(1)}}\n"
+    )
+    defs_shell, rect_shell = panel_shell(1280, 640, p, "br", "green", "gold")
 
-    b_cards = []
-    by = 132
-    for b in facts.BENCHMARKS:
-        col = p[b["accent"]]
-        bw = b["bar"] * 220
-        b_cards.append(
-            f'<rect x="48" y="{by}" width="570" height="84" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<rect x="48" y="{by}" width="5" height="84" rx="2.5" fill="{col}"/>'
-            f'<text class="jbb" x="68" y="{by+24}" font-size="10" fill="{col}" letter-spacing="1.2">{esc(b["hero"])} &#183; {esc(b["repo"])}</text>'
-            f'<text class="sg" x="68" y="{by+50}" font-size="22" fill="{p["ink"]}">{esc(b["value"])}</text>'
-            f'<text class="jb" x="68" y="{by+70}" font-size="11" fill="{p["muted"]}">{esc(b["detail"])}</text>'
-            f'<rect x="378" y="{by+40}" width="220" height="8" rx="4" fill="{p["bar_bg"]}"/>'
-            f'<rect x="378" y="{by+40}" width="{bw:.1f}" height="8" rx="4" fill="{col}"/>'
+    # Circular portal clip + feather mask for Doctor Strange live animation
+    pcx, pcy, pr = 1122, 134, 80
+    strange_defs = (
+        f'<radialGradient id="brGlow1"><stop offset="0" stop-color="{p["green"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["green"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="brGlow2"><stop offset="0" stop-color="{p["gold"]}" stop-opacity=".24"/><stop offset="1" stop-color="{p["gold"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="portalFade"><stop offset="0" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>'
+        f'<mask id="portalMask" maskUnits="userSpaceOnUse" x="{pcx-pr}" y="{pcy-pr}" width="{pr*2}" height="{pr*2}">'
+        f'<circle cx="{pcx}" cy="{pcy}" r="{pr}" fill="url(#portalFade)"/></mask>'
+        f'<clipPath id="portalClip"><circle cx="{pcx}" cy="{pcy}" r="{pr}"/></clipPath>'
+        f'<linearGradient id="conduitG" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".1"/>'
+        f'<stop offset=".5" stop-color="{p["gold"]}" stop-opacity=".75"/>'
+        f'<stop offset="1" stop-color="{p["green"]}" stop-opacity=".1"/></linearGradient>'
+    )
+
+    # 2x2 Holographic Arc-Reactor Telemetry Pods
+    pod_specs = [
+        dict(
+            repo="ArogyaDesk", hero="HULK · DB", pill="CI PASS",
+            val="217 TESTS", line1="Jest + Supertest suites", line2="Playwright E2E · GiST",
+            pct=96, acc="green", eq=False,
+        ),
+        dict(
+            repo="Ek Jyot", hero="IRON MAN · OPS", pill="PROD SCALE",
+            val="28 MODULES", line1="61 test suites · Prisma", line2="MinIO S3 · PayU Wallet",
+            pct=92, acc="cyan", eq=False,
+        ),
+        dict(
+            repo="DailyEarn", hero="CAPTAIN · SHIELD", pill="ZERO-PII",
+            val="AES-256-GCM", line1="AAD + HMAC Blind Index", line2="Verhoeff + Tesseract OCR",
+            pct=98, acc="red", eq=False,
+        ),
+        dict(
+            repo="Safar-e-90s", hero="WANDA · AUDIO", pill="MEDIA UI",
+            val="792 TRACKS", line1="Web Audio Synth Engine", line2="MediaSession · Canvas",
+            pct=90, acc="pink", eq=True,
+        ),
+    ]
+
+    pods = []
+    r_gauge = 33
+    circ = 2 * math.pi * r_gauge
+    for idx, ps in enumerate(pod_specs):
+        col = p[ps["acc"]]
+        row, cidx = divmod(idx, 2)
+        px = 42 + cidx * 292
+        py = 118 + row * 212
+        pw, ph = 278, 198
+        gx, gy = px + 54, py + 100
+        dash_len = circ * (ps["pct"] / 100.0)
+        delay = f"{0.25 + idx * 0.12:.2f}s"
+
+        # Segmented power cells (6 cells at bottom-right of pod)
+        cells = []
+        lit_cells = round(6 * ps["pct"] / 100)
+        for ci in range(6):
+            cx_cell = px + 110 + ci * 25
+            fill_c = col if ci < lit_cells else p["border"]
+            op_c = "0.9" if ci < lit_cells else "0.4"
+            cells.append(f'<rect x="{cx_cell}" y="{py+168}" width="20" height="6" rx="2" fill="{fill_c}" opacity="{op_c}"/>')
+
+        # Optional live equalizer inside Wanda pod
+        eq_svg = ""
+        if ps["eq"]:
+            eq_svg = (
+                f'<g transform="translate({px+236},{py+154})">'
+                f'<rect x="0" y="-12" width="3.5" height="12" rx="1.5" fill="{col}" class="eq1"/>'
+                f'<rect x="6" y="-16" width="3.5" height="16" rx="1.5" fill="{col}" class="eq2"/>'
+                f'<rect x="12" y="-10" width="3.5" height="10" rx="1.5" fill="{col}" class="eq3"/>'
+                f'<rect x="18" y="-14" width="3.5" height="14" rx="1.5" fill="{col}" class="eq1"/>'
+                f'</g>'
+            )
+
+        pods.append(
+            f'<g class="fu" style="animation-delay:{delay}">'
+            f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="18" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".42"/>'
+            # Top-left HUD bracket + pill
+            f'<path d="M{px+12} {py+24}V{py+12}H{px+28}" fill="none" stroke="{col}" stroke-width="2"/>'
+            f'<text class="jbb" x="{px+34}" y="{py+24}" font-size="9.5" fill="{col}" letter-spacing="1.2">{esc(ps["hero"])}</text>'
+            f'<rect x="{px+pw-84}" y="{py+11}" width="72" height="19" rx="9.5" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".45"/>'
+            f'<text class="jbb" x="{px+pw-48}" y="{py+24}" font-size="8.4" fill="{col}" text-anchor="middle">{esc(ps["pill"])}</text>'
+            # Radial Arc-Reactor Gauge
+            f'<circle cx="{gx}" cy="{gy}" r="42" fill="none" stroke="{col}" stroke-width="1" stroke-opacity=".45" stroke-dasharray="6 5" class="spin"/>'
+            f'<circle cx="{gx}" cy="{gy}" r="{r_gauge}" fill="none" stroke="{p["bar_bg"]}" stroke-width="6"/>'
+            f'<circle cx="{gx}" cy="{gy}" r="{r_gauge}" fill="none" stroke="{col}" stroke-width="6" stroke-linecap="round" '
+            f'stroke-dasharray="{dash_len:.1f} {circ:.1f}" transform="rotate(-90 {gx} {gy})" filter="url(#glow)">'
+            f'<animate attributeName="stroke-dasharray" values="0 {circ:.1f};{dash_len:.1f} {circ:.1f}" dur="{1.1 + idx*0.18:.2f}s" fill="freeze"/>'
+            f'</circle>'
+            f'<circle cx="{gx}" cy="{gy}" r="22" fill="{col}" fill-opacity=".08"/>'
+            f'<text class="sg" x="{gx}" y="{gy+5}" font-size="14" fill="{p["ink"]}" text-anchor="middle">{ps["pct"]}%</text>'
+            f'<text class="jb" x="{gx}" y="{py+162}" font-size="9.5" fill="{p["muted"]}" text-anchor="middle">{esc(ps["repo"])}</text>'
+            # Metric Value & Specs
+            f'<text class="sg" x="{px+110}" y="{py+84}" font-size="21" fill="{p["ink"]}">{esc(ps["val"])}</text>'
+            f'<text class="jb" x="{px+110}" y="{py+110}" font-size="10.8" fill="{p["muted"]}">{esc(ps["line1"])}</text>'
+            f'<text class="jb" x="{px+110}" y="{py+128}" font-size="10.8" fill="{p["muted"]}">{esc(ps["line2"])}</text>'
+            f'{eq_svg}'
+            f'{"".join(cells)}'
+            f'</g>'
         )
-        by += 96
 
+    # Center Quantum Conduit Spine
+    conduit = (
+        f'<line x1="634" y1="118" x2="634" y2="528" stroke="url(#conduitG)" stroke-width="2.5"/>'
+        f'<circle cx="634" cy="118" r="4" fill="{p["cyan"]}"/>'
+        f'<circle cx="634" cy="528" r="4" fill="{p["green"]}"/>'
+        f'<circle cx="634" cy="150" r="4.5" fill="{p["gold"]}" filter="url(#glow)">'
+        f'<animate attributeName="cy" values="128;518;128" dur="4.2s" repeatCount="indefinite"/></circle>'
+        f'<circle cx="634" cy="480" r="3.5" fill="{p["cyan"]}" filter="url(#glow)">'
+        f'<animate attributeName="cy" values="518;128;518" dur="3.4s" repeatCount="indefinite"/></circle>'
+    )
+
+    # Top-Right Doctor Strange Live Portal + Eye of Agamotto Rings
+    strange_anim = frame_sequence_svg(MEDIA["strange_portal"], pcx - 130, pcy - 95, 260, 190, preserve="xMidYMid slice")
+    portal_group = (
+        f'<g mask="url(#portalMask)" clip-path="url(#portalClip)">{strange_anim}</g>'
+        # 3 Counter-Rotating Mystic Eldritch Rings
+        f'<g transform="translate({pcx},{pcy})">'
+        f'<g class="spin">'
+        f'<circle cx="0" cy="0" r="96" fill="none" stroke="{p["gold"]}" stroke-width="1.6" stroke-dasharray="14 6" stroke-opacity=".8"/>'
+        f'<rect x="-66" y="-66" width="132" height="132" fill="none" stroke="{p["gold"]}" stroke-width="1.3" stroke-opacity=".6"/>'
+        f'<rect x="-66" y="-66" width="132" height="132" fill="none" stroke="{p["gold"]}" stroke-width="1.3" stroke-opacity=".6" transform="rotate(45)"/>'
+        f'</g>'
+        f'<g class="spin2">'
+        f'<circle cx="0" cy="0" r="84" fill="none" stroke="{p["green"]}" stroke-width="1.8" stroke-dasharray="6 5" stroke-opacity=".85"/>'
+        f'</g>'
+        # Time Stone Crest at Top of Mandala
+        f'<ellipse cx="0" cy="-96" rx="14" ry="8" fill="{p["card"]}" stroke="{p["gold"]}" stroke-width="1.6"/>'
+        f'<circle cx="0" cy="-96" r="4.5" fill="{p["green"]}" filter="url(#glow)"/>'
+        f'</g>'
+    )
+
+    # Next Milestone Countdown Card (next to Strange Portal)
+    first_dt = datetime.strptime(facts.ROADMAP_DEADLINES[0]["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    first_days = max(0, (first_dt - NOW).days)
+    chrono_card = (
+        f'<rect x="654" y="118" width="348" height="106" rx="16" fill="{p["tile_fill"]}" stroke="{p["gold"]}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="674" y="144" font-size="10" fill="{p["gold"]}" letter-spacing="1.5">ACTIVE TIME-STONE LOCK</text>'
+        f'<text class="sg" x="674" y="178" font-size="27" fill="{p["ink"]}">T-{first_days} DAYS</text>'
+        f'<text class="jb" x="674" y="202" font-size="11" fill="{p["muted"]}">Next: {esc(facts.ROADMAP_DEADLINES[0]["label"])} ({facts.ROADMAP_DEADLINES[0]["date"]})</text>'
+    )
+
+    # Curved Mystic Orbit Timeline + 4 Milestone Cards
+    curve_path = "M 678 268 C 708 320, 708 420, 678 504"
     r_cards = []
-    ry = 132
-    for rm in facts.ROADMAP_DEADLINES:
+    node_pts = [(684, 272), (700, 344), (700, 418), (684, 492)]
+    for idx, (rm, (nx, ny)) in enumerate(zip(facts.ROADMAP_DEADLINES, node_pts)):
         col = p[rm["accent"]]
         dt = datetime.strptime(rm["date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
         days_left = max(0, (dt - NOW).days)
-        badge = f"T-{days_left}d" if days_left < 400 else f"{rm['date'][:7]}"
+        badge = f"T-{days_left}d" if days_left < 400 else rm["date"][:7]
+        cx_box = nx + 26
+        cw_box = 1236 - cx_box
+        cy_box = ny - 30
         r_cards.append(
-            f'<rect x="656" y="{ry}" width="576" height="84" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<circle cx="682" cy="{ry+42}" r="14" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".5"/>'
-            f'<circle cx="682" cy="{ry+42}" r="5" fill="{col}"/>'
-            f'<text class="sg" x="712" y="{ry+36}" font-size="17" fill="{p["ink"]}">{esc(rm["label"])}</text>'
-            f'<text class="jb" x="712" y="{ry+58}" font-size="11.5" fill="{p["muted"]}">{esc(rm["note"])}</text>'
-            f'<rect x="1126" y="{ry+26}" width="88" height="28" rx="14" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".45"/>'
-            f'<text class="jbb" x="1170" y="{ry+44}" font-size="10.5" fill="{col}" text-anchor="middle">{esc(badge)}</text>'
+            f'<g class="fu" style="animation-delay:{0.35 + idx*0.12:.2f}s">'
+            f'<circle cx="{nx}" cy="{ny}" r="11" fill="{col}" fill-opacity=".22" class="pulse-ring" style="transform-box:fill-box;transform-origin:center;animation-delay:{idx*0.6:.1f}s"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="8" fill="{p["card"]}" stroke="{col}" stroke-width="2.6"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="3.5" fill="{col}"/>'
+            f'<line x1="{nx+9}" y1="{ny}" x2="{cx_box}" y2="{ny}" stroke="{col}" stroke-opacity=".5" stroke-width="1.5"/>'
+            f'<rect x="{cx_box}" y="{cy_box}" width="{cw_box}" height="60" rx="13" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+            f'<rect x="{cx_box}" y="{cy_box}" width="4" height="60" rx="2" fill="{col}"/>'
+            f'<text class="sg" x="{cx_box+18}" y="{cy_box+25}" font-size="15.5" fill="{p["ink"]}">{esc(rm["label"])}</text>'
+            f'<text class="jb" x="{cx_box+18}" y="{cy_box+45}" font-size="10.8" fill="{p["muted"]}">{esc(rm["note"])}</text>'
+            f'<rect x="{cx_box+cw_box-92}" y="{cy_box+16}" width="78" height="28" rx="14" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".48"/>'
+            f'<text class="jbb" x="{cx_box+cw_box-53}" y="{cy_box+34}" font-size="10.2" fill="{col}" text-anchor="middle">{esc(badge)}</text>'
+            f'</g>'
         )
-        ry += 96
+
+    # Bottom Infinity-Stone Diagnostics Bar
+    stones = [
+        ("SPACE", p["blue"]),
+        ("MIND", p["gold"]),
+        ("REALITY", p["red"]),
+        ("POWER", p["pink"]),
+        ("TIME", p["green"]),
+        ("SOUL", p["orange"]),
+    ]
+    stone_svgs = []
+    sx = 62
+    for idx, (sname, scol) in enumerate(stones):
+        stone_svgs.append(
+            f'<polygon points="{sx},{580-7} {sx+7},{580} {sx},{580+7} {sx-7},{580}" fill="{scol}" filter="url(#glow)">'
+            f'<animate attributeName="opacity" values="0.45;1;0.45" dur="2.4s" begin="{idx*0.35:.2f}s" repeatCount="indefinite"/></polygon>'
+            f'<text class="jbb" x="{sx+14}" y="584" font-size="9.5" fill="{p["muted"]}" letter-spacing="1.1">{sname}</text>'
+        )
+        sx += 94
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" '
-        f'role="img" aria-label="Verified Benchmarks and Time-Stone Roadmap">'
-        f'<title>Verified Benchmarks &amp; Doctor Strange Time-Stone Roadmap</title>'
-        f'<defs>{base_styles()}{defs_shell}</defs>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" '
+        f'role="img" aria-label="Stark Infinity Benchmarks and Doctor Strange Time-Stone Roadmap">'
+        f'<title>Stark Infinity Benchmarks &amp; Eye of Agamotto Roadmap</title>'
+        f'<defs>{base_styles(extra)}{defs_shell}{strange_defs}</defs>'
         f'{rect_shell}'
-        f'<g opacity=".14">{marvel_art.strange_mandala(1170, 90, r=68, p=p)}</g>'
-        f'<text class="jbb" x="48" y="54" font-size="12" fill="{p["green"]}" letter-spacing="2.1">// VERIFIED BENCHMARKS</text>'
-        f'<text class="sg" x="48" y="92" font-size="25" fill="{p["ink"]}">Battle-Tested Metrics</text>'
-        f'{"".join(b_cards)}'
-        f'<text class="jbb" x="656" y="54" font-size="12" fill="{p["gold"]}" letter-spacing="2.1">// TIME-STONE ROADMAP</text>'
-        f'<text class="sg" x="656" y="92" font-size="25" fill="{p["ink"]}">2027 &#8211; 2030 Trajectory</text>'
+        f'<circle cx="220" cy="280" r="220" fill="url(#brGlow1)" filter="url(#blur60)"/>'
+        f'<circle cx="1060" cy="180" r="210" fill="url(#brGlow2)" filter="url(#blur60)"/>'
+        # Left Header
+        f'<text class="jbb" x="42" y="54" font-size="12" fill="{p["green"]}" letter-spacing="2.1">// STARK INFINITY BENCHMARKS</text>'
+        f'<text class="sg" x="42" y="92" font-size="26" fill="{p["ink"]}">Reactor Telemetry Pods</text>'
+        f'{"".join(pods)}'
+        f'{conduit}'
+        # Right Header
+        f'<text class="jbb" x="654" y="54" font-size="12" fill="{p["gold"]}" letter-spacing="2.1">// EYE OF AGAMOTTO &#183; ROADMAP</text>'
+        f'<text class="sg" x="654" y="92" font-size="26" fill="{p["ink"]}">2027 &#8211; 2030 Trajectory</text>'
+        f'{chrono_card}'
+        f'{portal_group}'
+        f'<path d="{curve_path}" fill="none" stroke="{p["gold"]}" stroke-width="2.2" stroke-opacity=".55" stroke-dasharray="5 5"/>'
         f'{"".join(r_cards)}'
+        # Bottom Infinity Diagnostics Strip
+        f'<rect x="42" y="556" width="1194" height="48" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+        f'{"".join(stone_svgs)}'
+        f'<text class="jbb" x="1214" y="584" font-size="10" fill="{p["cyan"]}" text-anchor="end" letter-spacing="1.2">ALL BENCHMARKS VERIFIED &#183; UTC LIVE SYNC</text>'
         f'</svg>'
     )
 
