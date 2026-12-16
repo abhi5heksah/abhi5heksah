@@ -1387,74 +1387,178 @@ def build_telemetry(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 8. ASSEMBLE THE SQUAD / LET'S CONNECT (1280 x 440) — Real Animated Wanda Chaos
+# 8. SCARLET WITCH CHAOS HEX NEXUS & MULTIVERSE COMM-ARRAY (1280 x 540)
 # ---------------------------------------------------------------------------
 def build_connect(p):
     extra = (
-        ".arrow{animation:nudge 1.9s ease-in-out infinite}\n"
+        ".arrow{animation:nudge 1.8s ease-in-out infinite}\n"
         "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}\n"
+        ".hexfloat{animation:hflt 5.2s ease-in-out infinite}\n"
+        "@keyframes hflt{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}\n"
     )
-    defs_shell, rect_shell = panel_shell(1280, 440, p, "cn", "pink", "gold")
-    wx, wy, ww, wh = 113, 24, 350, 392
+    defs_shell, rect_shell = panel_shell(1280, 540, p, "cn", "pink", "gold")
+
+    pcx, pcy = 276, 274
+    wx, wy, ww, wh = pcx - 175, pcy - 196, 350, 392
     cn_defs = (
         f'<linearGradient id="kf" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="kfb" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".02" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".03" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<mask id="kmL" maskUnits="userSpaceOnUse" x="{wx}" y="{wy}" width="{ww}" height="{wh}">'
-        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="18" fill="url(#kf)"/></mask>'
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="28" fill="url(#kf)"/></mask>'
         f'<mask id="kmB" maskUnits="userSpaceOnUse" x="{wx}" y="{wy}" width="{ww}" height="{wh}">'
-        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="18" fill="url(#kfb)"/></mask>'
-        f'<radialGradient id="cGlow1"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="28" fill="url(#kfb)"/></mask>'
+        f'<radialGradient id="cGlow1"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".30"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="cGlow2"><stop offset="0" stop-color="{p["pink"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["pink"]}" stop-opacity="0"/></radialGradient>'
     )
 
+    # Outer Scarlet Witch Rotating Chaos Hexagrams & Floating Hex Runes
+    hex_pts_outer = " ".join(
+        f"{204*math.cos(math.radians(60*i)):.1f},{204*math.sin(math.radians(60*i)):.1f}"
+        for i in range(6)
+    )
+    hex_pts_inner = " ".join(
+        f"{184*math.cos(math.radians(60*i + 30)):.1f},{184*math.sin(math.radians(60*i + 30)):.1f}"
+        for i in range(6)
+    )
+
+    orbit_runes = []
+    for i, ang_deg in enumerate([35, 145, 215, 325]):
+        rx = pcx + 218 * math.cos(math.radians(ang_deg))
+        ry = pcy + 218 * math.sin(math.radians(ang_deg))
+        rcol = p["pink"] if i % 2 == 0 else p["red"]
+        small_hex = " ".join(
+            f"{rx + 11*math.cos(math.radians(60*k)):.1f},{ry + 11*math.sin(math.radians(60*k)):.1f}"
+            for k in range(6)
+        )
+        orbit_runes.append(
+            f'<g class="hexfloat" style="animation-delay:{i*0.7:.1f}s">'
+            f'<polygon points="{small_hex}" fill="{rcol}" fill-opacity=".18" stroke="{rcol}" stroke-width="1.5" filter="url(#glow)"/>'
+            f'<circle cx="{rx:.1f}" cy="{ry:.1f}" r="3" fill="{rcol}"/></g>'
+        )
+
+    wanda_anim = frame_sequence_svg(MEDIA["connect_wanda"], wx, wy, ww, wh, preserve="xMidYMid meet")
+
+    # Chaos Energy Conduit Tendrils branching from Wanda Portal to the 3 Comm Rows
+    tendrils = []
+    for idx, (ty, tcol) in enumerate([(167, p["pink"]), (271, p["blue"]), (375, p["gold"])]):
+        path_d = f"M 468 {pcy} C 508 {pcy}, 508 {ty}, 548 {ty}"
+        tendrils.append(
+            f'<path d="{path_d}" fill="none" stroke="{tcol}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 4"/>'
+            f'<circle r="4" fill="{tcol}" filter="url(#glow)">'
+            f'<animateMotion dur="{2.2 + idx*0.4:.1f}s" repeatCount="indefinite" path="{path_d}"/></circle>'
+        )
+
+    # 6 Beveled Hex-Cut Chaos-Nexus Comm Pods (2x3 staggered honeycomb)
     links = [
-        ("Portfolio", "abhi5heksah.in", p["pink"]),
-        ("GitHub", "github.com/abhi5heksah", p["cyan"]),
-        ("LinkedIn", "in/abhi5heksah", p["blue"]),
-        ("Email", "abhisheksah2711@gmail.com", p["green"]),
-        ("DEV / Hashnode", "@abhi5heksah", p["gold"]),
-        ("Medium / Linktree", "@abhi5heksah", p["orange"]),
+        ("Portfolio", "abhi5heksah.in", "LIVE 3D", p["pink"],
+         '<circle cx="0" cy="0" r="8" fill="none" stroke="C" stroke-width="1.8"/><path d="M-8 0h16M0-8c3 3 3 13 0 16M0-8c-3 3-3 13 0 16" fill="none" stroke="C" stroke-width="1.4"/>'),
+        ("GitHub", "github.com/abhi5heksah", "REPOS", p["cyan"],
+         '<circle cx="-5" cy="-5" r="2.5" fill="C"/><circle cx="5" cy="5" r="2.5" fill="C"/><circle cx="5" cy="-5" r="2.5" fill="C"/><path d="M-5-2.5v5a5 5 0 0 0 5 5h2.5M5-2.5v5" fill="none" stroke="C" stroke-width="1.7"/>'),
+        ("LinkedIn", "in/abhi5heksah", "NETWORK", p["blue"],
+         '<rect x="-8" y="-8" width="16" height="16" rx="3" fill="none" stroke="C" stroke-width="1.7"/><path d="M-4-1v5M-4-4.5v.5M0 4v-5c0-1.5 4-1.5 4 0v5" fill="none" stroke="C" stroke-width="1.7" stroke-linecap="round"/>'),
+        ("Email", "abhisheksah2711@gmail.com", "DIRECT", p["green"],
+         '<rect x="-9" y="-6" width="18" height="12" rx="2" fill="none" stroke="C" stroke-width="1.7"/><path d="M-8-5l8 6 8-6" fill="none" stroke="C" stroke-width="1.7" stroke-linecap="round"/>'),
+        ("DEV / Hashnode", "@abhi5heksah", "WRITING", p["gold"],
+         '<path d="M-7 6l1-4 9-9 3 3-9 9z" fill="none" stroke="C" stroke-width="1.7" stroke-linejoin="round"/><path d="M2-5l3 3" stroke="C" stroke-width="1.7"/>'),
+        ("Medium / Linktree", "@abhi5heksah", "PORTAL", p["orange"],
+         '<circle cx="0" cy="-5" r="3" fill="none" stroke="C" stroke-width="1.7"/><circle cx="-6" cy="5" r="2.6" fill="none" stroke="C" stroke-width="1.7"/><circle cx="6" cy="5" r="2.6" fill="none" stroke="C" stroke-width="1.7"/><path d="M0-2v3M0 1l-4 2.5M0 1l4 2.5" stroke="C" stroke-width="1.5"/>'),
     ]
+
     cards = []
-    for idx, (title, sub, col) in enumerate(links):
+    for idx, (title, sub, tag, col, ico_tpl) in enumerate(links):
         r = idx // 2
         c = idx % 2
-        x = 610 + c * 316
-        y = 136 + r * 78
-        delay = f"{0.3 + idx * 0.08:.2f}s"
+        x_off = 12 if r == 1 else 0
+        x = 548 + x_off + c * 350
+        y = 124 + r * 104
+        w, h = 328, 86
+        cut = 14
+        # Beveled chamfered Stark/Chaos Pod path
+        pod_d = (
+            f"M{x+cut} {y} H{x+w-cut} L{x+w} {y+cut} V{y+h-cut} "
+            f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
+        )
+        # Left Hex Socket centered at (x+34, y+43)
+        hx, hy = x + 34, y + 43
+        hex_ico = " ".join(
+            f"{hx + 20*math.cos(math.radians(60*k + 30)):.1f},{hy + 20*math.sin(math.radians(60*k + 30)):.1f}"
+            for k in range(6)
+        )
+        ico = ico_tpl.replace("C", col)
+        delay = f"{0.25 + idx * 0.08:.2f}s"
+        ripple_begin = f"{idx * 1.1:.1f}s"
+
         cards.append(
             f'<g class="fu" style="animation-delay:{delay}">'
-            f'<rect x="{x}" y="{y}" width="300" height="66" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<rect x="{x+14}" y="{y+15}" width="36" height="36" rx="10" fill="{col}" fill-opacity=".16" stroke="{col}" stroke-opacity=".45"/>'
-            f'<circle cx="{x+32}" cy="{y+33}" r="6" fill="{col}"/>'
-            f'<text class="sg" x="{x+64}" y="{y+30}" font-size="15.5" fill="{p["ink"]}">{esc(title)}</text>'
-            f'<text class="jb" x="{x+64}" y="{y+48}" font-size="11" fill="{p["muted"]}">{esc(sub)}</text>'
-            f'<g class="arrow" transform="translate({x+278},{y+33})">'
-            f'<path d="M-5 0h10M1-4l4 4-4 4" fill="none" stroke="{col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>'
+            f'<path d="{pod_d}" fill="{p["tile_fill"]}" stroke="{p["border"]}" stroke-width="1.2"/>'
+            # Sequential Chaos Energy Ripple Border
+            f'<path d="{pod_d}" fill="none" stroke="{col}" stroke-width="1.8" stroke-opacity="0">'
+            f'<animate attributeName="stroke-opacity" values="0;.85;0;0" keyTimes="0;.08;.24;1" dur="6.6s" begin="{ripple_begin}" repeatCount="indefinite"/>'
+            f'</path>'
+            # Left Accent Notch
+            f'<rect x="{x+2}" y="{y+22}" width="3.5" height="{h-44}" rx="1.7" fill="{col}"/>'
+            # Hexagon Icon Socket
+            f'<polygon points="{hex_ico}" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".55" stroke-width="1.4"/>'
+            f'<g transform="translate({hx},{hy})">{ico}</g>'
+            # Labels & Micro-tag
+            f'<text class="sg" x="{x+68}" y="{y+36}" font-size="16" fill="{p["ink"]}">{esc(title)}</text>'
+            f'<rect x="{x+w-88}" y="{y+16}" width="54" height="18" rx="9" fill="{col}" fill-opacity=".13" stroke="{col}" stroke-opacity=".4"/>'
+            f'<text class="jbb" x="{x+w-61}" y="{y+28}" font-size="7.8" fill="{col}" text-anchor="middle">{esc(tag)}</text>'
+            f'<text class="jb" x="{x+68}" y="{y+58}" font-size="11" fill="{p["muted"]}">{esc(sub)}</text>'
+            # Animated Double Chevron Arrow
+            f'<g class="arrow" transform="translate({x+w-22},{y+54})" style="animation-delay:{idx*0.2:.1f}s">'
+            f'<path d="M-6-4l4 4-4 4M0-4l4 4-4 4" fill="none" stroke="{col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>'
             f'</g>'
         )
 
-    wanda_anim = frame_sequence_svg(MEDIA["connect_wanda"], 113, 24, 350, 392, preserve="xMidYMid meet")
+    # Bottom Availability Telemetry Dock
+    chips_bot = [
+        ("FULL-STACK & RN", p["cyan"], 566),
+        ("CRYPTO & FINTECH", p["pink"], 750),
+        ("OPEN-SOURCE COLLABS", p["gold"], 944),
+    ]
+    bot_svgs = "".join(
+        f'<circle cx="{cx}" cy="468" r="4" fill="{col}"/>'
+        f'<text class="jbb" x="{cx+12}" y="472" font-size="9.8" fill="{p["muted"]}" letter-spacing="1.1">{esc(lbl)}</text>'
+        for lbl, col, cx in chips_bot
+    )
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" '
-        f'role="img" aria-label="Assemble the Squad — Lets Connect">'
-        f'<title>Avengers Assemble — Let&#39;s Connect</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" width="1280" height="540" '
+        f'role="img" aria-label="Scarlet Witch Chaos Hex Nexus — Assemble the Squad">'
+        f'<title>Wanda Chaos Hex Nexus — Let&#39;s Build Something Legendary</title>'
         f'<defs>{base_styles(extra)}{defs_shell}{cn_defs}</defs>'
         f'{rect_shell}'
-        f'<circle cx="288" cy="220" r="210" fill="url(#cGlow1)" filter="url(#blur60)"/>'
-        # Left Real Animated Scarlet Witch Chaos Magic + Eldritch Mandala Ring
+        f'<circle cx="{pcx}" cy="{pcy}" r="220" fill="url(#cGlow1)" filter="url(#blur60)"/>'
+        f'<circle cx="900" cy="270" r="200" fill="url(#cGlow2)" filter="url(#blur60)"/>'
+        # Left Wanda Chaos Hex Containment Portal
+        f'<g transform="translate({pcx},{pcy})">'
+        f'<g class="spin"><polygon points="{hex_pts_outer}" fill="none" stroke="{p["red"]}" stroke-width="1.6" stroke-opacity=".55" stroke-dasharray="18 8"/></g>'
+        f'<g class="spin2"><polygon points="{hex_pts_inner}" fill="none" stroke="{p["pink"]}" stroke-width="1.4" stroke-opacity=".48" stroke-dasharray="10 6"/></g>'
+        f'<circle cx="0" cy="0" r="192" fill="none" stroke="{p["gold"]}" stroke-width="1.1" stroke-opacity=".32" stroke-dasharray="4 8"/>'
+        f'</g>'
         f'<g mask="url(#kmL)"><g mask="url(#kmB)">{wanda_anim}</g></g>'
-        f'<g opacity=".36">{marvel_art.strange_mandala(288, 220, r=154, p=p)}</g>'
-        f'<rect x="46" y="56" width="186" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["pink"]}" stroke-opacity=".5"/>'
-        f'<text class="jbb" x="139" y="73" font-size="9.5" fill="{p["pink"]}" text-anchor="middle" letter-spacing="1.2">WANDA &#183; CHAOS PORTAL</text>'
-        # Right Connect Cards
-        f'<text class="jbb" x="610" y="58" font-size="12" fill="{p["pink"]}" letter-spacing="2.1">// ASSEMBLE THE SQUAD</text>'
-        f'<text class="sg" x="610" y="98" font-size="28" fill="{p["ink"]}">Let&#39;s build something legendary</text>'
+        f'{"".join(orbit_runes)}'
+        f'<rect x="44" y="42" width="194" height="28" rx="14" fill="#0b0d13" fill-opacity=".8" stroke="{p["pink"]}" stroke-opacity=".5"/>'
+        f'<circle cx="62" cy="56" r="4" fill="{p["pink"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.5s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="148" y="60" font-size="9.5" fill="{p["pink"]}" text-anchor="middle" letter-spacing="1.2">WANDA &#183; CHAOS NEXUS</text>'
+        f'<text class="jb" x="{pcx}" y="502" font-size="10.2" fill="{p["muted"]}" text-anchor="middle" letter-spacing="1.4">MULTIVERSE UPLINK &#183; NOIDA, INDIA (IST)</text>'
+        # Chaos Energy Conduit Tendrils to Right Comm Array
+        f'{"".join(tendrils)}'
+        # Right Header
+        f'<text class="jbb" x="548" y="54" font-size="12" fill="{p["pink"]}" letter-spacing="2.1">// ASSEMBLE THE SQUAD &#183; DIRECT UPLINK</text>'
+        f'<text class="sg" x="548" y="96" font-size="28" fill="{p["ink"]}">Let&#39;s build something legendary</text>'
+        f'<rect x="1034" y="66" width="204" height="28" rx="14" fill="{p["green"]}" fill-opacity=".10" stroke="{p["green"]}" stroke-opacity=".42"/>'
+        f'<circle cx="1050" cy="80" r="4" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="1142" y="84" font-size="9.5" fill="{p["green"]}" text-anchor="middle" letter-spacing="1">SIGNAL LOCKED &#183; OPEN</text>'
+        # 6 Beveled Chaos-Nexus Comm Pods
         f'{"".join(cards)}'
-        f'<text class="jb" x="610" y="402" font-size="11.5" fill="{p["muted"]}">'
-        f'<tspan fill="{p["gold"]}">&#9670;</tspan> Open to full-stack / RN builds, architecture reviews &amp; open-source collabs &#183; Noida, India</text>'
+        # Bottom Availability Telemetry Dock
+        f'<rect x="548" y="440" width="690" height="56" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+        f'{bot_svgs}'
+        f'<text class="jbb" x="1220" y="472" font-size="9.5" fill="{p["cyan"]}" text-anchor="end" letter-spacing="1.1">READY TO SHIP</text>'
         f'</svg>'
     )
 

@@ -273,9 +273,9 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 🔮 WANDA CHAOS PORTAL · ASSEMBLE THE SQUAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=3">
-  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=4">
+  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg?v=4" width="100%"/>
 </picture>
 
 <br/>
