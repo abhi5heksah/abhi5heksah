@@ -411,38 +411,52 @@ def panel_shell(w, h, p, pid, c1="cyan", c2="red"):
 
 
 # ---------------------------------------------------------------------------
-# 1. HERO BANNER (1280 x 560) — Real Animated Iron Man Mark-50 Suit-Up + HUD
+# 1. J.A.R.V.I.S. // MARK-85 STARK-OS COCKPIT HERO (1280 x 620)
 # ---------------------------------------------------------------------------
 def build_hero(p, d):
     extra = (
         ".role{opacity:0;animation:role 9.9s cubic-bezier(.2,.8,.2,1) infinite}\n"
-        "@keyframes role{0%{opacity:0;transform:translateY(14px)}4.5%{opacity:1;transform:translateY(0)}"
-        "28%{opacity:1;transform:translateY(0)}32.5%{opacity:0;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-14px)}}\n"
+        "@keyframes role{0%{opacity:0;transform:translateY(10px)}5%{opacity:1;transform:translateY(0)}"
+        "28%{opacity:1;transform:translateY(0)}33%{opacity:0;transform:translateY(-10px)}100%{opacity:0;transform:translateY(-10px)}}\n"
         ".chakra{animation:rise 5s ease-in-out infinite}\n"
         "@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-110px);opacity:0}}\n"
+        ".sweepline{animation:swp 4.4s ease-in-out infinite}\n"
+        "@keyframes swp{0%{transform:translateX(-140px);opacity:0}20%{opacity:.55}80%{opacity:.55}100%{transform:translateX(560px);opacity:0}}\n"
         "@media (prefers-reduced-motion:reduce){.role-extra{display:none!important}}\n"
     )
-    defs_shell, rect_shell = panel_shell(1280, 560, p, "h", "cyan", "red")
-    # Video placement: 360x508 uncropped portrait on right (x=864..1224, y=26..534)
-    vx, vy, vw, vh = 864, 26, 360, 508
+    defs_shell, rect_shell = panel_shell(1280, 620, p, "h", "cyan", "red")
+
+    def _chamfer(x, y, w, h, cut=12):
+        return (
+            f"M{x+cut} {y} H{x+w-cut} L{x+w} {y+cut} V{y+h-cut} "
+            f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
+        )
+
+    # Uncropped Tony Stark Mark-50 suit-up placed cleanly inside right Holo-Bay
+    vx, vy, vw, vh = 870, 82, 360, 500
+    pcx, pcy = 1050, 332
     hero_defs = (
         f'<linearGradient id="nameG" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">'
         f'<stop offset="0" stop-color="{p["cyan"]}"/><stop offset=".5" stop-color="{p["gold"]}"/>'
         f'<stop offset="1" stop-color="{p["red"]}"/>'
         f'<animateTransform attributeName="gradientTransform" type="translate" values="-.25 0;.25 0;-.25 0" dur="7s" repeatCount="indefinite"/>'
         f'</linearGradient>'
+        f'<linearGradient id="nameLine" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{p["cyan"]}"/><stop offset=".6" stop-color="{p["gold"]}"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></linearGradient>'
         f'<linearGradient id="vfadeL" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="vfadeB" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".02" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".02" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<mask id="vmaskL" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
         f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="url(#vfadeL)"/></mask>'
         f'<mask id="vmaskB" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
         f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="url(#vfadeB)"/></mask>'
-        f'<radialGradient id="auraC"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".24"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="auraR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
-        f'<clipPath id="cardClip"><rect width="1280" height="560" rx="24"/></clipPath>'
+        f'<radialGradient id="auraC"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="auraR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
+        f'<clipPath id="cardClip"><rect width="1280" height="620" rx="24"/></clipPath>'
+        f'<clipPath id="roleClip"><rect x="52" y="242" width="560" height="52"/></clipPath>'
     )
+
     roles = [
         ("Full Stack &amp; React Native Architect", p["cyan"], "0s", ""),
         ("Next.js &amp; Expo Mobile Builder", p["gold"], "3.3s", " role-extra"),
@@ -450,89 +464,133 @@ def build_hero(p, d):
     ]
     role_svg = "".join(
         f'<g class="role{extra_cls}" style="animation-delay:{delay}">'
-        f'<rect x="52" y="236" width="8" height="24" rx="4" fill="{col}"/>'
-        f'<text class="sg" x="72" y="255" font-size="22" fill="{p["ink"]}">{label}</text>'
+        f'<rect x="68" y="256" width="8" height="24" rx="4" fill="{col}" filter="url(#glow)"/>'
+        f'<text class="sg" x="88" y="275" font-size="21" fill="{p["ink"]}">{label}</text>'
         f'</g>'
         for label, col, delay, extra_cls in roles
     )
 
     stats = [
-        (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
-        (d["prod_commits_display"], "COMMITS (LIVE)" if d["contributions_year"] else "PROD COMMITS", p["gold"]),
-        (str(len(facts.FLAGSHIPS)), "FLAGSHIPS", p["red"]),
-        ("OPEN TO", "COLLAB", p["green"]),
+        (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"], "01"),
+        (d["prod_commits_display"], "COMMITS (LIVE)" if d["contributions_year"] else "PROD COMMITS", p["gold"], "02"),
+        (str(len(facts.FLAGSHIPS)), "FLAGSHIPS", p["red"], "03"),
+        ("OPEN TO", "COLLAB", p["green"], "04"),
     ]
     pills = []
     px = 52
-    for val, lbl, col in stats:
-        w = 138 if len(val) <= 4 else 150
+    for idx, (val, lbl, col, num) in enumerate(stats):
+        w, h = 150, 92
+        pd = _chamfer(px, 388, w, h, 11)
         pills.append(
-            f'<g class="fu" style="animation-delay:.7s">'
-            f'<rect x="{px}" y="388" width="{w}" height="68" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<rect x="{px+14}" y="400" width="22" height="3" rx="1.5" fill="{col}"/>'
-            f'<text class="sg" x="{px+14}" y="430" font-size="22" fill="{p["ink"]}">{val}</text>'
-            f'<text class="jb" x="{px+14}" y="446" font-size="9.5" fill="{p["muted"]}" letter-spacing="1.3">{lbl}</text>'
+            f'<g class="fu" style="animation-delay:{0.45 + idx*0.09:.2f}s">'
+            f'<path d="{pd}" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".42" stroke-width="1.2"/>'
+            f'<rect x="{px+14}" y="399" width="24" height="3" rx="1.5" fill="{col}"/>'
+            f'<text class="jb" x="{px+w-14}" y="405" font-size="8.5" fill="{p["faint"]}" text-anchor="end">{num}</text>'
+            f'<text class="sg" x="{px+14}" y="438" font-size="25" fill="{p["ink"]}">{esc(val)}</text>'
+            f'<text class="jb" x="{px+14}" y="462" font-size="9.2" fill="{p["muted"]}" letter-spacing="1.2">{esc(lbl)}</text>'
             f'</g>'
         )
         px += w + 14
 
+    # 3 Telemetry Callouts Tethered to Tony Stark's Suit on the Right (x=722..850)
+    callouts = [
+        (722, 148, "ARC CORE · 99.8%", p["cyan"], 940, 174),
+        (722, 304, "NANOTECH · ARMED", p["gold"], 910, 324),
+        (722, 464, "UPTIME · 24/7 PROD", p["green"], 930, 444),
+    ]
+    callout_svgs = []
+    for cx, cy, clbl, ccol, tx, ty in callouts:
+        cd = _chamfer(cx, cy, 134, 28, 7)
+        callout_svgs.append(
+            f'<path d="M{cx+134} {cy+14} L{tx-24} {cy+14} L{tx} {ty}" fill="none" stroke="{ccol}" stroke-opacity=".55" stroke-width="1.3"/>'
+            f'<circle cx="{tx}" cy="{ty}" r="3.5" fill="{ccol}" filter="url(#glow)"/>'
+            f'<path d="{cd}" fill="{p["card"]}" fill-opacity=".86" stroke="{ccol}" stroke-opacity=".5"/>'
+            f'<circle cx="{cx+12}" cy="{cy+14}" r="3" fill="{ccol}"/>'
+            f'<text class="jbb" x="{cx+22}" y="{cy+18}" font-size="8.4" fill="{p["ink"]}" letter-spacing="0.6">{esc(clbl)}</text>'
+        )
+
+    # Top Header Infinity LEDs
+    led_svgs = "".join(
+        f'<circle cx="{680 + i*16}" cy="54" r="3.5" fill="{lcol}" opacity="0.85">'
+        f'<animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" begin="{i*0.3:.1f}s" repeatCount="indefinite"/></circle>'
+        for i, lcol in enumerate([p["cyan"], p["gold"], p["red"], p["pink"], p["green"], p["orange"]])
+    )
+
     particles = "".join(
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}" class="chakra" style="animation-delay:{dl}"/>'
         for cx, cy, r, col, dl in [
-            (850, 470, 2.5, p["cyan"], "0s"),
-            (920, 490, 3.0, p["gold"], "1.1s"),
-            (1160, 460, 2.2, p["cyan"], "2.3s"),
-            (1200, 440, 2.8, p["red"], "0.7s"),
-            (980, 495, 2.0, p["gold"], "3.1s"),
+            (890, 520, 2.5, p["cyan"], "0s"),
+            (960, 540, 3.0, p["gold"], "1.1s"),
+            (1160, 510, 2.2, p["cyan"], "2.3s"),
+            (1200, 490, 2.8, p["red"], "0.7s"),
+            (1020, 545, 2.0, p["gold"], "3.1s"),
         ]
     )
 
     video_block = frame_sequence_svg(MEDIA["hero_im"], vx, vy, vw, vh, preserve="xMidYMid meet")
+    holo_bay_d = _chamfer(854, 82, 386, 504, 22)
+    role_box_d = _chamfer(52, 242, 560, 52, 12)
+    quote_box_d = _chamfer(52, 504, 642, 62, 14)
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" '
-        f'role="img" aria-label="Abhishek Kumar Sah — Stark HUD Hero">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" '
+        f'role="img" aria-label="Abhishek Kumar Sah — J.A.R.V.I.S. Mark-85 Cockpit Hero">'
         f'<title>Abhishek Kumar Sah — Full Stack &amp; React Native Developer</title>'
         f'<defs>{base_styles(extra)}{defs_shell}{hero_defs}</defs>'
         f'<g clip-path="url(#cardClip)">'
         f'{rect_shell}'
         f'<g filter="url(#blur60)">'
-        f'<circle cx="240" cy="140" r="190" fill="url(#auraR)"/>'
-        f'<circle cx="1044" cy="280" r="220" fill="url(#auraC)"/>'
+        f'<circle cx="230" cy="180" r="210" fill="url(#auraR)"/>'
+        f'<circle cx="1050" cy="332" r="230" fill="url(#auraC)"/>'
         f'</g>'
-        f'{marvel_art.avengers_crest(310, 320, scale=1.55, color=p["cyan"], opacity="0.045")}'
-        # Real Animated Mark-50 Iron Man Suit-Up Video Sequence (Uncropped Full Head + Suit)
+        f'{marvel_art.avengers_crest(330, 340, scale=1.65, color=p["cyan"], opacity="0.04")}'
+        # Subtle Cockpit Perspective Horizon Lines
+        f'<line x1="20" y1="84" x2="1260" y2="84" stroke="{p["border"]}" stroke-opacity=".55" stroke-width="1"/>'
+        f'<line x1="52" y1="588" x2="830" y2="588" stroke="{p["border"]}" stroke-opacity=".45" stroke-width="1"/>'
+        # Right Holo-Bay Container + Targeting Rings + Uncropped Mark-50 Suit-Up
+        f'<path d="{holo_bay_d}" fill="{p["tile_fill"]}" stroke="{p["cyan"]}" stroke-opacity=".35" stroke-width="1.3"/>'
+        f'<g opacity="0.52">'
+        f'<circle cx="{pcx}" cy="{pcy}" r="204" fill="none" stroke="{p["cyan"]}" stroke-width="1.1" stroke-dasharray="16 10 4 10" class="spin2"/>'
+        f'<circle cx="{pcx}" cy="{pcy}" r="176" fill="none" stroke="{p["gold"]}" stroke-width="1.2" stroke-dasharray="36 22" class="spin"/>'
+        f'</g>'
         f'<g mask="url(#vmaskL)"><g mask="url(#vmaskB)">{video_block}</g></g>'
-        # JARVIS Holographic Targeting Reticle Overlaid Around Iron Man
-        f'<g opacity="0.48">'
-        f'<circle cx="1044" cy="280" r="210" fill="none" stroke="{p["cyan"]}" stroke-width="1" stroke-dasharray="16 10 4 10" class="spin2"/>'
-        f'<circle cx="1044" cy="280" r="184" fill="none" stroke="{p["gold"]}" stroke-width="1.2" stroke-dasharray="36 22" class="spin"/>'
-        f'</g>'
         f'{particles}'
-        # Top Stark-OS Terminal Pill
+        f'{"".join(callout_svgs)}'
+        # Top Cockpit Bar
         f'<g class="fi">'
-        f'<rect x="52" y="38" width="520" height="36" rx="10" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-        f'<circle cx="72" cy="56" r="5" fill="{p["red"]}"/>'
-        f'<circle cx="90" cy="56" r="5" fill="{p["gold"]}"/>'
-        f'<circle cx="108" cy="56" r="5" fill="{p["green"]}"/>'
-        f'<text class="jb" x="128" y="60" font-size="12" fill="{p["muted"]}">jarvis@stark-tower:~$ assemble --profile abhi5heksah</text>'
-        f'<rect x="514" y="48" width="7" height="15" fill="{p["cyan"]}" class="blink"/>'
+        f'<rect x="52" y="34" width="520" height="36" rx="10" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+        f'<circle cx="72" cy="52" r="5" fill="{p["red"]}"/>'
+        f'<circle cx="90" cy="52" r="5" fill="{p["gold"]}"/>'
+        f'<circle cx="108" cy="52" r="5" fill="{p["green"]}"/>'
+        f'<text class="jb" x="128" y="56" font-size="12" fill="{p["muted"]}">jarvis@stark-tower:~$ summon --avenger abhi5heksah</text>'
+        f'<rect x="514" y="44" width="7" height="15" fill="{p["cyan"]}" class="blink"/>'
+        f'{led_svgs}'
+        f'<rect x="1032" y="36" width="206" height="32" rx="16" fill="{p["card"]}" fill-opacity=".86" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
+        f'<circle cx="1050" cy="52" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="1142" y="56" font-size="10" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">MARK-85 &#183; ONLINE</text>'
         f'</g>'
-        # Top-Right MARK-50 LIVE indicator
-        f'<g class="fi">'
-        f'<rect x="1032" y="38" width="196" height="32" rx="16" fill="{p["card"]}" fill-opacity=".82" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
-        f'<circle cx="1050" cy="54" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
-        f'<text class="jbb" x="1064" y="58" font-size="10.2" fill="{p["cyan"]}" letter-spacing="1.2">MARK-50 &#183; JARVIS</text>'
-        f'</g>'
-        # Left Typography (Clean separation from right video & clean vertical rhythm)
-        f'<text class="sgm fu" x="52" y="128" font-size="22" fill="{p["muted"]}" style="animation-delay:.15s">Hi, I&#39;m</text>'
-        f'<text class="sg fu" x="52" y="188" font-size="48" fill="url(#nameG)" letter-spacing="-0.8" style="animation-delay:.25s">Abhishek Kumar Sah</text>'
+        # Left Identity Core
+        f'<rect x="52" y="106" width="290" height="24" rx="12" fill="{p["cyan"]}" fill-opacity=".10" stroke="{p["cyan"]}" stroke-opacity=".4"/>'
+        f'<text class="jbb" x="197" y="122" font-size="9.2" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.4">STARK INDUSTRIES &#183; ARCHITECT</text>'
+        f'<text class="sgm fu" x="52" y="158" font-size="20" fill="{p["muted"]}" style="animation-delay:.12s">Hi, I&#39;m</text>'
+        f'<text class="sg fu" x="52" y="210" font-size="48" fill="url(#nameG)" letter-spacing="-0.8" style="animation-delay:.2s">Abhishek Kumar Sah</text>'
+        f'<rect x="52" y="224" width="440" height="2.5" rx="1.2" fill="url(#nameLine)"/>'
+        # Chamfered Cycling Role Scanner Pod
+        f'<path d="{role_box_d}" fill="{p["tile_fill"]}" stroke="{p["border"]}" stroke-width="1.2"/>'
+        f'<g clip-path="url(#roleClip)">'
+        f'<rect x="52" y="242" width="110" height="52" fill="{p["cyan"]}" fill-opacity=".07" class="sweepline"/>'
         f'{role_svg}'
-        f'<text class="sgm fu" x="52" y="308" font-size="16" fill="{p["muted"]}" style="animation-delay:.45s">Architecting multi-portal Next.js platforms, Expo React Native apps &amp;</text>'
-        f'<text class="sgm fu" x="52" y="334" font-size="16" fill="{p["muted"]}" style="animation-delay:.5s">zero-plaintext FinTech &amp; HealthTech systems &#8212; built to survive load.</text>'
+        f'</g>'
+        # Mission Summary
+        f'<text class="sgm fu" x="52" y="330" font-size="15.5" fill="{p["muted"]}" style="animation-delay:.4s">Architecting multi-portal Next.js platforms, Expo React Native apps &amp;</text>'
+        f'<text class="sgm fu" x="52" y="354" font-size="15.5" fill="{p["muted"]}" style="animation-delay:.45s">zero-plaintext FinTech &amp; HealthTech systems &#8212; built to survive load.</text>'
+        # 4 Chamfered Stat Pods
         f'{"".join(pills)}'
-        f'<text class="jb fi" x="52" y="504" font-size="11.5" fill="{p["faint"]}" letter-spacing="1.3" style="animation-delay:.9s">'
-        f'<tspan fill="{p["gold"]}">STARK PROTOCOL &#183;</tspan> &#8220;I don&#39;t just ship UI. I armor the entire stack.&#8221;</text>'
+        # Bottom Stark Arc-Reactor Quote Dock
+        f'<path d="{quote_box_d}" fill="{p["tile_fill"]}" stroke="{p["gold"]}" stroke-opacity=".35" stroke-width="1.2"/>'
+        f'{marvel_art.arc_reactor(86, 535, r=18, p=p, spin=True)}'
+        f'<text class="jbb" x="116" y="531" font-size="9.5" fill="{p["gold"]}" letter-spacing="1.4">STARK PROTOCOL &#183; NOIDA, INDIA</text>'
+        f'<text class="sgm" x="116" y="551" font-size="13.5" fill="{p["ink"]}">&#8220;I don&#39;t just ship UI. I armor the entire stack.&#8221;</text>'
         f'</g></svg>'
     )
 
