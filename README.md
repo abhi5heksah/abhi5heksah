@@ -1,0 +1,245 @@
+<!--
+  Avengers / Stark-HUD GitHub Profile for Abhishek Kumar Sah (@abhi5heksah).
+  Blends character-driven animated SVG storytelling with live GitHub API
+  telemetry generated daily by assets/generate.py + .github/workflows/*.yml.
+  Dark & light themes are served natively via <picture>.
+-->
+
+<div align="center">
+
+<!-- ⚡ STARK-OS HERO BANNER -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
+  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg" width="100%"/>
+</picture>
+
+<br/>
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-abhi5heksah.in-00e5ff?style=for-the-badge&logo=vercel&logoColor=0b0d13)](https://abhi5heksah.in/)
+[![Role](https://img.shields.io/badge/Nerditia-Full_Stack_%26_RN_Dev-e2383f?style=for-the-badge)](https://linkedin.com/in/abhi5heksah)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-abhi5heksah-4aa8ff?style=for-the-badge&logo=linkedin&logoColor=0b0d13)](https://linkedin.com/in/abhi5heksah)
+[![Email](https://img.shields.io/badge/Email-abhisheksah2711%40gmail.com-2fd48a?style=for-the-badge&logo=gmail&logoColor=0b0d13)](mailto:abhisheksah2711@gmail.com)
+
+<br/><br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/divider-squad-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-squad-light.svg">
+  <img alt="Avengers Squad Animated Emblem Divider" src="./assets/divider-squad-dark.svg" width="760"/>
+</picture>
+
+<br/><br/>
+
+<!-- 🛡️ MY AVENGERS PROTOCOL -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg">
+  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+<!-- 🔋 INFINITY TECH ARSENAL -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg">
+  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+<!-- 🪪 S.H.I.E.L.D. CLEARANCE BADGE + MISSION DASHBOARD -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg">
+  <img alt="S.H.I.E.L.D. ID Card and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg" width="100%"/>
+</picture>
+
+</div>
+
+---
+
+## 🦾 `WHOAMI` — Stark Dossier
+
+```yaml
+avenger: Abhishek Kumar Sah (@abhi5heksah)
+current_role: Full Stack cum React Native Developer @ Nerditia (Noida, India) · Oct 2026 – Present
+previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Oct 2026
+internship: MERN Stack Developer Intern @ Codesquadz, Noida · Nov 2024 – Apr 2025
+education: B.Tech in Computer Science & Engineering, Gandhi Engineering College (2020 – 2024)
+focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Zero-Plaintext Crypto
+```
+
+- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_portfolio`).
+- 🛡️ **Zero-Plaintext & Concurrency:** AES-256-GCM (AAD) envelope encryption, HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusions, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, and self-hosted MinIO S3.
+- 🧭 **Explore Docs:** [Projects Deep-Dive](./PROJECTS.md) · [Skills Matrix](./SKILLS.md) · [Roadmap](./ROADMAP.md) · [Certifications](./CERTIFICATIONS.md) · [Writing](./BLOG.md) · [Open Source](./OPEN_SOURCE.md) · [FAQs](./FAQS.md) · [Contact](./CONTACT.md)
+
+---
+
+## ⚡ Omega-Level Missions
+
+<table>
+  <tr>
+    <th>Squad Hero</th>
+    <th>Mission / System</th>
+    <th>Scope</th>
+    <th>Core Stack</th>
+    <th align="center">Telemetry</th>
+  </tr>
+  <tr>
+    <td>🦾 <b>Iron Man</b></td>
+    <td><b>Ek Jyot Monorepo</b></td>
+    <td>Nerditia · Case Study</td>
+    <td><code>Next.js 16</code> <code>React 19</code> <code>Express 5</code> <code>Prisma 7</code> <code>MinIO</code></td>
+    <td align="center"><b>89 commits</b> · 61 suites</td>
+  </tr>
+  <tr>
+    <td>🔮 <b>Wanda</b></td>
+    <td><b>Safar-e-90s (<code>safar</code>)</b></td>
+    <td>Personal · Flagship</td>
+    <td><code>React 19.3</code> <code>TS 7</code> <code>Vite 8</code> <code>Web Audio</code> <code>Canvas</code></td>
+    <td align="center"><b>52 commits</b> · 792 tracks</td>
+  </tr>
+  <tr>
+    <td>💚 <b>Hulk</b></td>
+    <td><b>ArogyaDesk</b></td>
+    <td>Personal · Flagship</td>
+    <td><code>Next.js 15</code> <code>NestJS 10</code> <code>PostgreSQL 16</code> <code>Redis</code> <code>WebRTC</code></td>
+    <td align="center"><b>45 commits</b> · 217 tests</td>
+  </tr>
+  <tr>
+    <td>⏳ <b>Dr. Strange</b></td>
+    <td><a href="https://abhi5heksah.in/"><b>abhisheksah_portfolio</b></a></td>
+    <td>Personal · Live</td>
+    <td><code>Next.js 16</code> <code>Three.js R3F</code> <code>Framer Motion</code> <code>Groq AI</code></td>
+    <td align="center"><b>43 commits</b> · Live 3D</td>
+  </tr>
+  <tr>
+    <td>🛡️ <b>Capt. America</b></td>
+    <td><b>DailyEarn Platform</b></td>
+    <td>Nerditia · Case Study</td>
+    <td><code>Express 4</code> <code>PostgreSQL</code> <code>AES-256-GCM</code> <code>Tesseract OCR</code></td>
+    <td align="center"><b>33 commits</b> · 7 workers</td>
+  </tr>
+  <tr>
+    <td>🦝 <b>Rocket</b></td>
+    <td><b>Ek Jyot Mobile</b></td>
+    <td>Nerditia · Case Study</td>
+    <td><code>Expo SDK 58</code> <code>RN 0.88</code> <code>Expo Router</code> <code>Zustand 5</code></td>
+    <td align="center"><b>20 commits</b> · 42 screens</td>
+  </tr>
+  <tr>
+    <td>⚡ <b>Thor</b></td>
+    <td><a href="https://github.com/abhi5heksah/compli_sec"><b>CompliSec</b></a> · <a href="https://github.com/abhi5heksah/parlour_booking_system"><b>Parlour System</b></a></td>
+    <td>Public · OSS</td>
+    <td><code>Python</code> <code>Flask</code> <code>TypeScript</code> <code>MongoDB</code> <code>Nmap</code></td>
+    <td align="center"><b>Public</b> · <code>v1.0.0</code></td>
+  </tr>
+</table>
+
+<details>
+<summary><b>🔍 Expand Architectural Breakdowns (Ek Jyot · DailyEarn · ArogyaDesk · Safar-e-90s)</b></summary>
+
+<br/>
+
+1. **Ek Jyot — Faith-Tech Marketplace Monorepo & Mobile App (89 + 20 commits)**
+   - **Portals & Shared UI:** User/Vendor Next.js 16.4 portal (`babel-plugin-react-compiler`, Tailwind v4), Admin Ops portal (TanStack Query v5, TanStack Table v8, Recharts, Zustand, Framer Motion), and shared `packages/ui` design system.
+   - **Self-Hosted MinIO S3 Migration:** Dual public/private buckets, magic-byte MIME validation (JPEG/PNG/WebP/PDF/MP4/WebM), path-traversal sanitization, 15-min presigned URLs, native Node.js object migrator with SHA-256 manifest checks.
+   - **PayU & Double-Entry Ledger:** SHA-512 forward/reverse hash verification (`crypto.timingSafeEqual`), S2S webhooks, versioned `PaymentPolicy` multi-installment schedules, 2-way settlement (`Commission`, `GST`, `TDS`), `VendorWallet` + `WalletLedgerEntry` reconciliation.
+   - **Mobile Companion (`Expo SDK 58 / RN 0.88.1`):** 42 Expo Router screens, `expo-secure-store` tokens, PayU `react-native-webview` callback interception, `expo-location`, `expo-notifications`, Material 3 light/dark themes.
+
+2. **DailyEarn — Survey, OCR KYC & Payout Platform (33 commits)**
+   - **Applied Cryptography (`crypto.js`):** AES-256-GCM envelope encryption (`v1:{iv}:{authTag}:{ciphertext}`) with AAD binding (`${userId}:${field}`), HMAC-SHA256 blind indexing (`timingSafeEqual`), and UIDAI Verhoeff $D_5$ Aadhaar validation.
+   - **OCR & Fuzzy Payout Matching:** `tesseract.js` v7 + `sharp` preprocessing & auto-rotation, Jaro-Winkler + Levenshtein + Token Sort composite name matching for penny-drop/UPI payouts, and atomic `SELECT ... FOR UPDATE` redemptions with idempotency keys.
+   - **Automation & Exports:** SSE live badges, 7 scheduled workers (`waveScheduler`, `purgeSweeper`, `exportWorker`, etc.), streamed ZIP exports (`archiver` + SHA-256 manifest) and `pdfkit` reports.
+
+3. **ArogyaDesk — Clinical EMR & Telehealth Platform (45 commits)**
+   - **Concurrency & Financial Precision:** PostgreSQL `tstzrange` `EXCLUDE USING gist` (`btree_gist`) preventing overlapping appointments/shifts at DB level, `pg_advisory_xact_lock` race-free queue tokens, and `Prisma.Decimal` billing math.
+   - **4-Role Clinical Suite & Security:** Doctor (7-tab EMR, SOAP notes, ICD-10 search), Patient (PHR vitals, QR Rx verification `/verify/rx/[id]`, DPDP erasure), Receptionist POS, and Admin governance; `@Sse()` live queue + encrypted chat, Jitsi WebRTC T-15m..T+60m gated rooms, RFC 6238 TOTP 2FA, zero-PHI recursive log redaction, **217 Jest tests + Playwright E2E**.
+
+4. **Safar-e-90s (`safar`) — Interactive 90s Highway Radio (52 commits)**
+   - **Media & Synthesis:** Procedural Web Audio API sound engine (`soundEffects.ts`: air horn, diesel idle, rain ambiance, cassette clicks), full **MediaSession API** lock-screen controls paired with YouTube IFrame auto-skip, HTML5 Canvas road/rain visuals, and 792-track catalog.
+
+</details>
+
+<br/>
+
+<div align="center">
+
+<a href="https://github.com/abhi5heksah?tab=repositories"><b>→ Explore all public repositories</b></a>
+
+<br/><br/>
+
+<!-- 🕸️ SQUAD DOMAIN RADAR & STARK ARCHITECTURE -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg">
+  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+<!-- ⏳ BENCHMARKS & TIME-STONE ROADMAP -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg">
+  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+<!-- 📡 LIVE TELEMETRY, LANGUAGE MIX & TIMELINE -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg">
+  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+### 🏙️ Stark Tower 3D Contribution Skyline
+
+*Every commit raises another tower — rebuilt automatically every day.*
+
+<img src="./profile-3d-contrib/profile-night-view.svg" alt="3D Contribution Stark Skyline" width="100%"/>
+
+<br/><br/>
+
+### 🐍 Live Contribution Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="https://raw.githubusercontent.com/abhi5heksah/abhi5heksah/output/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/abhi5heksah/abhi5heksah/output/github-contribution-grid-snake.svg">
+  <img alt="Animated snake eating through live GitHub contribution graph" src="https://raw.githubusercontent.com/abhi5heksah/abhi5heksah/output/github-contribution-grid-snake-dark.svg" width="100%"/>
+</picture>
+
+<br/><br/>
+
+<!-- 🔮 ASSEMBLE THE SQUAD / LET'S CONNECT -->
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg">
+  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg" width="100%"/>
+</picture>
+
+<br/>
+
+<a href="https://abhi5heksah.in/"><img src="https://img.shields.io/badge/Portfolio-abhi5heksah.in-ff4d94?style=for-the-badge&logo=vercel&logoColor=0b0d13" alt="Portfolio"/></a>
+<a href="https://github.com/abhi5heksah"><img src="https://img.shields.io/badge/GitHub-abhi5heksah-00e5ff?style=for-the-badge&logo=github&logoColor=0b0d13" alt="GitHub"/></a>
+<a href="https://linkedin.com/in/abhi5heksah"><img src="https://img.shields.io/badge/LinkedIn-in%2Fabhi5heksah-4aa8ff?style=for-the-badge&logo=linkedin&logoColor=0b0d13" alt="LinkedIn"/></a>
+<a href="mailto:abhisheksah2711@gmail.com"><img src="https://img.shields.io/badge/Email-abhisheksah2711-2fd48a?style=for-the-badge&logo=gmail&logoColor=0b0d13" alt="Email"/></a>
+<a href="https://dev.to/abhi5heksah"><img src="https://img.shields.io/badge/DEV-abhi5heksah-ffb52e?style=for-the-badge&logo=devdotto&logoColor=0b0d13" alt="DEV"/></a>
+<a href="https://hashnode.com/@abhi5heksah"><img src="https://img.shields.io/badge/Hashnode-abhi5heksah-e2383f?style=for-the-badge&logo=hashnode&logoColor=0b0d13" alt="Hashnode"/></a>
+<a href="https://linktr.ee/abhi5heksah"><img src="https://img.shields.io/badge/Linktree-abhi5heksah-ff7a1a?style=for-the-badge&logo=linktree&logoColor=0b0d13" alt="Linktree"/></a>
+
+<br/><br/>
+
+<img src="https://komarev.com/ghpvc/?username=abhi5heksah&color=00e5ff&style=for-the-badge&label=VISITORS" alt="Profile views"/>
+
+<br/><br/>
+
+<b>Avengers Assemble — keep building, keep shipping. 🦾🛡️⚡</b><br/>
+<sub>Custom Marvel-themed SVG instruments generated from live GitHub API data by <a href="./assets/generate.py"><code>assets/generate.py</code></a>, refreshed daily via GitHub Actions (<a href="./.github/workflows/profile-assets.yml">assets</a> · <a href="./.github/workflows/profile-3d.yml">3D skyline</a> · <a href="./.github/workflows/main.yml">snake</a>).</sub>
+
+</div>
