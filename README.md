@@ -29,11 +29,11 @@
 
 <br/><br/>
 
-<!-- 🪪 S.H.I.E.L.D. LEVEL-10 BIOMETRIC ID (REAL PHOTO) + MISSION DASHBOARD -->
+<!-- 🪪 S.H.I.E.L.D. LEVEL-10 BIOMETRIC ID (REAL PHOTO) + WANDA HORROR MISSION DASHBOARD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=5">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=5">
-  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=5" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=6">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=6">
+  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Wanda Chaos Horror Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=6" width="100%"/>
 </picture>
 
 <br/><br/>

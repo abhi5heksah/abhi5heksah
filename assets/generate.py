@@ -1024,44 +1024,109 @@ def build_arsenal(p):
 
 
 # ---------------------------------------------------------------------------
-# 4. SWINGING S.H.I.E.L.D. ID (REAL GITHUB PHOTO!) + LIVE DASHBOARD (1280 x 620)
+# 4. SWINGING S.H.I.E.L.D. ID (REAL PHOTO!) + WANDA HORROR AVENGERS HUD (1280 x 680)
 # ---------------------------------------------------------------------------
 def build_shield_id(p, d):
+    scarlet = p["red"]
+    chaos = p["pink"]
+    hex_col = "#ff2a55" if p is DARK else "#be123c"
     extra = (
-        ".swing{transform-box:view-box;transform-origin:212px -40px;"
+        ".swing{transform-box:view-box;transform-origin:204px -40px;"
         "animation:drop 2.2s cubic-bezier(.3,1,.5,1) both, sway 6.4s ease-in-out 2.2s infinite}\n"
-        "@keyframes drop{0%{transform:translateY(-640px)}24%{transform:translateY(0) rotate(0deg)}"
+        "@keyframes drop{0%{transform:translateY(-680px)}24%{transform:translateY(0) rotate(0deg)}"
         "44%{transform:rotate(3.0deg)}64%{transform:rotate(-2.0deg)}82%{transform:rotate(1.0deg)}100%{transform:rotate(0deg)}}\n"
-        "@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}\n"
+        "@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}\n"
         ".foil{animation:foil 6.5s ease-in-out infinite}\n"
         "@keyframes foil{0%{transform:translateX(-330px)}55%,100%{transform:translateX(370px)}}\n"
-        ".scan{animation:scan 3.4s ease-in-out infinite}\n"
-        "@keyframes scan{0%,100%{transform:translateY(0px);opacity:.85}50%{transform:translateY(164px);opacity:.35}}\n"
+        ".scan{animation:scan 3.2s ease-in-out infinite}\n"
+        "@keyframes scan{0%,100%{transform:translateY(0px);opacity:.9}50%{transform:translateY(170px);opacity:.28}}\n"
+        ".scan2{animation:scan2 4.1s ease-in-out infinite}\n"
+        "@keyframes scan2{0%,100%{transform:translateY(170px);opacity:.75}50%{transform:translateY(0px);opacity:.2}}\n"
+        "@keyframes glitchR{0%,84%,89%,93%,100%{transform:translate(0,0);opacity:.0}"
+        "85%{transform:translate(-4px,-1px);opacity:.75}87%{transform:translate(3px,1px);opacity:.55}"
+        "90%{transform:translate(-2px,1px);opacity:.7}92%{transform:translate(2px,-1px);opacity:.4}}\n"
+        "@keyframes glitchC{0%,84%,89%,93%,100%{transform:translate(0,0);opacity:.0}"
+        "86%{transform:translate(4px,1px);opacity:.7}88%{transform:translate(-3px,-1px);opacity:.5}"
+        "91%{transform:translate(2px,-1px);opacity:.65}}\n"
+        "@keyframes hexFloat{0%{transform:translateY(0) scale(.9);opacity:0}20%{opacity:.85}"
+        "80%{opacity:.55}100%{transform:translateY(-190px) scale(1.25);opacity:0}}\n"
+        "@keyframes tendril{0%{stroke-dashoffset:240}100%{stroke-dashoffset:0}}\n"
+        ".gr{animation:glitchR 4.2s infinite}\n"
+        ".gc{animation:glitchC 4.2s infinite}\n"
+        ".tend{stroke-dasharray:14 10;animation:tendril 5.5s linear infinite}\n"
     )
-    defs_shell, rect_shell = panel_shell(1280, 620, p, "sid", "cyan", "red")
+    defs_shell, rect_shell = panel_shell(1280, 680, p, "sid", "red", "cyan")
 
+    def _chamf(x, y, w, h, cut=12):
+        return (
+            f"M{x+cut} {y} H{x+w-cut} L{x+w} {y+cut} V{y+h-cut} "
+            f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
+        )
+
+    # Background Scarlet Chaos Tendrils + Horror Mist + Floating Ash Embers
+    bg_chaos = [
+        f'<ellipse cx="1060" cy="340" rx="340" ry="260" fill="url(#wandaFog)"/>',
+        f'<ellipse cx="520" cy="140" rx="260" ry="130" fill="url(#scarletAura)"/>',
+        # Fractured scarlet eldritch lightning tendrils across backdrop
+        f'<path d="M376 112 L428 134 L468 118 L526 146 L592 128" fill="none" stroke="{hex_col}" stroke-opacity=".22" stroke-width="1.3" class="tend"/>',
+        f'<path d="M846 244 L882 280 L934 262 L1012 310 L1180 286 L1258 318" fill="none" stroke="{chaos}" stroke-opacity=".24" stroke-width="1.4" class="tend"/>',
+        f'<path d="M378 588 L452 562 L512 586 L618 552 L704 584 L856 544" fill="none" stroke="{hex_col}" stroke-opacity=".18" stroke-width="1.2" class="tend"/>',
+    ]
+    # Floating scarlet chaos embers
+    embers = []
+    for idx, (ex, ey, er, edur, edel) in enumerate([
+        (410, 635, 2.4, "5.2s", "0s"),
+        (520, 650, 1.9, "6.1s", "1.1s"),
+        (680, 642, 2.8, "4.8s", "0.4s"),
+        (795, 655, 2.1, "5.7s", "2.0s"),
+        (915, 638, 2.6, "4.5s", "0.9s"),
+        (1035, 652, 3.0, "5.3s", "1.6s"),
+        (1140, 640, 2.0, "6.4s", "0.2s"),
+        (1225, 648, 2.5, "4.9s", "2.5s"),
+        (960, 440, 2.2, "4.1s", "0.7s"),
+        (1165, 455, 2.7, "4.6s", "1.8s"),
+    ]):
+        ec = chaos if idx % 2 == 0 else (p["gold"] if idx % 3 == 0 else hex_col)
+        embers.append(
+            f'<circle cx="{ex}" cy="{ey}" r="{er}" fill="{ec}" '
+            f'style="animation:hexFloat {edur} ease-out {edel} infinite"/>'
+        )
+
+    # Top 4 Heavy Animated Avenger Telemetry Reactors (y=120..226)
     tiles = [
-        (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
-        (d["prod_commits_display"], "YEAR CONTRIBUTIONS" if d["contributions_year"] else "PROD COMMITS", p["gold"]),
-        (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", p["red"]),
-        (str(d["followers"]), "FOLLOWERS", p["green"]),
+        ("IRON MAN", str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
+        ("SCARLET WITCH", d["prod_commits_display"], "YEAR CONTRIBUTIONS" if d["contributions_year"] else "PROD COMMITS", hex_col),
+        ("HULK GAMMA", str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", p["green"]),
+        ("THOR ODINSON", str(d["followers"]), "FOLLOWERS", p["gold"]),
     ]
     tile_svgs = []
-    tx = 420.0
-    for idx, (val, lbl, col) in enumerate(tiles):
-        delay = f"{0.45 + idx * 0.1:.2f}s"
+    tx = 396.0
+    for idx, (hero_lbl, val, lbl, col) in enumerate(tiles):
+        delay = f"{0.25 + idx * 0.1:.2f}s"
+        rcx, rcy = tx + 170.0, 160.0
         tile_svgs.append(
             f'<g class="fu" style="animation-delay:{delay}">'
-            f'<rect x="{tx:.1f}" y="132" width="194" height="94" rx="15" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<rect x="{tx+18:.1f}" y="146" width="22" height="3" rx="1.5" fill="{col}"/>'
-            f'<circle cx="{tx+168:.1f}" cy="158" r="12" fill="{col}" fill-opacity=".14"/>'
-            f'<circle cx="{tx+168:.1f}" cy="158" r="5" fill="{col}"/>'
-            f'<text class="sg" x="{tx+18:.1f}" y="194" font-size="32" fill="{p["ink"]}">{esc(val)}</text>'
-            f'<text class="jb" x="{tx+18:.1f}" y="214" font-size="9.8" fill="{p["muted"]}" letter-spacing="1.4">{lbl}</text>'
+            f'<path d="{_chamf(tx, 120, 204, 104, 11)}" fill="{p["card"]}" fill-opacity=".9" stroke="{col}" stroke-opacity=".48" stroke-width="1.2"/>'
+            f'<rect x="{tx+16:.1f}" y="128" width="44" height="3" rx="1.5" fill="{col}"/>'
+            f'<text class="jbb" x="{tx+16:.1f}" y="144" font-size="8.6" fill="{col}" letter-spacing="1.3">{hero_lbl}</text>'
+            # Spinning dual reactor rings
+            f'<g transform="translate({rcx:.1f},{rcy:.1f})">'
+            f'<circle r="19" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-opacity=".35" stroke-width="1"/>'
+            f'<circle r="14" fill="none" stroke="{col}" stroke-width="2" stroke-dasharray="14 8" class="spin"/>'
+            f'<circle r="8" fill="none" stroke="{chaos}" stroke-width="1.4" stroke-dasharray="6 6" class="spin2"/>'
+            f'<circle r="3.4" fill="{col}"><animate attributeName="r" values="2.5;4.5;2.5" dur="1.8s" repeatCount="indefinite"/></circle>'
+            f'</g>'
+            f'<text class="sg" x="{tx+16:.1f}" y="188" font-size="31" fill="{p["ink"]}">{esc(val)}</text>'
+            f'<text class="jb" x="{tx+16:.1f}" y="209" font-size="9.2" fill="{p["muted"]}" letter-spacing="1.2">{lbl}</text>'
+            # Animated bottom energy bar
+            f'<rect x="{tx+16:.1f}" y="216" width="172" height="3" rx="1.5" fill="{p["bar_bg"]}"/>'
+            f'<rect x="{tx+16:.1f}" y="216" width="60" height="3" rx="1.5" fill="{col}">'
+            f'<animate attributeName="x" values="{tx+16:.1f};{tx+128:.1f};{tx+16:.1f}" dur="{2.6 + idx*0.3:.1f}s" repeatCount="indefinite"/></rect>'
             f'</g>'
         )
-        tx += 208.5
+        tx += 216.5
 
+    # Mission Commit Loadout (Left Box: x=396..856, y=242..652)
     mission_repo_map = {
         "Ek Jyot Monorepo": "EKJYOT",
         "Safar-e-90s": "safar",
@@ -1082,116 +1147,159 @@ def build_shield_id(p, d):
     by = 298
     for idx, m in enumerate(missions):
         col = p[m["accent"]]
-        bw = max(14.0, (m["commits"] / max_c) * 190.0)
+        bw = max(16.0, (m["commits"] / max_c) * 194.0)
         dur = f"{1.2 + idx * 0.14:.2f}s"
+        path_d = f"M 606 {by + 4} L {606 + bw:.1f} {by + 4}"
         bars.append(
-            f'<text class="jb" x="442" y="{by}" font-size="11.2" fill="{p["ink"]}">{esc(m["name"])}</text>'
-            f'<text class="jb" x="442" y="{by+12}" font-size="9" fill="{p["muted"]}">{esc(m["hero"])} &#183; {esc(m["note"])}</text>'
-            f'<rect x="618" y="{by-9}" width="190" height="13" rx="6.5" fill="{p["bar_bg"]}"/>'
-            f'<rect x="618" y="{by-9}" width="{bw:.1f}" height="13" rx="6.5" fill="{col}">'
+            f'<rect x="410" y="{by-14}" width="432" height="40" rx="9" fill="{p["tile"]}" fill-opacity=".68" stroke="{p["border"]}" stroke-width=".9"/>'
+            f'<circle cx="424" cy="{by+5}" r="4.5" fill="{col}"/>'
+            f'<text class="jbb" x="436" y="{by+1}" font-size="11.2" fill="{p["ink"]}">{esc(m["name"])}</text>'
+            f'<text class="jb" x="436" y="{by+15}" font-size="8.8" fill="{p["muted"]}">{esc(m["hero"])} &#183; {esc(m["note"])}</text>'
+            f'<rect x="606" y="{by-1}" width="194" height="10" rx="5" fill="{p["bar_bg"]}"/>'
+            f'<rect x="606" y="{by-1}" width="{bw:.1f}" height="10" rx="5" fill="{col}" fill-opacity=".9">'
             f'<animate attributeName="width" values="0;{bw:.1f}" dur="{dur}" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>'
             f'</rect>'
-            f'<text class="jbb" x="{626 + bw:.1f}" y="{by+1}" font-size="11" fill="{p["ink"]}">{m["commits"]}</text>'
+            # Travelling plasma orb along each commit bar
+            f'<circle r="3.2" fill="#ffffff" filter="url(#glow)">'
+            f'<animateMotion dur="{1.7 + idx*0.22:.2f}s" repeatCount="indefinite" path="{path_d}"/></circle>'
+            f'<text class="jbb" x="832" y="{by+8}" font-size="11.2" fill="{col}" text-anchor="end">{m["commits"]}</text>'
         )
-        by += 37
+        by += 49
 
+    # Avengers Squad Active Status (Right Bottom Box: x=872..1250, y=452..652)
     squad_rows = []
-    sy = 304
-    for hero, domain, acc in [
+    sy = 492
+    for idx, (hero, domain, acc) in enumerate([
         ("Iron Man", "Ek Jyot · Full Stack", "cyan"),
         ("Wanda", "Safar-e-90s · Audio UI", "pink"),
         ("Hulk", "ArogyaDesk · GiST DB", "green"),
         ("Dr. Strange", "3D Portfolio · Groq AI", "gold"),
         ("Capt. America", "DailyEarn · AES-GCM", "red"),
         ("Rocket", "Ek Jyot Mobile · Expo", "orange"),
-        ("Thor", "@abhi5heksah/snoweffect · npm", "blue"),
-    ]:
+        ("Thor", "@abhi5heksah/snoweffect", "blue"),
+    ]):
         col = p[acc]
         squad_rows.append(
-            f'<circle cx="922" cy="{sy-4}" r="4.5" fill="{col}"/>'
-            f'<text class="jbb" x="936" y="{sy}" font-size="11.2" fill="{p["ink"]}">{esc(hero)}</text>'
-            f'<text class="jb" x="1220" y="{sy}" font-size="10.2" fill="{p["muted"]}" text-anchor="end">{esc(domain)}</text>'
+            f'<circle cx="894" cy="{sy-3}" r="3.8" fill="{col}">'
+            f'<animate attributeName="opacity" values="1;.35;1" dur="{1.4 + idx*0.2:.1f}s" repeatCount="indefinite"/></circle>'
+            f'<text class="jbb" x="906" y="{sy}" font-size="10.2" fill="{p["ink"]}">{esc(hero)}</text>'
+            f'<text class="jb" x="1234" y="{sy}" font-size="9.4" fill="{p["muted"]}" text-anchor="end">{esc(domain)}</text>'
         )
-        sy += 37
+        sy += 22
 
     live_label = f"LIVE &#183; {NOW.strftime('%b %d, %Y').upper()}" if d["live"] else "VERIFIED &#183; DEC 2026"
     avatar_uri = f"data:image/jpeg;base64,{MEDIA['avatar_b64']}"
+    wanda_frames = frame_sequence_svg(MEDIA["connect_wanda"], 888, 260, 346, 174, preserve="xMidYMid slice")
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" '
-        f'role="img" aria-label="S.H.I.E.L.D. ID Card with Real Photo and Avengers Mission Dashboard">'
-        f'<title>S.H.I.E.L.D. Clearance Card &amp; Avengers Mission Dashboard</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680" '
+        f'role="img" aria-label="Wanda Chaos Horror S.H.I.E.L.D. ID Card and Avengers Mission Telemetry">'
+        f'<title>Darkhold Scarlet Witch &amp; Avengers Mission Field Telemetry</title>'
         f'<defs>{base_styles(extra)}{defs_shell}'
+        f'<radialGradient id="wandaFog" cx="50%" cy="50%" r="55%">'
+        f'<stop offset="0" stop-color="{hex_col}" stop-opacity=".22"/>'
+        f'<stop offset=".55" stop-color="{chaos}" stop-opacity=".08"/>'
+        f'<stop offset="1" stop-color="{hex_col}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="scarletAura" cx="50%" cy="50%" r="55%">'
+        f'<stop offset="0" stop-color="{scarlet}" stop-opacity=".18"/><stop offset="1" stop-color="{scarlet}" stop-opacity="0"/></radialGradient>'
         f'<linearGradient id="strapG" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#7c1920"/><stop offset=".5" stop-color="#e2383f"/><stop offset="1" stop-color="#7c1920"/></linearGradient>'
+        f'<stop offset="0" stop-color="#580a16"/><stop offset=".5" stop-color="{hex_col}"/><stop offset="1" stop-color="#580a16"/></linearGradient>'
         f'<linearGradient id="idbg" x1="0" y1="0" x2=".7" y2="1">'
-        f'<stop offset="0" stop-color="#1b2236"/><stop offset=".55" stop-color="#141824"/><stop offset="1" stop-color="#1e1714"/></linearGradient>'
+        f'<stop offset="0" stop-color="#1b1220"/><stop offset=".55" stop-color="#121420"/><stop offset="1" stop-color="#240e16"/></linearGradient>'
         f'<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="#e3e7ef"/><stop offset=".45" stop-color="#9aa1b2"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>'
         f'<linearGradient id="foilG" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity="0"/><stop offset=".4" stop-color="{p["cyan"]}" stop-opacity=".14"/>'
-        f'<stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".6" stop-color="{p["gold"]}" stop-opacity=".14"/>'
-        f'<stop offset="1" stop-color="{p["gold"]}" stop-opacity="0"/></linearGradient>'
-        f'<clipPath id="idClip"><rect x="56" y="148" width="312" height="432" rx="20"/></clipPath>'
-        f'<clipPath id="photoClip"><rect x="130" y="198" width="164" height="178" rx="16"/></clipPath>'
+        f'<stop offset="0" stop-color="{hex_col}" stop-opacity="0"/><stop offset=".4" stop-color="{chaos}" stop-opacity=".16"/>'
+        f'<stop offset=".5" stop-color="#ffffff" stop-opacity=".24"/><stop offset=".6" stop-color="{p["cyan"]}" stop-opacity=".16"/>'
+        f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></linearGradient>'
+        f'<clipPath id="idClip"><rect x="48" y="164" width="312" height="456" rx="20"/></clipPath>'
+        f'<clipPath id="photoClip"><rect x="122" y="216" width="164" height="178" rx="16"/></clipPath>'
+        f'<clipPath id="wandaClip"><rect x="888" y="260" width="346" height="174" rx="12"/></clipPath>'
         f'<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">'
-        f'<feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="{p["shadow_op"]}"/></filter>'
+        f'<feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000" flood-opacity="{p["shadow_op"]}"/></filter>'
         f'</defs>'
         f'{rect_shell}'
-        # Dashboard Header
-        f'<g class="fu" style="animation-delay:.12s">'
-        f'<text class="jbb" x="420" y="54" font-size="12" fill="{p["cyan"]}" letter-spacing="2.1">// AVENGERS MISSION DASHBOARD</text>'
-        f'<text class="sg" x="420" y="96" font-size="28" fill="{p["ink"]}" letter-spacing="-.4">Stats from the field</text>'
-        f'<g transform="translate(1046,72)">'
-        f'<rect x="0" y="-19" width="194" height="28" rx="14" fill="{p["green"]}" fill-opacity=".1" stroke="{p["green"]}" stroke-opacity=".4"/>'
-        f'<circle cx="16" cy="-5" r="4" fill="{p["green"]}"><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle>'
-        f'<text class="jbb" x="28" y="-1" font-size="9.6" fill="{p["green"]}" letter-spacing="1.1">{live_label}</text>'
+        + "".join(bg_chaos)
+        + "".join(embers) +
+        # Dashboard Header with Scarlet Witch Horror Glitch
+        f'<g class="fu" style="animation-delay:.1s">'
+        f'<text class="jbb" x="396" y="48" font-size="11.5" fill="{hex_col}" letter-spacing="2.2">// DARKHOLD TELEMETRY &#183; WANDA CHAOS OVERRIDE</text>'
+        f'<text class="sg gr" x="396" y="92" font-size="30" fill="{hex_col}" letter-spacing="-.4">Stats from the field</text>'
+        f'<text class="sg gc" x="396" y="92" font-size="30" fill="{p["cyan"]}" letter-spacing="-.4">Stats from the field</text>'
+        f'<text class="sg" x="396" y="92" font-size="30" fill="{p["ink"]}" letter-spacing="-.4">Stats from the field</text>'
+        f'<g transform="translate(1038,70)">'
+        f'<rect x="0" y="-19" width="212" height="30" rx="15" fill="{hex_col}" fill-opacity=".12" stroke="{hex_col}" stroke-opacity=".55"/>'
+        f'<circle cx="18" cy="-4" r="4.2" fill="{hex_col}"><animate attributeName="opacity" values="1;.15;1" dur="1.1s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="31" y="0" font-size="9.6" fill="{p["ink"]}" letter-spacing="1.1">{live_label}</text>'
         f'</g></g>'
         f'{"".join(tile_svgs)}'
-        # Top Missions Chart Box
-        f'<g class="fu" style="animation-delay:.8s">'
-        f'<rect x="420" y="246" width="458" height="316" rx="16" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-        f'<text class="jbb" x="442" y="274" font-size="10.5" fill="{p["muted"]}" letter-spacing="1.7">TOP MISSIONS &#183; VERIFIED COMMITS</text>'
+        # Left Mission Combat Loadout (x=396..856, y=242..652)
+        f'<g class="fu" style="animation-delay:.65s">'
+        f'<path d="{_chamf(396, 242, 460, 410, 14)}" fill="{p["card"]}" fill-opacity=".88" stroke="{p["border"]}" stroke-width="1.2"/>'
+        f'<text class="jbb" x="414" y="268" font-size="10.5" fill="{p["cyan"]}" letter-spacing="1.6">OMEGA MISSIONS &#183; VERIFIED COMMIT STREAM</text>'
         f'{"".join(bars)}'
         f'</g>'
-        # Squad Roster Box
-        f'<g class="fu" style="animation-delay:.95s">'
-        f'<rect x="896" y="246" width="344" height="316" rx="16" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-        f'<text class="jbb" x="918" y="274" font-size="10.5" fill="{p["muted"]}" letter-spacing="1.7">AVENGERS SQUAD ASSIGNMENTS</text>'
+        # Right Top: Real Animated Scarlet Witch Chaos Horror Portal (x=872..1250, y=242..444)
+        f'<g class="fu" style="animation-delay:.78s">'
+        f'<path d="{_chamf(872, 242, 378, 202, 14)}" fill="{p["card"]}" fill-opacity=".92" stroke="{hex_col}" stroke-opacity=".65" stroke-width="1.3"/>'
+        f'<g clip-path="url(#wandaClip)">'
+        f'{wanda_frames}'
+        # Crimson horror vignette + Darkhold rotating eldritch hex ring over video
+        f'<rect x="888" y="260" width="346" height="174" fill="{hex_col}" fill-opacity=".14"/>'
+        f'<g transform="translate(1061,347)">'
+        f'<circle r="66" fill="none" stroke="{hex_col}" stroke-width="1.5" stroke-dasharray="10 6" stroke-opacity=".65" class="spin"/>'
+        f'<circle r="52" fill="none" stroke="{chaos}" stroke-width="1.2" stroke-dasharray="4 7" stroke-opacity=".55" class="spin2"/>'
+        f'</g>'
+        # Horror CRT scan line across Wanda video
+        f'<rect x="888" y="260" width="346" height="3" fill="{hex_col}" opacity=".6" class="scan"/>'
+        f'</g>'
+        f'<rect x="888" y="260" width="346" height="174" rx="12" fill="none" stroke="{hex_col}" stroke-opacity=".75" stroke-width="1.4"/>'
+        f'<rect x="898" y="270" width="194" height="22" rx="6" fill="#0b0d13" fill-opacity=".82" stroke="{hex_col}" stroke-opacity=".6"/>'
+        f'<circle cx="910" cy="281" r="3.4" fill="{hex_col}"><animate attributeName="opacity" values="1;.2;1" dur=".9s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="920" y="284.5" font-size="8.6" fill="#eef1f7" letter-spacing="1.1">WANDA // CHAOS MATRIX</text>'
+        f'</g>'
+        # Right Bottom: Avengers Squad Status (x=872..1250, y=454..652)
+        f'<g class="fu" style="animation-delay:.9s">'
+        f'<path d="{_chamf(872, 454, 378, 198, 12)}" fill="{p["card"]}" fill-opacity=".9" stroke="{p["border"]}" stroke-width="1.2"/>'
+        f'<text class="jbb" x="892" y="474" font-size="9.8" fill="{p["gold"]}" letter-spacing="1.5">AVENGERS WAR ROOM &#183; ACTIVE ROSTER</text>'
         f'{"".join(squad_rows)}'
         f'</g>'
-        # Swinging Lanyard ID Badge (Left) with Abhishek's REAL GitHub Profile Photo
+        # Left: Swinging Darkhold / S.H.I.E.L.D. Clearance ID Card with Real Photo
         f'<g class="swing">'
-        f'<path d="M188 -44 L198 134 L226 134 L236 -44 Z" fill="url(#strapG)"/>'
-        f'<text class="jbb" x="212" y="64" font-size="8.5" fill="#ffd9a0" text-anchor="middle" letter-spacing="1.4" transform="rotate(-90 212 64)">STARK &#183; LEVEL 10</text>'
-        f'<rect x="194" y="128" width="36" height="24" rx="6" fill="url(#metal)" stroke="#64748b" stroke-width="1.2"/>'
-        f'<circle cx="212" cy="140" r="4" fill="#1e293b"/>'
+        # Rotating Crimson Hex Seal behind ID clasp
+        f'<g transform="translate(204,164)">'
+        f'<circle r="48" fill="none" stroke="{hex_col}" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="8 6" class="spin"/>'
+        f'<circle r="36" fill="none" stroke="{chaos}" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="4 5" class="spin2"/>'
+        f'</g>'
+        f'<path d="M180 -44 L190 150 L218 150 L228 -44 Z" fill="url(#strapG)"/>'
+        f'<text class="jbb" x="204" y="72" font-size="8.5" fill="#ffd9a0" text-anchor="middle" letter-spacing="1.4" transform="rotate(-90 204 72)">DARKHOLD &#183; LVL 10</text>'
+        f'<rect x="186" y="144" width="36" height="24" rx="6" fill="url(#metal)" stroke="#64748b" stroke-width="1.2"/>'
+        f'<circle cx="204" cy="156" r="4" fill="#1e293b"/>'
         f'<g filter="url(#shadow)">'
-        f'<rect x="56" y="148" width="312" height="432" rx="20" fill="url(#idbg)" stroke="{p["cyan"]}" stroke-opacity=".6" stroke-width="1.6"/>'
+        f'<rect x="48" y="164" width="312" height="456" rx="20" fill="url(#idbg)" stroke="{hex_col}" stroke-opacity=".72" stroke-width="1.8"/>'
         f'</g>'
         f'<g clip-path="url(#idClip)">'
-        f'<text class="jbb" x="78" y="180" font-size="9.5" fill="#00e5ff" letter-spacing="1.8">S.H.I.E.L.D. / STARK ID</text>'
-        f'<text class="jbb" x="346" y="180" font-size="9.5" fill="#ffb52e" text-anchor="end">LVL-10</text>'
-        # Real GitHub Profile Photo inside Biometric Scanner Frame
+        f'<text class="jbb" x="70" y="196" font-size="9.5" fill="{hex_col}" letter-spacing="1.8">WANDA HEX // STARK ID</text>'
+        f'<text class="jbb" x="338" y="196" font-size="9.5" fill="#ffb52e" text-anchor="end">OMEGA-10</text>'
+        # Real GitHub Profile Photo with Dual Cyan + Scarlet Biometric Scanners
         f'<g clip-path="url(#photoClip)">'
-        f'<image x="130" y="198" width="164" height="178" href="{avatar_uri}" preserveAspectRatio="xMidYMid slice"/>'
-        f'<rect x="130" y="200" width="164" height="3" fill="#00e5ff" opacity="0.7" class="scan"/>'
+        f'<image x="122" y="216" width="164" height="178" href="{avatar_uri}" preserveAspectRatio="xMidYMid slice"/>'
+        f'<rect x="122" y="218" width="164" height="3" fill="#00e5ff" opacity="0.75" class="scan"/>'
+        f'<rect x="122" y="218" width="164" height="3" fill="#ff2a55" opacity="0.75" class="scan2"/>'
         f'</g>'
-        f'<rect x="130" y="198" width="164" height="178" rx="16" fill="none" stroke="#00e5ff" stroke-opacity=".75" stroke-width="1.6"/>'
-        # Corner reticles around photo
-        f'<path d="M138 214v-8h8M278 206h8v8M138 360v8h8M278 368h8v-8" fill="none" stroke="#ffb52e" stroke-width="2"/>'
-        # Mini verified green dot
-        f'<circle cx="282" cy="364" r="7" fill="#141824"/><circle cx="282" cy="364" r="4.5" fill="#2fd48a"/>'
+        f'<rect x="122" y="216" width="164" height="178" rx="16" fill="none" stroke="{hex_col}" stroke-opacity=".8" stroke-width="1.7"/>'
+        f'<path d="M130 232v-8h8M270 224h8v8M130 378v8h8M270 386h8v-8" fill="none" stroke="#00e5ff" stroke-width="2"/>'
+        f'<circle cx="274" cy="382" r="7" fill="#141824"/><circle cx="274" cy="382" r="4.5" fill="#2fd48a"/>'
         # Identity Text
-        f'<text class="sg" x="212" y="408" font-size="20" fill="#eef1f7" text-anchor="middle">Abhishek Kumar Sah</text>'
-        f'<text class="jb" x="212" y="430" font-size="12" fill="#00e5ff" text-anchor="middle">@abhi5heksah</text>'
-        f'<rect x="86" y="446" width="252" height="28" rx="8" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".14"/>'
-        f'<text class="jbb" x="212" y="464" font-size="10.2" fill="#ffd23f" text-anchor="middle" letter-spacing="1.2">FULL STACK &amp; RN ARCHITECT</text>'
-        f'<text class="jb" x="212" y="498" font-size="11" fill="#94a3b8" text-anchor="middle">NERDITIA &#183; NOIDA, INDIA</text>'
-        f'<text class="jb" x="212" y="520" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT &#183; EXPO &#183; NESTJS &#183; POSTGRES</text>'
-        f'<rect x="96" y="538" width="232" height="18" rx="4" fill="#ffffff" fill-opacity=".08"/>'
-        f'<path d="M110 542v10M116 542v10M124 542v10M130 542v10M142 542v10M150 542v10M162 542v10M170 542v10M184 542v10M194 542v10M208 542v10M220 542v10M232 542v10M244 542v10M256 542v10M268 542v10M280 542v10M294 542v10M306 542v10" stroke="#94a3b8" stroke-width="2"/>'
-        f'<rect class="foil" x="56" y="148" width="140" height="432" fill="url(#foilG)"/>'
+        f'<text class="sg" x="204" y="428" font-size="20" fill="#eef1f7" text-anchor="middle">Abhishek Kumar Sah</text>'
+        f'<text class="jb" x="204" y="450" font-size="12" fill="{hex_col}" text-anchor="middle">@abhi5heksah</text>'
+        f'<rect x="78" y="468" width="252" height="28" rx="8" fill="{hex_col}" fill-opacity=".14" stroke="{hex_col}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="204" y="486" font-size="10.2" fill="#ffd23f" text-anchor="middle" letter-spacing="1.2">FULL STACK &amp; RN ARCHITECT</text>'
+        f'<text class="jb" x="204" y="520" font-size="11" fill="#94a3b8" text-anchor="middle">NERDITIA &#183; NOIDA, INDIA</text>'
+        f'<text class="jb" x="204" y="542" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT &#183; EXPO &#183; NESTJS &#183; POSTGRES</text>'
+        f'<rect x="88" y="562" width="232" height="18" rx="4" fill="#ffffff" fill-opacity=".08"/>'
+        f'<path d="M102 566v10M108 566v10M116 566v10M122 566v10M134 566v10M142 566v10M154 566v10M162 566v10M176 566v10M186 566v10M200 566v10M212 566v10M224 566v10M236 566v10M248 566v10M260 566v10M272 566v10M286 566v10M298 566v10" stroke="#94a3b8" stroke-width="2"/>'
+        f'<rect class="foil" x="48" y="164" width="140" height="456" fill="url(#foilG)"/>'
         f'</g></g></svg>'
     )
 
