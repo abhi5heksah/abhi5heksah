@@ -260,9 +260,9 @@ const snow = startSnow({ count: 150, wind: 0.6, color: "#cde7ff" });
 
 <!-- 🕸️ SQUAD DOMAIN RADAR & STARK ARCHITECTURE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg?v=4">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg?v=4">
-  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg?v=4" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg?v=5">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg?v=5">
+  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg?v=5" width="100%"/>
 </picture>
 
 <br/><br/>

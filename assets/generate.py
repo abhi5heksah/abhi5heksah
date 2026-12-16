@@ -1312,6 +1312,10 @@ def build_squad_domains(p):
         ".sweep{transform-box:fill-box;transform-origin:0px 0px;animation:spin 6s linear infinite}\n"
         ".pulse{animation:pls 2.8s ease-in-out infinite}\n"
         "@keyframes pls{0%,100%{opacity:.45}50%{opacity:1}}\n"
+        "@keyframes sonarRing{0%{r:22;stroke-opacity:.85}100%{r:162;stroke-opacity:0}}\n"
+        "@keyframes dashOrbit{to{stroke-dashoffset:-160}}\n"
+        ".sonar{animation:sonarRing 3.6s cubic-bezier(.1,.6,.3,1) infinite}\n"
+        ".orbit-dash{animation:dashOrbit 9s linear infinite}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 640, p, "sd", "blue", "green")
 
@@ -1321,64 +1325,124 @@ def build_squad_domains(p):
             f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
         )
 
-    rcx, rcy, rr = 298, 316, 122
+    rcx, rcy, rr = 292, 318, 146
     sd_defs = (
         f'<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".35"/>'
+        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".42"/>'
         f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></linearGradient>'
-        f'<radialGradient id="sdGlow1"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="polyFill" cx="50%" cy="50%" r="60%">'
+        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".34"/>'
+        f'<stop offset=".7" stop-color="{p["blue"]}" stop-opacity=".22"/>'
+        f'<stop offset="1" stop-color="{p["green"]}" stop-opacity=".14"/></radialGradient>'
+        f'<radialGradient id="radarBack" cx="50%" cy="50%" r="55%">'
+        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".11"/>'
+        f'<stop offset=".65" stop-color="{p["blue"]}" stop-opacity=".06"/>'
+        f'<stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="sdGlow1"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".24"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="sdGlow2"><stop offset="0" stop-color="{p["green"]}" stop-opacity=".18"/><stop offset="1" stop-color="{p["green"]}" stop-opacity="0"/></radialGradient>'
     )
 
     scores = [0.96, 0.90, 0.92, 0.94, 0.88]
     rings = []
-    for frac in [0.25, 0.5, 0.75, 1.0]:
+    for fi, frac in enumerate([0.25, 0.5, 0.75, 1.0]):
         pts = [
             f"{rcx + rr*frac*math.cos(-math.pi/2 + i*2*math.pi/5):.1f},{rcy + rr*frac*math.sin(-math.pi/2 + i*2*math.pi/5):.1f}"
             for i in range(5)
         ]
-        rings.append(f'<polygon points="{" ".join(pts)}" fill="none" stroke="{p["border"]}" stroke-width="1.2"/>')
+        rings.append(
+            f'<polygon points="{" ".join(pts)}" fill="{"url(#radarBack)" if fi == 3 else "none"}" '
+            f'stroke="{p["cyan"] if fi == 3 else p["border"]}" '
+            f'stroke-opacity="{".45" if fi == 3 else ".85"}" stroke-width="{1.5 if fi == 3 else 1.1}"/>'
+        )
 
-    # Sweeping Radar Wedge Sector
-    sw_x = rr * math.cos(math.radians(-55))
-    sw_y = rr * math.sin(math.radians(-55))
+    # Outer Zoomed Circular Stark Orbital Gimbal (replaces flat square frame)
+    compass_ticks = []
+    for deg in range(0, 360, 10):
+        rad = math.radians(deg)
+        r_in = 160 if deg % 30 == 0 else 163
+        r_out = 169
+        x1, y1 = rcx + r_in * math.cos(rad), rcy + r_in * math.sin(rad)
+        x2, y2 = rcx + r_out * math.cos(rad), rcy + r_out * math.sin(rad)
+        t_col = p["cyan"] if deg % 90 == 0 else (p["blue"] if deg % 30 == 0 else p["border"])
+        t_w = "2" if deg % 30 == 0 else "1"
+        compass_ticks.append(
+            f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{t_col}" stroke-width="{t_w}" stroke-opacity=".8"/>'
+        )
+    orbital_gimbal = (
+        f'<g>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="168" fill="none" stroke="{p["blue"]}" stroke-opacity=".22" stroke-width="1"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="164" fill="none" stroke="{p["cyan"]}" stroke-opacity=".42" stroke-width="1.6" stroke-dasharray="28 14 8 14" class="spin"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="154" fill="none" stroke="{p["blue"]}" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="14 10" class="spin2"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="22" fill="none" stroke="{p["cyan"]}" stroke-width="1.6" class="sonar"/>'
+        f'{"".join(compass_ticks)}'
+        f'</g>'
+    )
+
+    # Sweeping Radar Wedge Sector (full zoomed radius rr=146)
+    sw_x = rr * math.cos(math.radians(-50))
+    sw_y = rr * math.sin(math.radians(-50))
     radar_sweep = (
         f'<g transform="translate({rcx},{rcy})">'
         f'<path d="M0 0 L0 {-rr} A{rr} {rr} 0 0 1 {sw_x:.1f} {sw_y:.1f} Z" fill="url(#sweepG)">'
-        f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>'
+        f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.8s" repeatCount="indefinite"/>'
         f'</path></g>'
     )
 
     axes, poly_pts, labels, bottom_pills = [], [], [], []
+    # Explicit pill anchor coordinates for the 5 zoomed radar vertices (no square border clipping)
+    pill_offsets = [
+        (rcx, 126, "middle"),   # 0: Top
+        (456, 250, "start"),    # 1: Upper Right
+        (402, 444, "start"),    # 2: Lower Right
+        (182, 444, "end"),      # 3: Lower Left
+        (128, 250, "end"),      # 4: Upper Left
+    ]
     for i, ((dom, hero, acc), sc) in enumerate(zip(facts.DOMAINS, scores)):
         ang = -math.pi / 2 + i * 2 * math.pi / 5
         ax, ay = rcx + rr * math.cos(ang), rcy + rr * math.sin(ang)
         px, py = rcx + rr * sc * math.cos(ang), rcy + rr * sc * math.sin(ang)
-        lx, ly = rcx + (rr + 28) * math.cos(ang), rcy + (rr + 24) * math.sin(ang)
-        anc = "middle" if abs(math.cos(ang)) < 0.25 else ("start" if math.cos(ang) > 0 else "end")
+        lx, ly, anc = pill_offsets[i]
         col = p[acc]
-        axes.append(f'<line x1="{rcx}" y1="{rcy}" x2="{ax:.1f}" y2="{ay:.1f}" stroke="{p["border"]}" stroke-width="1.2"/>')
-        poly_pts.append(f"{px:.1f},{py:.1f}")
-        labels.append(
-            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{col}" stroke="{p["card"]}" stroke-width="1.5" filter="url(#glow)"/>'
-            f'<text class="jbb" x="{lx:.1f}" y="{ly:.1f}" font-size="9.5" fill="{col}" text-anchor="{anc}">{esc(hero)}</text>'
-            f'<text class="jb" x="{lx:.1f}" y="{ly+13:.1f}" font-size="8.6" fill="{p["muted"]}" text-anchor="{anc}">{int(sc*100)}%</text>'
+        axes.append(
+            f'<line x1="{rcx}" y1="{rcy}" x2="{ax:.1f}" y2="{ay:.1f}" stroke="{col}" stroke-opacity=".3" stroke-width="1.2" stroke-dasharray="3 3"/>'
         )
-        # Bottom 5-domain score strip inside radar bay
-        bx = 56 + i * 99
+        poly_pts.append(f"{px:.1f},{py:.1f}")
+        # Chamfered vertex readout callout badge
+        bx_pill = lx - 48 if anc == "middle" else (lx if anc == "start" else lx - 96)
+        labels.append(
+            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{lx}" y2="{ly+10}" stroke="{col}" stroke-opacity=".45" stroke-width="1" stroke-dasharray="2 2"/>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="8.5" fill="{col}" fill-opacity=".18">'
+            f'<animate attributeName="r" values="6.5;11;6.5" dur="{2.2 + i*0.25:.2f}s" repeatCount="indefinite"/></circle>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{col}" stroke="{p["card"]}" stroke-width="1.6" filter="url(#glow)"/>'
+            f'<path d="{_chamfer(bx_pill, ly - 6, 96, 32, 7)}" fill="{p["card"]}" fill-opacity=".92" stroke="{col}" stroke-opacity=".55" stroke-width="1.1"/>'
+            f'<text class="jbb" x="{bx_pill + 48}" y="{ly + 7}" font-size="9.2" fill="{col}" text-anchor="middle">{esc(hero)}</text>'
+            f'<text class="jb" x="{bx_pill + 48}" y="{ly + 20}" font-size="8.6" fill="{p["ink"]}" text-anchor="middle">{int(sc*100)}% LOCKED</text>'
+        )
+        # Bottom 5 Chamfered Domain Gauge Pods (x=42..546, y=528..594)
+        bx = 42 + i * 102
+        pod_d = _chamfer(bx, 528, 95, 66, 9)
+        circ = 2 * math.pi * 13.0
+        dash_len = circ * sc
         bottom_pills.append(
-            f'<rect x="{bx}" y="524" width="92" height="58" rx="10" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".4"/>'
-            f'<rect x="{bx+10}" y="534" width="18" height="3" rx="1.5" fill="{col}"/>'
-            f'<text class="sg" x="{bx+10}" y="558" font-size="16" fill="{p["ink"]}">{int(sc*100)}%</text>'
-            f'<text class="jb" x="{bx+10}" y="573" font-size="8" fill="{p["muted"]}">{esc(dom.split(" ")[0].upper())}</text>'
+            f'<path d="{pod_d}" fill="{p["card"]}" fill-opacity=".9" stroke="{col}" stroke-opacity=".48" stroke-width="1.2"/>'
+            f'<rect x="{bx+10}" y="534" width="22" height="2.6" rx="1.3" fill="{col}"/>'
+            f'<circle cx="{bx+73}" cy="554" r="13" fill="none" stroke="{p["bar_bg"]}" stroke-width="3"/>'
+            f'<circle cx="{bx+73}" cy="554" r="13" fill="none" stroke="{col}" stroke-width="3" '
+            f'stroke-dasharray="{dash_len:.1f} {circ:.1f}" stroke-linecap="round" transform="rotate(-90 {bx+73} 554)"/>'
+            f'<text class="sg" x="{bx+12}" y="560" font-size="16.5" fill="{p["ink"]}">{int(sc*100)}%</text>'
+            f'<text class="jbb" x="{bx+12}" y="581" font-size="7.8" fill="{col}" letter-spacing=".8">{esc(dom.split(" ")[0].upper())}</text>'
         )
 
-    # Center Neural Data Bus from Radar (x=554) into 3 Architecture Tiers (x=614)
-    bus_paths = []
+    # Center Neural Data Bus cleanly linked from Outer Orbital Gimbal (x=460, y=318) -> Hub (554, 357) -> Tiers (614)
+    bus_paths = [
+        f'<path d="M 460 318 C 510 318, 520 357, 554 357" fill="none" stroke="{p["cyan"]}" stroke-opacity=".55" stroke-width="2" class="orbit-dash" stroke-dasharray="6 4"/>',
+        f'<circle cx="554" cy="357" r="7" fill="{p["card"]}" stroke="{p["cyan"]}" stroke-width="2" filter="url(#glow)"/>',
+        f'<circle cx="554" cy="357" r="3" fill="{p["cyan"]}"/>',
+    ]
     for idx, (ty, tcol) in enumerate([(186, p["cyan"]), (357, p["blue"]), (528, p["green"])]):
         pd = f"M 554 357 C 588 357, 582 {ty}, 614 {ty}"
         bus_paths.append(
-            f'<path d="{pd}" fill="none" stroke="{tcol}" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 4"/>'
+            f'<path d="{pd}" fill="none" stroke="{tcol}" stroke-opacity=".42" stroke-width="2" stroke-dasharray="5 4"/>'
             f'<circle r="4" fill="{tcol}" filter="url(#glow)">'
             f'<animateMotion dur="{2.0 + idx*0.4:.1f}s" repeatCount="indefinite" path="{pd}"/></circle>'
         )
@@ -1472,15 +1536,13 @@ def build_squad_domains(p):
                     f'<animate attributeName="cy" values="{y_top};{y_bot}" dur="{1.2 + ci*0.3:.1f}s" repeatCount="indefinite"/></circle>'
                 )
 
-    radar_bay_d = _chamfer(42, 114, 512, 486, 18)
-
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" '
         f'role="img" aria-label="Stark Tactical Radar and End-to-End System Stack">'
         f'<title>Squad Domain Radar &amp; End-to-End Production Architecture</title>'
         f'<defs>{base_styles(extra)}{defs_shell}{sd_defs}</defs>'
         f'{rect_shell}'
-        f'<circle cx="298" cy="340" r="220" fill="url(#sdGlow1)" filter="url(#blur60)"/>'
+        f'<circle cx="{rcx}" cy="{rcy}" r="220" fill="url(#sdGlow1)" filter="url(#blur60)"/>'
         f'<circle cx="940" cy="350" r="230" fill="url(#sdGlow2)" filter="url(#blur60)"/>'
         # Header
         f'<g class="fu" style="animation-delay:.1s">'
@@ -1492,12 +1554,12 @@ def build_squad_domains(p):
         f'<circle cx="1048" cy="78" r="4" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
         f'<text class="jbb" x="1142" y="82" font-size="9.5" fill="{p["green"]}" text-anchor="middle" letter-spacing="1">3-TIER LIVE PIPELINE</text>'
         f'</g>'
-        # Left Radar Chamber
-        f'<path d="{radar_bay_d}" fill="{p["tile_fill"]}" stroke="{p["blue"]}" stroke-opacity=".35" stroke-width="1.3"/>'
+        # Left Zoomed Orbital Gimbal Radar (No Plain Square Box)
+        f'{orbital_gimbal}'
         f'{"".join(rings)}{"".join(axes)}'
         f'{radar_sweep}'
-        f'<polygon points="{" ".join(poly_pts)}" fill="{p["cyan"]}" fill-opacity=".20" stroke="{p["cyan"]}" stroke-width="2.4"/>'
-        f'{marvel_art.arc_reactor(rcx, rcy, r=18, p=p, spin=True)}'
+        f'<polygon points="{" ".join(poly_pts)}" fill="url(#polyFill)" stroke="{p["cyan"]}" stroke-width="2.5"/>'
+        f'{marvel_art.arc_reactor(rcx, rcy, r=21, p=p, spin=True)}'
         f'{"".join(labels)}'
         f'{"".join(bottom_pills)}'
         # Center Neural Data Bus
