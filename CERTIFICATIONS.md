@@ -33,7 +33,7 @@
 ## 💼 Experience Timeline
 
 - **Full Stack cum React Native Developer** @ **Nerditia** (NX ONE, Noida, India) · *Oct 2026 – Present*
-- **Full Stack Developer** @ **RnR Consulting Private Limited** · *Apr 2025 – Oct 2026*
+- **Full Stack Developer** @ **RnR Consulting Private Limited** · *Apr 2025 – Aug 2026*
 - **MERN Stack Developer Intern** @ **Codesquadz** (Noida, India) · *Nov 2024 – Apr 2025*
 
 ---

@@ -62,7 +62,7 @@
 ```yaml
 avenger: Abhishek Kumar Sah (@abhi5heksah)
 current_role: Full Stack cum React Native Developer @ Nerditia (Noida, India) · Oct 2026 – Present
-previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Oct 2026
+previous_role: Full Stack Developer @ RnR Consulting Pvt Ltd · Apr 2025 – Aug 2026
 internship: MERN Stack Developer Intern @ Codesquadz, Noida · Nov 2024 – Apr 2025
 education: B.Tech in Computer Science & Engineering, Gandhi Engineering College (2020 – 2024)
 focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Zero-Plaintext Crypto

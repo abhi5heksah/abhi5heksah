@@ -3,7 +3,7 @@
 ## 🎯 Background & Role
 
 ### Q: What is your current role and background?
-**A:** I'm **Abhishek Kumar Sah** (`@abhi5heksah`), a **Full Stack cum React Native Developer @ Nerditia** (NX ONE, Noida, India). I completed my **B.Tech in Computer Science & Engineering** from Gandhi Engineering College (2020–2024) and have 2+ years of production experience building multi-portal web platforms, mobile apps, and backend systems. Previously, I worked as a Full Stack Developer at **RnR Consulting Private Limited** (Apr 2025 – Oct 2026) and interned as a MERN Stack Developer at **Codesquadz, Noida** (Nov 2024 – Apr 2025).
+**A:** I'm **Abhishek Kumar Sah** (`@abhi5heksah`), a **Full Stack cum React Native Developer @ Nerditia** (NX ONE, Noida, India). I completed my **B.Tech in Computer Science & Engineering** from Gandhi Engineering College (2020–2024) and have 2+ years of production experience building multi-portal web platforms, mobile apps, and backend systems. Previously, I worked as a Full Stack Developer at **RnR Consulting Private Limited** (Apr 2025 – Aug 2026) and interned as a MERN Stack Developer at **Codesquadz, Noida** (Nov 2024 – Apr 2025).
 
 ### Q: What are your core areas of expertise?
 **A:**
