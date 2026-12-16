@@ -54,31 +54,43 @@
       0,
       0,
       1,
+      2,
       0,
-      0,
-      0
+      1
     ]
   ],
   "last_human_move": {
     "row": 5,
-    "col": 3,
+    "col": 6,
     "player": "abhi5heksah"
   },
   "last_ai_move": {
-    "row": 4,
-    "col": 3
+    "row": 5,
+    "col": 4
   },
   "last_player": "abhi5heksah",
   "stats": {
     "avengers_wins": 0,
     "thanos_wins": 0,
     "draws": 0,
-    "total_moves": 2,
+    "total_moves": 4,
     "visitors": [
       "abhi5heksah"
     ]
   },
   "history": [
+    {
+      "round": 1,
+      "actor": "Thanos AI",
+      "col": 5,
+      "kind": "ai"
+    },
+    {
+      "round": 1,
+      "actor": "@abhi5heksah",
+      "col": 7,
+      "kind": "human"
+    },
     {
       "round": 1,
       "actor": "Thanos AI",
@@ -92,5 +104,5 @@
       "kind": "human"
     }
   ],
-  "updated_at": "2026-12-16 10:39 UTC"
+  "updated_at": "2026-12-16 10:43 UTC"
 }
