@@ -9,9 +9,9 @@
 
 <!-- ⚡ MARK-50 STARK-OS CINEMATIC HERO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=5">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=5">
-  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=5" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=6">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=6">
+  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=6" width="100%"/>
 </picture>
 
 <br/>

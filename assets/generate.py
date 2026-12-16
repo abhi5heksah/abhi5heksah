@@ -435,8 +435,8 @@ def build_hero(p, d):
     # Uncropped Tony Stark Mark-50 suit-up placed cleanly inside right Holo-Bay
     vx, vy, vw, vh = 870, 82, 360, 500
     pcx, pcy = 1050, 332
-    # Center-Right Pilot Biometric Core (Real GitHub Photo)
-    avx, avy, avr = 736, 214, 62
+    # Left-of-Name Pilot Biometric Core (Real GitHub Photo)
+    avx, avy, avr = 114, 166, 50
     avatar_uri = f"data:image/jpeg;base64,{MEDIA['avatar_b64']}"
     hero_defs = (
         f'<linearGradient id="nameG" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">'
@@ -457,7 +457,7 @@ def build_hero(p, d):
         f'<radialGradient id="auraC"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="auraR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
         f'<clipPath id="cardClip"><rect width="1280" height="620" rx="24"/></clipPath>'
-        f'<clipPath id="roleClip"><rect x="52" y="242" width="536" height="52"/></clipPath>'
+        f'<clipPath id="roleClip"><rect x="52" y="246" width="642" height="52"/></clipPath>'
         f'<clipPath id="pilotClip"><circle cx="{avx}" cy="{avy}" r="{avr}"/></clipPath>'
     )
 
@@ -468,8 +468,8 @@ def build_hero(p, d):
     ]
     role_svg = "".join(
         f'<g class="role{extra_cls}" style="animation-delay:{delay}">'
-        f'<rect x="68" y="256" width="8" height="24" rx="4" fill="{col}" filter="url(#glow)"/>'
-        f'<text class="sg" x="88" y="275" font-size="21" fill="{p["ink"]}">{label}</text>'
+        f'<rect x="68" y="260" width="8" height="24" rx="4" fill="{col}" filter="url(#glow)"/>'
+        f'<text class="sg" x="88" y="279" font-size="21" fill="{p["ink"]}">{label}</text>'
         f'</g>'
         for label, col, delay, extra_cls in roles
     )
@@ -496,10 +496,11 @@ def build_hero(p, d):
         )
         px += w + 14
 
-    # 2 Suit Callouts Tethered Below Pilot Core (x=714..848)
+    # 3 Suit Callouts Tethered to Tony Stark's Armor (x=714..848)
     callouts = [
-        (714, 388, "NANOTECH · ARMED", p["gold"], 910, 360),
-        (714, 474, "UPTIME · 24/7 PROD", p["green"], 930, 456),
+        (714, 152, "ARC CORE · 99.8%", p["cyan"], 940, 182),
+        (714, 310, "NANOTECH · ARMED", p["gold"], 910, 326),
+        (714, 468, "UPTIME · 24/7 PROD", p["green"], 930, 452),
     ]
     callout_svgs = []
     for cx, cy, clbl, ccol, tx, ty in callouts:
@@ -512,28 +513,23 @@ def build_hero(p, d):
             f'<text class="jbb" x="{cx+22}" y="{cy+18}" font-size="8.4" fill="{p["ink"]}" letter-spacing="0.6">{esc(clbl)}</text>'
         )
 
-    # J.A.R.V.I.S. Biometric Pilot Photo Core (Abhishek's Real GitHub Avatar synced to Mark-50 Suit)
+    # J.A.R.V.I.S. Biometric Pilot Photo Core (Directly Left of Name)
     pilot_node = (
-        f'<g class="fi" style="animation-delay:.35s">'
-        # Energy Link Tether from Pilot Core to Iron Man Holo-Bay
-        f'<path d="M{avx+82} {avy} H{vx}" fill="none" stroke="{p["cyan"]}" stroke-opacity=".45" stroke-width="1.8" stroke-dasharray="5 4"/>'
-        f'<circle cy="{avy}" r="4" fill="{p["cyan"]}" filter="url(#glow)">'
-        f'<animate attributeName="cx" values="{avx+82};{vx};{avx+82}" dur="2.8s" repeatCount="indefinite"/></circle>'
+        f'<g class="fi" style="animation-delay:.18s">'
         # Rotating Outer JARVIS HUD Rings
-        f'<circle cx="{avx}" cy="{avy}" r="80" fill="none" stroke="{p["cyan"]}" stroke-width="1.1" stroke-opacity=".48" stroke-dasharray="12 8 3 8" class="spin2"/>'
-        f'<circle cx="{avx}" cy="{avy}" r="70" fill="none" stroke="{p["gold"]}" stroke-width="1.4" stroke-opacity=".62" stroke-dasharray="26 14" class="spin"/>'
+        f'<circle cx="{avx}" cy="{avy}" r="63" fill="none" stroke="{p["cyan"]}" stroke-width="1.1" stroke-opacity=".5" stroke-dasharray="10 7 3 7" class="spin2"/>'
+        f'<circle cx="{avx}" cy="{avy}" r="56" fill="none" stroke="{p["gold"]}" stroke-width="1.4" stroke-opacity=".68" stroke-dasharray="22 12" class="spin"/>'
         f'<circle cx="{avx}" cy="{avy}" r="{avr+2}" fill="{p["card"]}" stroke="{p["cyan"]}" stroke-width="2" filter="url(#glow)"/>'
         # Real GitHub Profile Photo inside Circular Biometric Clip
         f'<g clip-path="url(#pilotClip)">'
-        f'<image x="{avx-avr}" y="{avy-avr-4}" width="{avr*2}" height="{avr*2+14}" href="{avatar_uri}" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image x="{avx-avr}" y="{avy-avr-3}" width="{avr*2}" height="{avr*2+12}" href="{avatar_uri}" preserveAspectRatio="xMidYMid slice"/>'
         f'</g>'
         f'<circle cx="{avx}" cy="{avy}" r="{avr}" fill="none" stroke="{p["cyan"]}" stroke-opacity=".75" stroke-width="1.6"/>'
-        # Top & Bottom Pilot Pill Tags
-        f'<rect x="{avx-74}" y="106" width="148" height="22" rx="11" fill="{p["card"]}" fill-opacity=".9" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
-        f'<text class="jbb" x="{avx}" y="121" font-size="8.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1">PILOT &#183; @abhi5heksah</text>'
-        f'<rect x="{avx-74}" y="302" width="148" height="24" rx="12" fill="{p["card"]}" fill-opacity=".9" stroke="{p["gold"]}" stroke-opacity=".52"/>'
-        f'<circle cx="{avx-58}" cy="314" r="3.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.5s" repeatCount="indefinite"/></circle>'
-        f'<text class="jbb" x="{avx+6}" y="318" font-size="8.6" fill="{p["gold"]}" text-anchor="middle" letter-spacing="0.9">SUIT SYNC &#183; 99.8%</text>'
+        # Live green verified dot on ring
+        f'<circle cx="{avx+36}" cy="{avy+36}" r="7" fill="{p["card"]}"/>'
+        f'<circle cx="{avx+36}" cy="{avy+36}" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+        # Neural Link connector from Photo Ring to Name Identity Block
+        f'<line x1="{avx+63}" y1="{avy}" x2="194" y2="{avy}" stroke="{p["cyan"]}" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 3"/>'
         f'</g>'
     )
 
@@ -557,7 +553,7 @@ def build_hero(p, d):
 
     video_block = frame_sequence_svg(MEDIA["hero_im"], vx, vy, vw, vh, preserve="xMidYMid meet")
     holo_bay_d = _chamfer(854, 82, 386, 504, 22)
-    role_box_d = _chamfer(52, 242, 536, 52, 12)
+    role_box_d = _chamfer(52, 246, 642, 52, 12)
     quote_box_d = _chamfer(52, 504, 642, 62, 14)
 
     return (
@@ -598,21 +594,21 @@ def build_hero(p, d):
         f'<circle cx="1050" cy="52" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
         f'<text class="jbb" x="1142" y="56" font-size="10" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">MARK-85 &#183; ONLINE</text>'
         f'</g>'
-        # Left Identity Core
-        f'<rect x="52" y="106" width="290" height="24" rx="12" fill="{p["cyan"]}" fill-opacity=".10" stroke="{p["cyan"]}" stroke-opacity=".4"/>'
-        f'<text class="jbb" x="197" y="122" font-size="9.2" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.4">STARK INDUSTRIES &#183; ARCHITECT</text>'
-        f'<text class="sgm fu" x="52" y="158" font-size="20" fill="{p["muted"]}" style="animation-delay:.12s">Hi, I&#39;m</text>'
-        f'<text class="sg fu" x="52" y="210" font-size="48" fill="url(#nameG)" letter-spacing="-0.8" style="animation-delay:.2s">Abhishek Kumar Sah</text>'
-        f'<rect x="52" y="224" width="440" height="2.5" rx="1.2" fill="url(#nameLine)"/>'
+        # Left Identity Core (Positioned cleanly to the right of the Pilot Photo Core)
+        f'<rect x="196" y="106" width="290" height="24" rx="12" fill="{p["cyan"]}" fill-opacity=".10" stroke="{p["cyan"]}" stroke-opacity=".4"/>'
+        f'<text class="jbb" x="341" y="122" font-size="9.2" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.4">STARK INDUSTRIES &#183; ARCHITECT</text>'
+        f'<text class="sgm fu" x="196" y="156" font-size="20" fill="{p["muted"]}" style="animation-delay:.12s">Hi, I&#39;m</text>'
+        f'<text class="sg fu" x="196" y="206" font-size="46" fill="url(#nameG)" letter-spacing="-0.8" style="animation-delay:.2s">Abhishek Kumar Sah</text>'
+        f'<rect x="196" y="220" width="440" height="2.5" rx="1.2" fill="url(#nameLine)"/>'
         # Chamfered Cycling Role Scanner Pod
         f'<path d="{role_box_d}" fill="{p["tile_fill"]}" stroke="{p["border"]}" stroke-width="1.2"/>'
         f'<g clip-path="url(#roleClip)">'
-        f'<rect x="52" y="242" width="110" height="52" fill="{p["cyan"]}" fill-opacity=".07" class="sweepline"/>'
+        f'<rect x="52" y="246" width="110" height="52" fill="{p["cyan"]}" fill-opacity=".07" class="sweepline"/>'
         f'{role_svg}'
         f'</g>'
         # Mission Summary
-        f'<text class="sgm fu" x="52" y="330" font-size="14.5" fill="{p["muted"]}" style="animation-delay:.4s">Architecting multi-portal Next.js systems, Expo mobile apps &amp;</text>'
-        f'<text class="sgm fu" x="52" y="354" font-size="14.5" fill="{p["muted"]}" style="animation-delay:.45s">zero-plaintext FinTech &amp; HealthTech &#8212; built to survive load.</text>'
+        f'<text class="sgm fu" x="52" y="332" font-size="15" fill="{p["muted"]}" style="animation-delay:.4s">Architecting multi-portal Next.js systems, Expo mobile apps &amp;</text>'
+        f'<text class="sgm fu" x="52" y="356" font-size="15" fill="{p["muted"]}" style="animation-delay:.45s">zero-plaintext FinTech &amp; HealthTech &#8212; built to survive load.</text>'
         # 4 Chamfered Stat Pods
         f'{"".join(pills)}'
         # Bottom Stark Arc-Reactor Quote Dock
