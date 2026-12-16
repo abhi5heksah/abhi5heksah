@@ -305,35 +305,21 @@ const snow = startSnow({ count: 150, wind: 0.6, color: "#cde7ff" });
 
 <a name="stark-arcade"></a>
 
-### 🎮 Stark Arcade — Play on My Profile
+### 🎮 Stark Arcade — Play Instant Browser Games
 
-*Challenge **Thanos AI** right here inside this GitHub README, or launch the instant **60fps HTML5 Avengers Shooter**!*
+*2 playable Marvel games built for visitors — **Avengers: Ultron Swarm** (60fps Canvas shooter) + **Avengers vs Thanos Connect-4** (4-ply AI). Instant browser play, zero GitHub Issue forms!*
 
-<a href="https://htmlpreview.github.io/?https://github.com/abhi5heksah/abhi5heksah/blob/main/arcade/index.html"><img src="https://img.shields.io/badge/%E2%96%B6%20LAUNCH%2060FPS%20ARCADE-AVENGERS%20%3A%20ULTRON%20SWARM%20(NO%20SIGN--IN)-00e5ff?style=for-the-badge" alt="Launch 60fps Avengers Ultron Swarm Arcade"/></a>
+<a href="https://htmlpreview.github.io/?https://github.com/abhi5heksah/abhi5heksah/blob/main/arcade/index.html">
+<picture>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/stark-arcade-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stark-arcade-light.svg">
+  <img alt="Stark Arcade — Click to Launch Avengers Ultron Swarm and Instant Connect-4" src="./assets/stark-arcade-dark.svg" width="100%"/>
+</picture>
+</a>
 
 <br/><br/>
 
-<!-- 🎮 STARK ARCADE // LIVE INFINITY CONNECT-4 -->
-<picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/game-board-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/game-board-light.svg">
-  <img alt="Stark Arcade — Avengers vs Thanos Live Connect-4 Board" src="./assets/game-board-dark.svg" width="100%"/>
-</picture>
-
-<br/>
-
-**Drop an Arc-Reactor Core (click a column, then hit `Submit new issue`):**
-
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A1&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+1%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%201-00e5ff?style=for-the-badge" alt="Drop Column 1"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A2&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+2%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%202-00e5ff?style=for-the-badge" alt="Drop Column 2"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A3&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+3%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%203-00e5ff?style=for-the-badge" alt="Drop Column 3"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A4&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+4%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%204-00e5ff?style=for-the-badge" alt="Drop Column 4"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A5&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+5%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%205-00e5ff?style=for-the-badge" alt="Drop Column 5"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A6&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+6%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%206-00e5ff?style=for-the-badge" alt="Drop Column 6"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Adrop%3A7&body=Click+%22Submit+new+issue%22+below+to+drop+your+Avenger+core+into+Column+7%21"><img src="https://img.shields.io/badge/%E2%AC%87%20COL%207-00e5ff?style=for-the-badge" alt="Drop Column 7"/></a>
-<a href="https://github.com/abhi5heksah/abhi5heksah/issues/new?title=arcade%3Areset&body=Click+%22Submit+new+issue%22+below+to+start+a+fresh+Round+against+Thanos%21"><img src="https://img.shields.io/badge/%F0%9F%94%84%20NEW%20GAME-ff4d94?style=for-the-badge" alt="Reset Game"/></a>
-
-<sub>Powered by <a href="./assets/game.py"><code>assets/game.py</code></a> + <a href="./.github/workflows/arcade-game.yml"><code>arcade-game.yml</code></a> (4-ply alpha-beta Thanos AI). Your GitHub handle joins the live battle log!</sub>
+<a href="https://htmlpreview.github.io/?https://github.com/abhi5heksah/abhi5heksah/blob/main/arcade/index.html"><img src="https://img.shields.io/badge/%E2%96%B6%20PLAY%20STARK%20ARCADE%20NOW-ULTRON%20SWARM%20%2B%20CONNECT--4-00e5ff?style=for-the-badge" alt="Play Stark Arcade Now"/></a>
 
 <br/><br/>
 
@@ -365,6 +351,6 @@ const snow = startSnow({ count: 150, wind: 0.6, color: "#cde7ff" });
 <br/>
 
 <b>Avengers Assemble — keep building, keep shipping. 🦾🛡️⚡</b><br/>
-<sub>Custom Marvel-themed SVG instruments &amp; animated scenes generated from live GitHub API data by <a href="./assets/generate.py"><code>assets/generate.py</code></a>, refreshed daily via GitHub Actions (<a href="./.github/workflows/profile-assets.yml">assets</a> · <a href="./.github/workflows/profile-3d.yml">3D skyline</a> · <a href="./.github/workflows/main.yml">snake</a> · <a href="./.github/workflows/arcade-game.yml">arcade</a>).</sub>
+<sub>Custom Marvel-themed SVG instruments &amp; animated scenes generated from live GitHub API data by <a href="./assets/generate.py"><code>assets/generate.py</code></a>, refreshed daily via GitHub Actions (<a href="./.github/workflows/profile-assets.yml">assets</a> · <a href="./.github/workflows/profile-3d.yml">3D skyline</a> · <a href="./.github/workflows/main.yml">snake</a>) · Interactive browser hub in <a href="./arcade/index.html"><code>arcade/index.html</code></a>.</sub>
 
 </div>

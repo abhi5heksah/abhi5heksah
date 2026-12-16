@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STARK ARCADE // Avengers: Ultron Swarm — @abhi5heksah</title>
+  <title>STARK ARCADE // @abhi5heksah — Ultron Swarm &amp; Infinity Connect-4</title>
   <style>
     :root {
       --bg: #0b0d13;
@@ -11,7 +11,7 @@
       --tile: #1d2233;
       --border: #272e42;
       --ink: #eef1f7;
-      --muted: #8b93a7;
+      --muted: #b6bfd3;
       --cyan: #00e5ff;
       --gold: #ffb52e;
       --red: #ff6b72;
@@ -30,7 +30,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     .shell {
-      width: min(960px, 98vw);
+      width: min(980px, 98vw);
       background: linear-gradient(180deg, #151926, #0e111a);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -41,10 +41,19 @@
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 16px; border-bottom: 1px solid var(--border);
-      background: rgba(11, 13, 19, 0.72); gap: 10px; flex-wrap: wrap;
+      background: rgba(11, 13, 19, 0.78); gap: 10px; flex-wrap: wrap;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; letter-spacing: 0.8px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; letter-spacing: 0.7px; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); }
+    .mode-tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      cursor: pointer; padding: 6px 12px; border-radius: 8px;
+      background: var(--tile); border: 1px solid var(--border);
+      color: var(--muted); font: inherit; font-size: 12px; font-weight: 700;
+      transition: border-color .15s, color .15s, background .15s;
+    }
+    .tab-btn:hover { border-color: var(--cyan); color: var(--ink); }
+    .tab-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,229,255,0.12); }
     .hud-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; }
     .pill {
       padding: 4px 10px; border-radius: 999px; background: var(--tile);
@@ -66,7 +75,8 @@
       background: rgba(0,229,255,0.16);
       border-color: var(--cyan); color: #fff;
     }
-    .stage { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 76vh; background: #07090f; }
+    .stage { position: relative; width: 100%; aspect-ratio: 16 / 10; max-height: 74vh; background: #07090f; }
+    .stage.hidden { display: none; }
     canvas { width: 100%; height: 100%; display: block; touch-action: none; }
     .overlay {
       position: absolute; inset: 0;
@@ -76,18 +86,13 @@
       padding: 20px; text-align: center; z-index: 5;
     }
     .overlay.hidden { display: none; }
-    h1 {
-      margin: 0 0 8px; font-size: clamp(20px, 3.2vw, 30px);
-      letter-spacing: 1px; color: #fff;
-    }
-    .subtitle { color: #b6bfd3; font-size: 13px; margin-bottom: 16px; max-width: 580px; line-height: 1.5; }
+    h1 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 28px); letter-spacing: 0.8px; color: #fff; }
+    .subtitle { color: var(--muted); font-size: 13px; margin-bottom: 16px; max-width: 580px; line-height: 1.5; }
     .heroes {
       display: grid; grid-template-columns: repeat(4, minmax(120px, 1fr));
       gap: 10px; width: min(720px, 96%); margin-bottom: 16px;
     }
-    @media (max-width: 640px) {
-      .heroes { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 640px) { .heroes { grid-template-columns: repeat(2, 1fr); } }
     .hero-card {
       cursor: pointer; padding: 12px; border-radius: 10px;
       background: rgba(29, 34, 51, 0.65); border: 1.5px solid var(--border);
@@ -98,56 +103,107 @@
     .hero-card.selected { border-color: var(--cyan); background: rgba(0,229,255,0.12); }
     .hero-icon { font-size: 20px; margin-bottom: 4px; }
     .hero-name { font-weight: 700; font-size: 13px; color: #fff; }
-    .hero-skill { font-size: 12px; color: #b6bfd3; margin-top: 4px; line-height: 1.35; }
+    .hero-skill { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
     .scores {
       margin-top: 14px; width: min(480px, 92%);
       border-top: 1px solid var(--border);
       padding-top: 10px; font-size: 12px; text-align: left;
     }
     .scores-title { color: var(--gold); font-weight: 700; margin-bottom: 4px; }
-    .score-row { display: flex; justify-content: space-between; color: #b6bfd3; padding: 2px 0; }
+    .score-row { display: flex; justify-content: space-between; color: var(--muted); padding: 2px 0; }
+
+    /* Instant Connect-4 Stage */
+    .c4-wrap {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px 20px; gap: 12px;
+      background: #090c14;
+    }
+    .c4-bar {
+      width: min(640px, 98%);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 13px;
+    }
+    .c4-status { font-weight: 700; color: var(--cyan); }
+    .c4-board {
+      display: grid; grid-template-columns: repeat(7, minmax(38px, 64px));
+      gap: 8px; padding: 14px; border-radius: 14px;
+      background: #121726; border: 1.5px solid var(--border);
+    }
+    .c4-col {
+      display: flex; flex-direction: column; gap: 8px;
+      cursor: pointer; padding: 4px; border-radius: 10px;
+      background: transparent; border: none;
+      transition: background .15s;
+    }
+    .c4-col:hover { background: rgba(0, 229, 255, 0.08); }
+    .c4-col:disabled { cursor: not-allowed; opacity: 0.72; }
+    .c4-slot {
+      width: clamp(34px, 6.2vw, 52px); height: clamp(34px, 6.2vw, 52px);
+      border-radius: 50%;
+      background: #080a10; border: 1.5px solid #272e42;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .18s ease, background .2s ease, border-color .2s ease;
+    }
+    .c4-slot.avengers {
+      background: radial-gradient(circle at 35% 30%, #b8f9ff, #00e5ff 55%, #2563eb);
+      border-color: #00e5ff;
+    }
+    .c4-slot.thanos {
+      background: radial-gradient(circle at 35% 30%, #ffe5a3, #ffb52e 55%, #b91c1c);
+      border-color: #ffb52e;
+    }
+    .c4-slot.win { border: 3px solid var(--green); transform: scale(1.06); }
+    .c4-col-num {
+      text-align: center; font-size: 12px; font-weight: 700; color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
     .touch-bar {
       display: none; padding: 8px 12px; gap: 10px; justify-content: space-between; align-items: center;
       border-top: 1px solid var(--border); background: #0c0f18;
     }
-    @media (pointer: coarse), (max-width: 720px) {
-      .touch-bar { display: flex; }
-    }
+    @media (pointer: coarse), (max-width: 720px) { .touch-bar.shooter-only { display: flex; } }
     .controls-hint {
-      font-size: 12px; color: #b6bfd3; padding: 8px 16px;
+      font-size: 12px; color: var(--muted); padding: 8px 16px;
       border-top: 1px solid var(--border); background: rgba(11,13,19,0.92);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <div class="topbar">
+  <main class="shell">
+    <header class="topbar">
       <div class="brand">
         <span class="dot"></span>
-        <span>STARK ARCADE // ULTRON SWARM</span>
+        <span>STARK ARCADE</span>
       </div>
-      <div class="hud-pills">
+      <div class="mode-tabs" role="tablist" aria-label="Game selector">
+        <button type="button" class="tab-btn active" id="tabShooter">🦾 ULTRON SWARM</button>
+        <button type="button" class="tab-btn" id="tabC4">🟣 INFINITY CONNECT-4</button>
+      </div>
+      <div class="hud-pills" id="shooterHud">
         <span class="pill cyan" id="hudScore">SCORE 0</span>
         <span class="pill gold" id="hudWave">WAVE 1</span>
         <span class="pill green" id="hudHp">HP 5/5</span>
         <span class="pill red" id="hudUlt">ULT 0%</span>
       </div>
       <div style="display:flex; gap:6px;">
-        <button class="btn" id="muteBtn" title="Toggle Audio">🔊 SFX</button>
+        <button type="button" class="btn" id="muteBtn" title="Toggle Audio">🔊 SFX</button>
         <a class="btn" href="https://github.com/abhi5heksah" target="_blank" rel="noopener">← @abhi5heksah</a>
       </div>
-    </div>
+    </header>
 
-    <div class="stage">
+    <!-- GAME 1: 60FPS ULTRON SWARM SHOOTER -->
+    <section class="stage" id="shooterStage">
       <canvas id="game" width="960" height="600"></canvas>
 
       <div class="overlay" id="startOverlay">
         <h1 id="overlayTitle">AVENGERS: ULTRON SWARM DEFENSE</h1>
-        <div class="subtitle" id="overlayDesc">
+        <p class="subtitle" id="overlayDesc">
           Pilot an Avenger, shatter incoming Ultron Drones &amp; Thanos Boss waves, collect <b>Infinity Stones</b>,
           and trigger your hero's <b>[Q] Ultimate</b>. Built for visitors of <b>@abhi5heksah</b>.
-        </div>
+        </p>
 
         <div class="heroes" id="heroGrid">
           <button type="button" class="hero-card selected" data-hero="ironman">
@@ -172,7 +228,7 @@
           </button>
         </div>
 
-        <button class="btn primary" id="startBtn" style="padding:10px 26px; font-size:13px;">
+        <button type="button" class="btn primary" id="startBtn" style="padding:10px 26px; font-size:13px;">
           ▶ DEPLOY AVENGER (ENTER / CLICK)
         </button>
 
@@ -181,23 +237,38 @@
           <div id="scoreList"></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="touch-bar">
+    <!-- GAME 2: INSTANT CONNECT-4 VS THANOS AI -->
+    <section class="stage hidden" id="c4Stage">
+      <div class="c4-wrap">
+        <div class="c4-bar">
+          <span class="c4-status" id="c4Status">YOUR TURN — CLICK ANY COLUMN TO DROP</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <span class="pill cyan" id="c4ScoreAv">AVENGERS: 0</span>
+            <span class="pill red" id="c4ScoreTh">THANOS AI: 0</span>
+            <button type="button" class="btn primary" id="c4ResetBtn">🔄 NEW GAME</button>
+          </div>
+        </div>
+        <div class="c4-board" id="c4Board" aria-label="Connect-4 Grid"></div>
+      </div>
+    </section>
+
+    <div class="touch-bar shooter-only" id="touchBar">
       <div style="display:flex; gap:8px;">
-        <button class="btn" id="touchLeft" style="padding:10px 18px;">◀</button>
-        <button class="btn" id="touchRight" style="padding:10px 18px;">▶</button>
+        <button type="button" class="btn" id="touchLeft" style="padding:10px 18px;">◀</button>
+        <button type="button" class="btn" id="touchRight" style="padding:10px 18px;">▶</button>
       </div>
       <div style="display:flex; gap:8px;">
-        <button class="btn primary" id="touchUlt" style="padding:10px 16px;">⚡ ULT [Q]</button>
+        <button type="button" class="btn primary" id="touchUlt" style="padding:10px 16px;">⚡ ULT [Q]</button>
       </div>
     </div>
 
-    <div class="controls-hint">
-      <span><b>Move:</b> ← → / A D / Mouse Drag · <b>Auto-Fire:</b> Active (Space boosts) · <b>Ultimate:</b> Q / Shift / Right-Click</span>
+    <footer class="controls-hint" id="controlsHint">
+      <span><b>Move:</b> ← → / A D / Mouse Drag · <b>Auto-Fire:</b> Active · <b>Ultimate:</b> Q / Shift / Right-Click</span>
       <span>Wave 5, 10, 15... = <b>THANOS BOSS</b></span>
-    </div>
-  </div>
+    </footer>
+  </main>
 
   <script>
   (() => {
@@ -205,14 +276,6 @@
     const ctx = canvas.getContext("2d");
     const W = 960, H = 600;
 
-    const HEROES = {
-      ironman: { name: "IRON MAN", color: "#00e5ff", accent: "#ffb52e", speed: 6.4, fireMs: 145, ultName: "UNIBEAM OVERDRIVE" },
-      thor:    { name: "THOR",     color: "#4aa8ff", accent: "#a8e1ff", speed: 6.0, fireMs: 175, ultName: "BIFROST STORM" },
-      cap:     { name: "CAPT. AMERICA", color: "#e2383f", accent: "#4aa8ff", speed: 6.7, fireMs: 210, ultName: "AEGIS NOVA" },
-      wanda:   { name: "WANDA",    color: "#ff4d94", accent: "#c084fc", speed: 5.9, fireMs: 165, ultName: "CHAOS REALITY WARP" }
-    };
-
-    let selectedHero = "ironman";
     let muted = false;
     let audioCtx = null;
 
@@ -233,15 +296,50 @@
       } catch (_) {}
     }
 
+    // Mode switching (Ultron Swarm Shooter vs Instant Connect-4)
+    const tabShooter = document.getElementById("tabShooter");
+    const tabC4 = document.getElementById("tabC4");
+    const shooterStage = document.getElementById("shooterStage");
+    const c4Stage = document.getElementById("c4Stage");
+    const shooterHud = document.getElementById("shooterHud");
+    const touchBar = document.getElementById("touchBar");
+    const controlsHint = document.getElementById("controlsHint");
+    let activeTab = "shooter";
+
+    function switchTab(mode) {
+      activeTab = mode;
+      const isShooter = mode === "shooter";
+      tabShooter.classList.toggle("active", isShooter);
+      tabC4.classList.toggle("active", !isShooter);
+      shooterStage.classList.toggle("hidden", !isShooter);
+      c4Stage.classList.toggle("hidden", isShooter);
+      shooterHud.style.display = isShooter ? "flex" : "none";
+      touchBar.classList.toggle("shooter-only", isShooter);
+      controlsHint.innerHTML = isShooter
+        ? '<span><b>Move:</b> ← → / A D / Mouse Drag · <b>Auto-Fire:</b> Active · <b>Ultimate:</b> Q / Shift / Right-Click</span><span>Wave 5, 10, 15... = <b>THANOS BOSS</b></span>'
+        : '<span><b>Instant Connect-4:</b> Click any column to drop your Cyan Arc-Reactor Core vs Thanos AI (4-Ply Minimax)</span><span>Connect <b>4 in a row</b> to win!</span>';
+    }
+    tabShooter.addEventListener("click", () => switchTab("shooter"));
+    tabC4.addEventListener("click", () => switchTab("c4"));
+
+    // -----------------------------------------------------------------------
+    // GAME 1: ULTRON SWARM SHOOTER
+    // -----------------------------------------------------------------------
+    const HEROES = {
+      ironman: { name: "IRON MAN", color: "#00e5ff", accent: "#ffb52e", speed: 6.4, fireMs: 145, ultName: "UNIBEAM OVERDRIVE" },
+      thor:    { name: "THOR",     color: "#58b4ff", accent: "#a8e1ff", speed: 6.0, fireMs: 175, ultName: "BIFROST STORM" },
+      cap:     { name: "CAPT. AMERICA", color: "#ff6b72", accent: "#58b4ff", speed: 6.7, fireMs: 210, ultName: "AEGIS NOVA" },
+      wanda:   { name: "WANDA",    color: "#ff66a3", accent: "#ffb52e", speed: 5.9, fireMs: 165, ultName: "CHAOS REALITY WARP" }
+    };
+
+    let selectedHero = "ironman";
     const keys = {};
     let pointerActive = false, pointerX = W / 2;
     let state = null;
 
     const stars = Array.from({ length: 75 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      s: Math.random() * 1.8 + 0.5,
-      v: Math.random() * 1.4 + 0.4
+      x: Math.random() * W, y: Math.random() * H,
+      s: Math.random() * 1.8 + 0.5, v: Math.random() * 1.4 + 0.4
     }));
 
     function loadLeaderboard() {
@@ -269,26 +367,11 @@
     function resetGame() {
       const h = HEROES[selectedHero];
       state = {
-        running: true,
-        heroKey: selectedHero,
-        hero: h,
-        px: W / 2,
-        py: H - 54,
-        hp: 5,
-        maxHp: 5,
-        invuln: 0,
-        score: 0,
-        wave: 1,
-        ult: 30,
-        overdriveMs: 0,
-        slowMs: 0,
-        unibeamMs: 0,
-        lastShot: 0,
-        bullets: [],
-        ebullets: [],
-        enemies: [],
-        stones: [],
-        particles: [],
+        running: true, heroKey: selectedHero, hero: h,
+        px: W / 2, py: H - 54, hp: 5, maxHp: 5, invuln: 0,
+        score: 0, wave: 1, ult: 30,
+        overdriveMs: 0, slowMs: 0, unibeamMs: 0, lastShot: 0,
+        bullets: [], ebullets: [], enemies: [], stones: [], particles: [],
         banner: { text: `DEPLOYING ${h.name}`, ttl: 90, color: h.color }
       };
       spawnWave(1);
@@ -297,15 +380,12 @@
     }
 
     function spawnWave(wave) {
-      const isBoss = wave % 5 === 0;
-      if (isBoss) {
+      if (wave % 5 === 0) {
         state.enemies.push({
-          type: "thanos",
-          x: W / 2, y: 95, vx: 2.3 + wave * 0.08,
-          r: 36, hp: 34 + wave * 6, maxHp: 34 + wave * 6,
-          shootCd: 55
+          type: "thanos", x: W / 2, y: 95, vx: 2.3 + wave * 0.08,
+          r: 36, hp: 34 + wave * 6, maxHp: 34 + wave * 6, shootCd: 55
         });
-        state.banner = { text: `⚠ WARNING: BOSS THANOS (WAVE ${wave})`, ttl: 130, color: "#ff4d94" };
+        state.banner = { text: `⚠ WARNING: BOSS THANOS (WAVE ${wave})`, ttl: 130, color: "#ff66a3" };
         beep(180, 0.35, "sawtooth", 0.11);
         return;
       }
@@ -318,8 +398,7 @@
           const heavy = r === 0 && wave >= 2;
           state.enemies.push({
             type: heavy ? "sentry" : "drone",
-            x: startX + c * gapX,
-            y: 66 + r * 50,
+            x: startX + c * gapX, y: 66 + r * 50,
             vx: (1.05 + wave * 0.16) * (r % 2 === 0 ? 1 : -1),
             r: heavy ? 17 : 14,
             hp: heavy ? 2 + Math.floor(wave / 3) : 1 + Math.floor(wave / 5),
@@ -349,14 +428,14 @@
         state.bullets.push({ x: state.px + 10, y: state.py - 18, vx: 0, vy: -10.5, dmg: 1, col: "#00e5ff", r: 4 });
         beep(640, 0.04, "triangle", 0.04);
       } else if (k === "thor") {
-        state.bullets.push({ x: state.px, y: state.py - 20, vx: 0, vy: -11.5, dmg: 2, col: "#4aa8ff", r: 6, kind: "hammer" });
+        state.bullets.push({ x: state.px, y: state.py - 20, vx: 0, vy: -11.5, dmg: 2, col: "#58b4ff", r: 6 });
         beep(420, 0.05, "sawtooth", 0.045);
       } else if (k === "cap") {
-        state.bullets.push({ x: state.px, y: state.py - 20, vx: (Math.random() - 0.5) * 1.4, vy: -9.5, dmg: 1, col: "#e2383f", r: 7, bounce: 2, kind: "shield" });
+        state.bullets.push({ x: state.px, y: state.py - 20, vx: (Math.random() - 0.5) * 1.4, vy: -9.5, dmg: 1, col: "#ff6b72", r: 7, bounce: 2 });
         beep(520, 0.05, "sine", 0.05);
-      } else if (k === "wanda") {
+      } else {
         [-1.8, 0, 1.8].forEach((vx) => {
-          state.bullets.push({ x: state.px, y: state.py - 18, vx, vy: -9.6, dmg: 1, col: "#ff4d94", r: 4.5 });
+          state.bullets.push({ x: state.px, y: state.py - 18, vx, vy: -9.6, dmg: 1, col: "#ff66a3", r: 4.5 });
         });
         beep(740, 0.045, "sine", 0.04);
       }
@@ -368,23 +447,14 @@
       const k = state.heroKey;
       beep(260, 0.25, "sawtooth", 0.12);
       state.banner = { text: `⚡ ${state.hero.ultName}!`, ttl: 80, color: state.hero.accent };
-      if (k === "ironman") {
-        state.unibeamMs = 1500;
-      } else if (k === "thor") {
-        state.enemies.forEach((e) => { e.hp -= 5; burst(e.x, e.y, "#4aa8ff", 10); });
-      } else if (k === "cap") {
-        state.hp = Math.min(state.maxHp, state.hp + 1);
-        state.ebullets = [];
-        state.invuln = 1500;
-        burst(state.px, state.py, "#e2383f", 26);
-      } else if (k === "wanda") {
-        state.slowMs = 5000;
-        state.enemies.forEach((e) => { e.hp -= 2; });
-      }
+      if (k === "ironman") state.unibeamMs = 1500;
+      else if (k === "thor") state.enemies.forEach((e) => { e.hp -= 5; burst(e.x, e.y, "#58b4ff", 10); });
+      else if (k === "cap") { state.hp = Math.min(state.maxHp, state.hp + 1); state.ebullets = []; state.invuln = 1500; burst(state.px, state.py, "#ff6b72", 26); }
+      else { state.slowMs = 5000; state.enemies.forEach((e) => { e.hp -= 2; }); }
     }
 
     function update(dtMs, now) {
-      if (!state || !state.running) return;
+      if (!state || !state.running || activeTab !== "shooter") return;
       if (state.invuln > 0) state.invuln -= dtMs;
       if (state.overdriveMs > 0) state.overdriveMs -= dtMs;
       if (state.slowMs > 0) state.slowMs -= dtMs;
@@ -392,8 +462,6 @@
       if (state.banner.ttl > 0) state.banner.ttl--;
 
       const slowFactor = state.slowMs > 0 ? 0.35 : 1;
-
-      // Move hero
       const sp = state.hero.speed;
       if (keys["ArrowLeft"] || keys["KeyA"] || keys["TouchL"]) state.px -= sp;
       if (keys["ArrowRight"] || keys["KeyD"] || keys["TouchR"]) state.px += sp;
@@ -402,14 +470,10 @@
 
       fireWeapon(now);
 
-      // Unibeam tick damage
       if (state.unibeamMs > 0) {
-        state.enemies.forEach((e) => {
-          if (Math.abs(e.x - state.px) < 28 + e.r) e.hp -= 0.45;
-        });
+        state.enemies.forEach((e) => { if (Math.abs(e.x - state.px) < 28 + e.r) e.hp -= 0.45; });
       }
 
-      // Update player bullets
       for (let i = state.bullets.length - 1; i >= 0; i--) {
         const b = state.bullets[i];
         b.x += b.vx; b.y += b.vy;
@@ -417,7 +481,6 @@
         if (b.y < -20 || b.y > H + 20) state.bullets.splice(i, 1);
       }
 
-      // Update enemies
       let bounceWall = false;
       state.enemies.forEach((e) => {
         e.x += e.vx * slowFactor;
@@ -426,22 +489,16 @@
         if (e.shootCd <= 0) {
           e.shootCd = e.type === "thanos" ? Math.max(28, 65 - state.wave * 2) : Math.max(55, 175 - state.wave * 8);
           if (e.type === "thanos") {
-            [-1.8, 0, 1.8].forEach((vx) => {
-              state.ebullets.push({ x: e.x, y: e.y + e.r, vx, vy: 4.5, col: "#ffb52e", r: 6 });
-            });
+            [-1.8, 0, 1.8].forEach((vx) => state.ebullets.push({ x: e.x, y: e.y + e.r, vx, vy: 4.5, col: "#ffb52e", r: 6 }));
           } else {
-            state.ebullets.push({ x: e.x, y: e.y + e.r, vx: 0, vy: 3.6 + state.wave * 0.14, col: "#e2383f", r: 4.5 });
+            state.ebullets.push({ x: e.x, y: e.y + e.r, vx: 0, vy: 3.6 + state.wave * 0.14, col: "#ff6b72", r: 4.5 });
           }
         }
       });
       if (bounceWall) {
-        state.enemies.forEach((e) => {
-          e.vx *= -1;
-          if (e.type !== "thanos") e.y += 14;
-        });
+        state.enemies.forEach((e) => { e.vx *= -1; if (e.type !== "thanos") e.y += 14; });
       }
 
-      // Bullet-Enemy collisions
       for (let i = state.bullets.length - 1; i >= 0; i--) {
         const b = state.bullets[i];
         let hit = false;
@@ -456,16 +513,13 @@
               const next = state.enemies[(j + 1) % state.enemies.length];
               const ang = Math.atan2(next.y - b.y, next.x - b.x);
               b.vx = Math.cos(ang) * 9.5; b.vy = Math.sin(ang) * 9.5;
-            } else {
-              hit = true;
-            }
+            } else { hit = true; }
             break;
           }
         }
         if (hit) state.bullets.splice(i, 1);
       }
 
-      // Remove dead enemies & drop Infinity Stones
       for (let j = state.enemies.length - 1; j >= 0; j--) {
         const e = state.enemies[j];
         if (e.hp <= 0) {
@@ -475,22 +529,17 @@
           state.ult = Math.min(100, state.ult + (e.type === "thanos" ? 50 : 8));
           if (Math.random() < (e.type === "thanos" ? 1 : 0.16)) {
             const kinds = [
-              { kind: "overdrive", label: "POWER", col: "#a855f7" },
+              { kind: "overdrive", label: "POWER", col: "#ff66a3" },
               { kind: "heal", label: "SOUL", col: "#ff7a1a" },
               { kind: "slow", label: "TIME", col: "#2fd48a" },
-              { kind: "ult", label: "SPACE", col: "#4aa8ff" }
+              { kind: "ult", label: "SPACE", col: "#58b4ff" }
             ];
-            const pick = kinds[Math.floor(Math.random() * kinds.length)];
-            state.stones.push({ x: e.x, y: e.y, vy: 2.3, ...pick });
+            state.stones.push({ x: e.x, y: e.y, vy: 2.3, ...kinds[Math.floor(Math.random() * kinds.length)] });
           }
           state.enemies.splice(j, 1);
-        } else if (e.y > H - 70) {
-          e.y = 80;
-          damageHero();
-        }
+        } else if (e.y > H - 70) { e.y = 80; damageHero(); }
       }
 
-      // Stones pickup
       for (let i = state.stones.length - 1; i >= 0; i--) {
         const s = state.stones[i];
         s.y += s.vy;
@@ -502,43 +551,32 @@
           if (s.kind === "ult") state.ult = Math.min(100, state.ult + 45);
           state.banner = { text: `💎 ${s.label} STONE ACQUIRED`, ttl: 70, color: s.col };
           state.stones.splice(i, 1);
-        } else if (s.y > H + 20) {
-          state.stones.splice(i, 1);
-        }
+        } else if (s.y > H + 20) state.stones.splice(i, 1);
       }
 
-      // Enemy bullets
       for (let i = state.ebullets.length - 1; i >= 0; i--) {
         const b = state.ebullets[i];
         b.x += b.vx * slowFactor; b.y += b.vy * slowFactor;
         if (Math.hypot(b.x - state.px, b.y - state.py) < b.r + 16) {
           state.ebullets.splice(i, 1);
           damageHero();
-        } else if (b.y > H + 20) {
-          state.ebullets.splice(i, 1);
-        }
+        } else if (b.y > H + 20) state.ebullets.splice(i, 1);
       }
 
-      // Particles
       for (let i = state.particles.length - 1; i >= 0; i--) {
         const pt = state.particles[i];
         pt.x += pt.vx; pt.y += pt.vy; pt.life--;
         if (pt.life <= 0) state.particles.splice(i, 1);
       }
 
-      if (state.enemies.length === 0) {
-        state.wave++;
-        spawnWave(state.wave);
-      }
-
+      if (state.enemies.length === 0) { state.wave++; spawnWave(state.wave); }
       syncHud();
     }
 
     function damageHero() {
       if (state.invuln > 0) return;
-      state.hp--;
-      state.invuln = 1100;
-      burst(state.px, state.py, "#e2383f", 20);
+      state.hp--; state.invuln = 1100;
+      burst(state.px, state.py, "#ff6b72", 20);
       beep(110, 0.2, "sawtooth", 0.11);
       syncHud();
       if (state.hp <= 0) {
@@ -563,25 +601,19 @@
     }
 
     function draw() {
+      if (activeTab !== "shooter") return;
       ctx.fillStyle = "#07090f";
       ctx.fillRect(0, 0, W, H);
-
-      // Starfield
       stars.forEach((s) => {
-        s.y += s.v;
-        if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
+        s.y += s.v; if (s.y > H) { s.y = 0; s.x = Math.random() * W; }
         ctx.fillStyle = "rgba(180, 220, 255, 0.45)";
         ctx.fillRect(s.x, s.y, s.s, s.s);
       });
-
-      // Subtle Stark HUD grid
       ctx.strokeStyle = "rgba(0, 229, 255, 0.05)";
       ctx.lineWidth = 1;
       for (let x = 0; x < W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
 
       if (!state) return;
-
-      // Unibeam laser
       if (state.unibeamMs > 0) {
         const g = ctx.createLinearGradient(state.px - 22, 0, state.px + 22, 0);
         g.addColorStop(0, "rgba(0,229,255,0)");
@@ -590,91 +622,48 @@
         ctx.fillStyle = g;
         ctx.fillRect(state.px - 24, 0, 48, state.py - 18);
       }
-
-      // Stones
       state.stones.forEach((s) => {
-        ctx.fillStyle = s.col;
-        ctx.beginPath();
+        ctx.fillStyle = s.col; ctx.beginPath();
         ctx.moveTo(s.x, s.y - 9); ctx.lineTo(s.x + 8, s.y);
-        ctx.lineTo(s.x, s.y + 9); ctx.lineTo(s.x - 8, s.y);
-        ctx.closePath(); ctx.fill();
+        ctx.lineTo(s.x, s.y + 9); ctx.lineTo(s.x - 8, s.y); ctx.closePath(); ctx.fill();
       });
-
-      // Player ship (Stark HUD Delta Jet + glowing core)
       if (!(state.invuln > 0 && Math.floor(Date.now() / 80) % 2 === 0)) {
-        ctx.save();
-        ctx.translate(state.px, state.py);
-        ctx.fillStyle = state.hero.color;
-        ctx.beginPath();
-        ctx.moveTo(0, -22); ctx.lineTo(19, 14); ctx.lineTo(6, 9);
-        ctx.lineTo(0, 18); ctx.lineTo(-6, 9); ctx.lineTo(-19, 14);
-        ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#fff";
-        ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.restore();
+        ctx.save(); ctx.translate(state.px, state.py); ctx.fillStyle = state.hero.color;
+        ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(19, 14); ctx.lineTo(6, 9);
+        ctx.lineTo(0, 18); ctx.lineTo(-6, 9); ctx.lineTo(-19, 14); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
-
-      // Bullets
-      state.bullets.forEach((b) => {
-        ctx.fillStyle = b.col;
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      });
-      state.ebullets.forEach((b) => {
-        ctx.fillStyle = b.col;
-        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      // Enemies
+      state.bullets.forEach((b) => { ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); });
+      state.ebullets.forEach((b) => { ctx.fillStyle = b.col; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); });
       state.enemies.forEach((e) => {
-        ctx.save();
-        ctx.translate(e.x, e.y);
+        ctx.save(); ctx.translate(e.x, e.y);
         if (e.type === "thanos") {
-          ctx.fillStyle = "#9333ea";
-          ctx.strokeStyle = "#ffb52e";
-          ctx.lineWidth = 3;
+          ctx.fillStyle = "#d97706"; ctx.strokeStyle = "#ffb52e"; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(0, 0, e.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#fff"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center";
-          ctx.fillText("THANOS", 0, 4);
+          ctx.fillStyle = "#fff"; ctx.font = "bold 11px monospace"; ctx.textAlign = "center"; ctx.fillText("THANOS", 0, 4);
           ctx.fillStyle = "#1d2233"; ctx.fillRect(-38, -e.r - 12, 76, 6);
           ctx.fillStyle = "#ffb52e"; ctx.fillRect(-38, -e.r - 12, 76 * (e.hp / e.maxHp), 6);
         } else {
           ctx.fillStyle = e.type === "sentry" ? "#ff7a1a" : "#e2383f";
-          ctx.beginPath();
-          ctx.moveTo(0, e.r); ctx.lineTo(-e.r, -e.r * 0.7); ctx.lineTo(e.r, -e.r * 0.7);
-          ctx.closePath(); ctx.fill();
-          ctx.fillStyle = "#0b0d13";
-          ctx.beginPath(); ctx.arc(0, -1, e.r * 0.36, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, e.r); ctx.lineTo(-e.r, -e.r * 0.7); ctx.lineTo(e.r, -e.r * 0.7); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#0b0d13"; ctx.beginPath(); ctx.arc(0, -1, e.r * 0.36, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       });
-
-      // Particles
-      state.particles.forEach((pt) => {
-        ctx.fillStyle = pt.col;
-        ctx.globalAlpha = Math.max(0, pt.life / 35);
-        ctx.fillRect(pt.x, pt.y, 3, 3);
-      });
+      state.particles.forEach((pt) => { ctx.fillStyle = pt.col; ctx.globalAlpha = Math.max(0, pt.life / 35); ctx.fillRect(pt.x, pt.y, 3, 3); });
       ctx.globalAlpha = 1;
-
-      // Wave banner
       if (state.banner.ttl > 0) {
-        ctx.fillStyle = state.banner.color;
-        ctx.font = "bold 15px monospace";
-        ctx.textAlign = "center";
+        ctx.fillStyle = state.banner.color; ctx.font = "bold 15px monospace"; ctx.textAlign = "center";
         ctx.fillText(state.banner.text, W / 2, 34);
       }
     }
 
     let lastT = performance.now();
     function loop(now) {
-      const dt = Math.min(40, now - lastT);
-      lastT = now;
-      update(dt, now);
-      draw();
-      requestAnimationFrame(loop);
+      const dt = Math.min(40, now - lastT); lastT = now;
+      update(dt, now); draw(); requestAnimationFrame(loop);
     }
 
-    // Event bindings
     document.querySelectorAll(".hero-card").forEach((el) => {
       el.addEventListener("click", () => {
         document.querySelectorAll(".hero-card").forEach((c) => c.classList.remove("selected"));
@@ -683,34 +672,27 @@
         beep(580, 0.05, "sine", 0.05);
       });
     });
-
     document.getElementById("startBtn").addEventListener("click", resetGame);
     document.getElementById("muteBtn").addEventListener("click", (e) => {
-      muted = !muted;
-      e.target.textContent = muted ? "🔇 MUTED" : "🔊 SFX";
+      muted = !muted; e.target.textContent = muted ? "🔇 MUTED" : "🔊 SFX";
     });
-
     window.addEventListener("keydown", (e) => {
       keys[e.code] = true;
-      if (e.code === "KeyQ" || e.code === "ShiftLeft" || e.code === "ShiftRight") triggerUltimate();
-      if (e.code === "Enter" && (!state || !state.running)) resetGame();
+      if ((e.code === "KeyQ" || e.code === "ShiftLeft" || e.code === "ShiftRight") && activeTab === "shooter") triggerUltimate();
+      if (e.code === "Enter" && activeTab === "shooter" && (!state || !state.running)) resetGame();
     });
     window.addEventListener("keyup", (e) => { keys[e.code] = false; });
-
     canvas.addEventListener("mousemove", (e) => {
       const rect = canvas.getBoundingClientRect();
-      pointerActive = true;
-      pointerX = ((e.clientX - rect.left) / rect.width) * W;
+      pointerActive = true; pointerX = ((e.clientX - rect.left) / rect.width) * W;
     });
     canvas.addEventListener("mouseleave", () => { pointerActive = false; });
     canvas.addEventListener("contextmenu", (e) => { e.preventDefault(); triggerUltimate(); });
     canvas.addEventListener("touchmove", (e) => {
       if (!e.touches[0]) return;
       const rect = canvas.getBoundingClientRect();
-      pointerActive = true;
-      pointerX = ((e.touches[0].clientX - rect.left) / rect.width) * W;
+      pointerActive = true; pointerX = ((e.touches[0].clientX - rect.left) / rect.width) * W;
     }, { passive: true });
-
     const bindTouch = (id, key) => {
       const el = document.getElementById(id);
       el.addEventListener("touchstart", () => { keys[key] = true; });
@@ -718,11 +700,162 @@
       el.addEventListener("mousedown", () => { keys[key] = true; });
       el.addEventListener("mouseup", () => { keys[key] = false; });
     };
-    bindTouch("touchLeft", "TouchL");
-    bindTouch("touchRight", "TouchR");
+    bindTouch("touchLeft", "TouchL"); bindTouch("touchRight", "TouchR");
     document.getElementById("touchUlt").addEventListener("click", triggerUltimate);
 
+    // -----------------------------------------------------------------------
+    // GAME 2: INSTANT CONNECT-4 VS THANOS AI (ZERO ISSUE POPUPS)
+    // -----------------------------------------------------------------------
+    const ROWS = 6, COLS = 7;
+    let c4Board = [], c4Over = false, c4AvWins = 0, c4ThWins = 0, c4WinSet = new Set();
+
+    function c4DropRow(b, col) {
+      for (let r = ROWS - 1; r >= 0; r--) if (b[r][col] === 0) return r;
+      return -1;
+    }
+    function c4FindWin(b, p) {
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 3; c++)
+        if (b[r][c] === p && b[r][c+1] === p && b[r][c+2] === p && b[r][c+3] === p)
+          return [[r,c],[r,c+1],[r,c+2],[r,c+3]];
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS - 3; r++)
+        if (b[r][c] === p && b[r+1][c] === p && b[r+2][c] === p && b[r+3][c] === p)
+          return [[r,c],[r+1,c],[r+2,c],[r+3,c]];
+      for (let r = 0; r < ROWS - 3; r++) for (let c = 0; c < COLS - 3; c++)
+        if (b[r][c] === p && b[r+1][c+1] === p && b[r+2][c+2] === p && b[r+3][c+3] === p)
+          return [[r,c],[r+1,c+1],[r+2,c+2],[r+3,c+3]];
+      for (let r = 3; r < ROWS; r++) for (let c = 0; c < COLS - 3; c++)
+        if (b[r][c] === p && b[r-1][c+1] === p && b[r-2][c+2] === p && b[r-3][c+3] === p)
+          return [[r,c],[r-1,c+1],[r-2,c+2],[r-3,c+3]];
+      return null;
+    }
+    function c4ValidCols(b) {
+      return [3,2,4,1,5,0,6].filter((c) => b[0][c] === 0);
+    }
+    function c4ScoreWin(w) {
+      let ai = 0, hu = 0, em = 0;
+      for (const v of w) { if (v === 2) ai++; else if (v === 1) hu++; else em++; }
+      if (ai === 4) return 10000; if (hu === 4) return -10000;
+      let s = 0;
+      if (ai === 3 && em === 1) s += 18; else if (ai === 2 && em === 2) s += 4;
+      if (hu === 3 && em === 1) s -= 22; else if (hu === 2 && em === 2) s -= 3;
+      return s;
+    }
+    function c4Eval(b) {
+      let s = 0;
+      for (let r = 0; r < ROWS; r++) s += b[r][3] === 2 ? 5 : (b[r][3] === 1 ? -3 : 0);
+      for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS - 3; c++)
+        s += c4ScoreWin([b[r][c], b[r][c+1], b[r][c+2], b[r][c+3]]);
+      for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS - 3; r++)
+        s += c4ScoreWin([b[r][c], b[r+1][c], b[r+2][c], b[r+3][c]]);
+      for (let r = 0; r < ROWS - 3; r++) for (let c = 0; c < COLS - 3; c++) {
+        s += c4ScoreWin([b[r][c], b[r+1][c+1], b[r+2][c+2], b[r+3][c+3]]);
+        s += c4ScoreWin([b[r+3][c], b[r+2][c+1], b[r+1][c+2], b[r][c+3]]);
+      }
+      return s;
+    }
+    function c4Minimax(b, depth, alpha, beta, maxing) {
+      const vc = c4ValidCols(b);
+      if (c4FindWin(b, 2)) return [null, 1000000 + depth];
+      if (c4FindWin(b, 1)) return [null, -1000000 - depth];
+      if (!vc.length) return [null, 0];
+      if (depth === 0) return [null, c4Eval(b)];
+      let best = vc[0];
+      if (maxing) {
+        let val = -Infinity;
+        for (const col of vc) {
+          const r = c4DropRow(b, col); b[r][col] = 2;
+          const sc = c4Minimax(b, depth - 1, alpha, beta, false)[1]; b[r][col] = 0;
+          if (sc > val) { val = sc; best = col; }
+          alpha = Math.max(alpha, val); if (alpha >= beta) break;
+        }
+        return [best, val];
+      } else {
+        let val = Infinity;
+        for (const col of vc) {
+          const r = c4DropRow(b, col); b[r][col] = 1;
+          const sc = c4Minimax(b, depth - 1, alpha, beta, true)[1]; b[r][col] = 0;
+          if (sc < val) { val = sc; best = col; }
+          beta = Math.min(beta, val); if (alpha >= beta) break;
+        }
+        return [best, val];
+      }
+    }
+
+    function c4Render() {
+      const el = document.getElementById("c4Board");
+      el.innerHTML = "";
+      for (let c = 0; c < COLS; c++) {
+        const colBtn = document.createElement("button");
+        colBtn.type = "button";
+        colBtn.className = "c4-col";
+        colBtn.disabled = c4Over || c4Board[0][c] !== 0;
+        colBtn.title = `Drop core into Column ${c + 1}`;
+        colBtn.innerHTML = `<div class="c4-col-num">COL ${c + 1}</div>`;
+        for (let r = 0; r < ROWS; r++) {
+          const v = c4Board[r][c];
+          const slot = document.createElement("div");
+          slot.className = "c4-slot" + (v === 1 ? " avengers" : (v === 2 ? " thanos" : "")) + (c4WinSet.has(`${r},${c}`) ? " win" : "");
+          colBtn.appendChild(slot);
+        }
+        colBtn.addEventListener("click", () => c4Play(c));
+        el.appendChild(colBtn);
+      }
+      document.getElementById("c4ScoreAv").textContent = `AVENGERS: ${c4AvWins}`;
+      document.getElementById("c4ScoreTh").textContent = `THANOS AI: ${c4ThWins}`;
+    }
+
+    function c4Init() {
+      c4Board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+      c4Over = false; c4WinSet = new Set();
+      document.getElementById("c4Status").textContent = "YOUR TURN — CLICK ANY COLUMN TO DROP";
+      document.getElementById("c4Status").style.color = "#00e5ff";
+      c4Render();
+    }
+
+    function c4Play(col) {
+      if (c4Over) return;
+      const r = c4DropRow(c4Board, col);
+      if (r === -1) return;
+      c4Board[r][col] = 1;
+      beep(620, 0.06, "triangle", 0.06);
+      const huWin = c4FindWin(c4Board, 1);
+      if (huWin) {
+        c4Over = true; c4AvWins++;
+        c4WinSet = new Set(huWin.map(([x, y]) => `${x},${y}`));
+        document.getElementById("c4Status").textContent = "🦾 AVENGERS VICTORY! YOU BEAT THANOS!";
+        document.getElementById("c4Status").style.color = "#2fd48a";
+        beep(880, 0.2, "sine", 0.09); c4Render(); return;
+      }
+      if (!c4ValidCols(c4Board).length) {
+        c4Over = true;
+        document.getElementById("c4Status").textContent = "⚡ MULTIVERSE DRAW!";
+        document.getElementById("c4Status").style.color = "#ffb52e"; c4Render(); return;
+      }
+      const [aiCol] = c4Minimax(c4Board, 4, -Infinity, Infinity, true);
+      const aiR = c4DropRow(c4Board, aiCol);
+      c4Board[aiR][aiCol] = 2;
+      const aiWin = c4FindWin(c4Board, 2);
+      if (aiWin) {
+        c4Over = true; c4ThWins++;
+        c4WinSet = new Set(aiWin.map(([x, y]) => `${x},${y}`));
+        document.getElementById("c4Status").textContent = `🟣 THANOS SNAPPED! (Countered Col ${aiCol + 1})`;
+        document.getElementById("c4Status").style.color = "#ff66a3";
+        beep(180, 0.25, "sawtooth", 0.08);
+      } else if (!c4ValidCols(c4Board).length) {
+        c4Over = true;
+        document.getElementById("c4Status").textContent = "⚡ MULTIVERSE DRAW!";
+        document.getElementById("c4Status").style.color = "#ffb52e";
+      } else {
+        document.getElementById("c4Status").textContent = `YOU DROPPED COL ${col + 1} · THANOS COUNTERED COL ${aiCol + 1}`;
+        document.getElementById("c4Status").style.color = "#00e5ff";
+      }
+      c4Render();
+    }
+
+    document.getElementById("c4ResetBtn").addEventListener("click", c4Init);
+
     renderLeaderboard();
+    c4Init();
     requestAnimationFrame(loop);
   })();
   </script>
