@@ -47,9 +47,9 @@
 
 <!-- 🔋 INFINITY TECH ARSENAL (IRON MAN REPULSOR BEAM) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg?v=3">
-  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg?v=4">
+  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg?v=4" width="100%"/>
 </picture>
 
 </div>

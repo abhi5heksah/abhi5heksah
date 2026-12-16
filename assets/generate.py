@@ -607,94 +607,188 @@ def build_protocol(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 3. INFINITY TECH ARSENAL (1280 x 500) — Real Animated Iron Man Repulsor Beam
+# 3. STARK MARK-85 ARMORY & 6-HERO TECH VAULTS (1280 x 620)
 # ---------------------------------------------------------------------------
 def build_arsenal(p):
     extra = (
         ".chip{animation:pop .55s cubic-bezier(.2,.8,.3,1.25) both}\n"
-        "@keyframes pop{0%{opacity:0;transform:translateX(-18px) scale(.84)}70%{opacity:1;transform:translateX(2px) scale(1.03)}100%{opacity:1;transform:translateX(0) scale(1)}}\n"
-        ".beam{animation:flick 4.5s ease-in-out infinite}\n"
-        "@keyframes flick{0%,100%{opacity:.52}18%{opacity:.78}32%{opacity:.44}55%{opacity:.82}75%{opacity:.56}}\n"
-        ".dust{animation:drift 7s linear infinite}\n"
-        "@keyframes drift{0%{transform:translate(0,0);opacity:0}18%{opacity:.75}85%{opacity:.5}100%{transform:translate(46px,-26px);opacity:0}}\n"
+        "@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.9)}70%{opacity:1;transform:translateY(-2px) scale(1.02)}100%{opacity:1;transform:translateY(0) scale(1)}}\n"
+        ".beam{animation:flick 4.2s ease-in-out infinite}\n"
+        "@keyframes flick{0%,100%{opacity:.55}18%{opacity:.82}34%{opacity:.46}56%{opacity:.86}78%{opacity:.60}}\n"
+        ".dust{animation:drift 6.5s linear infinite}\n"
+        "@keyframes drift{0%{transform:translate(0,0);opacity:0}18%{opacity:.8}85%{opacity:.55}100%{transform:translate(52px,-28px);opacity:0}}\n"
     )
-    defs_shell, rect_shell = panel_shell(1280, 500, p, "ar", "gold", "cyan")
+    defs_shell, rect_shell = panel_shell(1280, 620, p, "ar", "gold", "cyan")
     ar_defs = (
         f'<linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#ffe9b0" stop-opacity=".85"/>'
-        f'<stop offset=".22" stop-color="{p["cyan"]}" stop-opacity=".30"/>'
+        f'<stop offset="0" stop-color="#ffe9b0" stop-opacity=".88"/>'
+        f'<stop offset=".20" stop-color="{p["cyan"]}" stop-opacity=".30"/>'
         f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity=".02"/></linearGradient>'
         f'<linearGradient id="artM_L" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".80" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="artM_B" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="arMaskL" maskUnits="userSpaceOnUse" x="24" y="160" width="420" height="174">'
-        f'<rect x="24" y="160" width="420" height="174" fill="url(#artM_L)"/></mask>'
-        f'<mask id="arMaskB" maskUnits="userSpaceOnUse" x="24" y="160" width="420" height="174">'
-        f'<rect x="24" y="160" width="420" height="174" fill="url(#artM_B)"/></mask>'
+        f'<mask id="arMaskL" maskUnits="userSpaceOnUse" x="46" y="124" width="382" height="158">'
+        f'<rect x="46" y="124" width="382" height="158" fill="url(#artM_L)"/></mask>'
+        f'<mask id="arMaskB" maskUnits="userSpaceOnUse" x="46" y="124" width="382" height="158">'
+        f'<rect x="46" y="124" width="382" height="158" fill="url(#artM_B)"/></mask>'
+        f'<linearGradient id="rkF" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".04" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="rkMask" maskUnits="userSpaceOnUse" x="56" y="326" width="146" height="190">'
+        f'<rect x="56" y="326" width="146" height="190" rx="12" fill="url(#rkF)"/></mask>'
         f'<radialGradient id="repCore"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>'
-        f'<stop offset=".35" stop-color="{p["cyan"]}" stop-opacity=".5"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
+        f'<stop offset=".35" stop-color="{p["cyan"]}" stop-opacity=".55"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
         f'<filter id="softb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'
     )
 
-    chips = []
-    cols = 3
-    start_x = 468
-    start_y = 148
-    cw, ch, gx, gy = 244, 46, 16, 12
-    for idx, (tech, hero, acc) in enumerate(facts.TECH_ARSENAL):
-        r = idx // cols
-        c = idx % cols
-        x = start_x + c * (cw + gx)
-        y = start_y + r * (ch + gy)
+    # 6 Hero Armory Vaults (2 cols x 3 rows on right side: x=454..1238, y=116..584)
+    vaults = [
+        ("01 // IRON MAN", "WEB & COMPILER", "cyan", 96, [
+            ("TypeScript", "CORE", 0.96),
+            ("Next.js", "SSR/APP", 0.95),
+            ("React", "UI COMP", 0.96),
+        ]),
+        ("02 // ROCKET", "MOBILE & STORAGE", "orange", 90, [
+            ("React Native", "NATIVE", 0.91),
+            ("Expo", "SDK/OTA", 0.92),
+            ("MinIO S3", "BUCKETS", 0.89),
+        ]),
+        ("03 // THOR", "BACKEND & CACHE", "blue", 94, [
+            ("NestJS", "MODULES", 0.93),
+            ("Express", "APIS", 0.95),
+            ("Redis", "STREAMS", 0.90),
+        ]),
+        ("04 // HULK", "DATA & DEVOPS", "green", 95, [
+            ("PostgreSQL", "GiST/DB", 0.96),
+            ("Prisma", "DECIMAL", 0.94),
+            ("Docker / CI", "DEPLOY", 0.88),
+        ]),
+        ("05 // CAPTAIN", "SHIELD & LEDGER", "red", 98, [
+            ("AES-256-GCM", "CRYPTO", 0.98),
+            ("PayU Ledger", "WALLET", 0.95),
+            ("HMAC / TOTP", "2FA/KYC", 0.96),
+        ]),
+        ("06 // WANDA × STRANGE", "CREATIVE & AI", "pink", 92, [
+            ("Tailwind CSS", "DESIGN", 0.96),
+            ("Three.js", "3D/R3F", 0.88),
+            ("Audio & AI", "SYNTH/LLM", 0.91),
+        ]),
+    ]
+
+    vault_svgs = []
+    for idx, (hero_lbl, div_lbl, acc, pwr, items) in enumerate(vaults):
         col = p[acc]
-        delay = f"{0.25 + idx * 0.045:.2f}s"
-        chips.append(
+        row, cidx = divmod(idx, 2)
+        vx = 454 + cidx * 400
+        vy = 116 + row * 160
+        vw, vh = 384, 144
+        delay = f"{0.20 + idx * 0.09:.2f}s"
+
+        # 3 Tech Chips inside the Vault
+        chip_svgs = []
+        for ci, (tname, ttag, tbar) in enumerate(items):
+            cx = vx + 16 + ci * 120
+            cy = vy + 62
+            cw, ch = 112, 66
+            bw = round((cw - 20) * tbar, 1)
+            fsize = "11.5" if len(tname) >= 11 else "12.5"
+            chip_svgs.append(
+                f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="11" fill="{p["card"]}" fill-opacity=".88" stroke="{col}" stroke-opacity=".42"/>'
+                f'<circle cx="{cx+13}" cy="{cy+17}" r="3.5" fill="{col}" filter="url(#glow)"/>'
+                f'<text class="jb" x="{cx+cw-10}" y="{cy+20}" font-size="8" fill="{p["muted"]}" text-anchor="end" letter-spacing="0.6">{esc(ttag)}</text>'
+                f'<text class="sg" x="{cx+10}" y="{cy+41}" font-size="{fsize}" fill="{p["ink"]}">{esc(tname)}</text>'
+                f'<rect x="{cx+10}" y="{cy+52}" width="{cw-20}" height="4" rx="2" fill="{p["bar_bg"]}"/>'
+                f'<rect x="{cx+10}" y="{cy+52}" width="{bw}" height="4" rx="2" fill="{col}">'
+                f'<animate attributeName="width" values="0;{bw}" dur="{0.9 + idx*0.12:.2f}s" fill="freeze"/></rect>'
+            )
+
+        vault_svgs.append(
             f'<g class="chip" style="animation-delay:{delay}">'
-            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".48" stroke-width="1.3"/>'
-            f'<circle cx="{x+18}" cy="{y+23}" r="4.5" fill="{col}"/>'
-            f'<text class="sg" x="{x+32}" y="{y+28}" font-size="14" fill="{p["ink"]}">{esc(tech)}</text>'
-            f'<text class="jb" x="{x+cw-12}" y="{y+27}" font-size="9" fill="{p["muted"]}" text-anchor="end" letter-spacing="0.8">{esc(hero)}</text>'
+            f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="16" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".38"/>'
+            f'<rect x="{vx}" y="{vy+12}" width="4" height="{vh-24}" rx="2" fill="{col}"/>'
+            # Rotating mini Reactor emblem top-right
+            f'<circle cx="{vx+vw-26}" cy="{vy+26}" r="12" fill="{col}" fill-opacity=".10" stroke="{col}" stroke-opacity=".45" stroke-dasharray="4 3" class="spin"/>'
+            f'<circle cx="{vx+vw-26}" cy="{vy+26}" r="4" fill="{col}"/>'
+            # Header
+            f'<text class="jbb" x="{vx+18}" y="{vy+25}" font-size="9.8" fill="{col}" letter-spacing="1.3">{esc(hero_lbl)}</text>'
+            f'<text class="sg" x="{vx+18}" y="{vy+47}" font-size="16" fill="{p["ink"]}">{esc(div_lbl)}</text>'
+            f'<text class="jbb" x="{vx+vw-46}" y="{vy+30}" font-size="10" fill="{p["muted"]}" text-anchor="end">{pwr}%</text>'
+            f'{"".join(chip_svgs)}'
             f'</g>'
         )
+
+    # Bottom-Left Power Allocation Bars beside Rocket
+    power_bars = []
+    pby = 360
+    for lbl, acc, pwr in [
+        ("WEB CORE", "cyan", 96),
+        ("MOBILE & S3", "orange", 90),
+        ("API STREAM", "blue", 94),
+        ("DATA CORE", "green", 95),
+        ("CRYPTO PAY", "red", 98),
+        ("UI & AI", "pink", 92),
+    ]:
+        col = p[acc]
+        bw = round(102 * (pwr / 100.0), 1)
+        power_bars.append(
+            f'<text class="jb" x="218" y="{pby}" font-size="9" fill="{p["muted"]}">{esc(lbl)}</text>'
+            f'<rect x="298" y="{pby-7}" width="102" height="7" rx="3.5" fill="{p["bar_bg"]}"/>'
+            f'<rect x="298" y="{pby-7}" width="{bw}" height="7" rx="3.5" fill="{col}"/>'
+            f'<text class="jbb" x="418" y="{pby}" font-size="9" fill="{col}" text-anchor="end">{pwr}%</text>'
+        )
+        pby += 26
 
     dust = "".join(
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{p["cyan"]}" class="dust" style="animation-delay:{dl}"/>'
         for cx, cy, r, dl in [
-            (380, 240, 2.2, "0s"),
-            (440, 200, 1.8, "1.2s"),
-            (520, 310, 2.5, "2.4s"),
-            (680, 180, 2.0, "0.6s"),
-            (840, 360, 2.2, "3.1s"),
+            (400, 210, 2.2, "0s"),
+            (460, 175, 1.8, "1.1s"),
+            (540, 295, 2.5, "2.2s"),
+            (720, 190, 2.0, "0.6s"),
+            (890, 390, 2.2, "3.0s"),
         ]
     )
 
-    im_blast = frame_sequence_svg(MEDIA["arsenal_im"], 24, 160, 420, 174, preserve="xMidYMid meet")
+    im_blast = frame_sequence_svg(MEDIA["arsenal_im"], 46, 124, 382, 158, preserve="xMidYMid meet")
+    rocket_anim = frame_sequence_svg(MEDIA["rocket_armory"], 56, 326, 146, 190, preserve="xMidYMid meet")
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" '
-        f'role="img" aria-label="Infinity Tech Arsenal">'
-        f'<title>Infinity Tech Arsenal — Production Stack</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" '
+        f'role="img" aria-label="Stark Mark-85 Armory — Infinity Tech Arsenal">'
+        f'<title>Stark Mark-85 Armory — Tools I Armor Production With</title>'
         f'<defs>{base_styles(extra)}{defs_shell}{ar_defs}</defs>'
         f'{rect_shell}'
-        # Repulsor beam cone shooting from Iron Man's palm across the chips
+        # Wide Multi-Layer Repulsor Beam Cone from Iron Man Palm Across Vaults
         f'<g class="beam">'
-        f'<path d="M352 246 L1254 58 L1254 452 Z" fill="url(#beamG)"/>'
-        f'<path d="M352 246 L1254 128 L1254 378 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
+        f'<path d="M362 200 L1254 84 L1254 576 Z" fill="url(#beamG)"/>'
+        f'<path d="M362 200 L1254 172 L1254 420 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
         f'</g>'
-        # Real Animated Iron Man Repulsor Blast Sequence on Left (Uncropped Wide Frame)
-        f'<rect x="24" y="154" width="420" height="186" rx="16" fill="{p["tile_fill"]}" stroke="{p["gold"]}" stroke-opacity=".3"/>'
-        f'<g mask="url(#arMaskL)"><g mask="url(#arMaskB)">{im_blast}</g></g>'
-        f'<circle cx="352" cy="246" r="54" fill="url(#repCore)" class="beam"/>'
         f'{dust}'
         # Header
-        f'<g class="fu" style="animation-delay:.12s">'
-        f'<text class="jbb" x="468" y="62" font-size="12" fill="{p["gold"]}" letter-spacing="2.1">// INFINITY TECH ARSENAL</text>'
-        f'<text class="sg" x="468" y="104" font-size="28" fill="{p["ink"]}" letter-spacing="-.4">Tools I armor production with</text>'
-        f'<rect x="1032" y="74" width="196" height="30" rx="15" fill="{p["cyan"]}" fill-opacity=".1" stroke="{p["cyan"]}" stroke-opacity=".4"/>'
-        f'<text class="jbb" x="1130" y="93" font-size="10.2" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.1">18 SYSTEMS MASTERED</text>'
+        f'<g class="fu" style="animation-delay:.1s">'
+        f'<text class="jbb" x="42" y="54" font-size="12" fill="{p["gold"]}" letter-spacing="2.1">// STARK MARK-85 ARMORY &#183; TECH ARSENAL</text>'
+        f'<text class="sg" x="42" y="92" font-size="28" fill="{p["ink"]}" letter-spacing="-.4">Tools I armor production with</text>'
+        f'<rect x="978" y="64" width="258" height="30" rx="15" fill="{p["cyan"]}" fill-opacity=".10" stroke="{p["cyan"]}" stroke-opacity=".42"/>'
+        f'<text class="jbb" x="1107" y="83" font-size="10" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.1">18 SYSTEMS &#183; 6 HERO VAULTS</text>'
         f'</g>'
-        f'{"".join(chips)}'
+        # Top-Left Chamber: Real Animated Iron Man Repulsor Emitter
+        f'<rect x="42" y="116" width="390" height="178" rx="18" fill="{p["tile_fill"]}" stroke="{p["gold"]}" stroke-opacity=".42"/>'
+        f'<g mask="url(#arMaskL)"><g mask="url(#arMaskB)">{im_blast}</g></g>'
+        f'<circle cx="362" cy="200" r="48" fill="url(#repCore)" class="beam"/>'
+        f'<rect x="56" y="128" width="154" height="22" rx="11" fill="#0b0d13" fill-opacity=".75" stroke="{p["cyan"]}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="133" y="143" font-size="8.8" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1">REPULSOR // 99.4%</text>'
+        # Bottom-Left Chamber: Rocket Armory + 6-Division Power Matrix
+        f'<rect x="42" y="310" width="390" height="274" rx="18" fill="{p["tile_fill"]}" stroke="{p["orange"]}" stroke-opacity=".4"/>'
+        f'<rect x="56" y="326" width="146" height="190" rx="12" fill="{p["card"]}" stroke="{p["orange"]}" stroke-opacity=".35"/>'
+        f'<g mask="url(#rkMask)">{rocket_anim}</g>'
+        f'<rect x="64" y="334" width="108" height="20" rx="10" fill="#0b0d13" fill-opacity=".78" stroke="{p["orange"]}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="118" y="347" font-size="8.2" fill="{p["orange"]}" text-anchor="middle">ROCKET // OPS</text>'
+        f'<text class="jbb" x="218" y="338" font-size="10" fill="{p["orange"]}" letter-spacing="1.3">ARMORY POWER MATRIX</text>'
+        f'{"".join(power_bars)}'
+        f'<rect x="56" y="532" width="362" height="36" rx="10" fill="{p["card"]}" fill-opacity=".78" stroke="{p["border"]}"/>'
+        f'<text class="jbb" x="237" y="554" font-size="9.6" fill="{p["gold"]}" text-anchor="middle" letter-spacing="1.2">&#9670; 6 HERO DIVISIONS &#183; ZERO SINGLE-POINT FAILURES</text>'
+        # Right 6 Hero Armory Vaults
+        f'{"".join(vault_svgs)}'
         f'</svg>'
     )
 
