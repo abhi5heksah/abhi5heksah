@@ -415,9 +415,9 @@ def panel_shell(w, h, p, pid, c1="cyan", c2="red"):
 # ---------------------------------------------------------------------------
 def build_hero(p, d):
     extra = (
-        ".role{opacity:0;animation:role 13.2s cubic-bezier(.2,.8,.2,1) infinite}\n"
-        "@keyframes role{0%{opacity:0;transform:translateY(14px)}3.5%{opacity:1;transform:translateY(0)}"
-        "21%{opacity:1;transform:translateY(0)}24%{opacity:0;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-14px)}}\n"
+        ".role{opacity:0;animation:role 9.9s cubic-bezier(.2,.8,.2,1) infinite}\n"
+        "@keyframes role{0%{opacity:0;transform:translateY(14px)}4.5%{opacity:1;transform:translateY(0)}"
+        "28%{opacity:1;transform:translateY(0)}32.5%{opacity:0;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-14px)}}\n"
         ".chakra{animation:rise 5s ease-in-out infinite}\n"
         "@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-110px);opacity:0}}\n"
         "@media (prefers-reduced-motion:reduce){.role-extra{display:none!important}}\n"
@@ -447,7 +447,6 @@ def build_hero(p, d):
         ("Full Stack &amp; React Native Architect", p["cyan"], "0s", ""),
         ("Next.js &amp; Expo Mobile Builder", p["gold"], "3.3s", " role-extra"),
         ("Zero-Plaintext Crypto &amp; FinTech", p["red"], "6.6s", " role-extra"),
-        ("PostgreSQL Concurrency Engineer", p["green"], "9.9s", " role-extra"),
     ]
     role_svg = "".join(
         f'<g class="role{extra_cls}" style="animation-delay:{delay}">'
