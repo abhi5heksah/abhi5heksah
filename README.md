@@ -9,14 +9,15 @@
 
 <!-- ⚡ MARK-50 STARK-OS CINEMATIC HERO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=6">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=6">
-  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=6" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=7">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=7">
+  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=7" width="100%"/>
 </picture>
 
 <br/>
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-abhi5heksah.in-00e5ff?style=for-the-badge&logo=vercel&logoColor=0b0d13)](https://abhi5heksah.in/)
+[![npm](https://img.shields.io/npm/v/%40abhi5heksah%2Fsnoweffect?label=npm%20%40abhi5heksah%2Fsnoweffect&color=ffb52e&style=for-the-badge&logo=npm&logoColor=0b0d13)](https://www.npmjs.com/package/@abhi5heksah/snoweffect)
 [![Role](https://img.shields.io/badge/Nerditia-Full_Stack_%26_RN_Dev-e2383f?style=for-the-badge)](https://linkedin.com/in/abhi5heksah)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abhi5heksah-4aa8ff?style=for-the-badge&logo=linkedin&logoColor=0b0d13)](https://linkedin.com/in/abhi5heksah)
 [![Email](https://img.shields.io/badge/Email-abhisheksah2711%40gmail.com-2fd48a?style=for-the-badge&logo=gmail&logoColor=0b0d13)](mailto:abhisheksah2711@gmail.com)
@@ -29,9 +30,9 @@
 
 <!-- 🪪 S.H.I.E.L.D. LEVEL-10 BIOMETRIC ID (REAL PHOTO) + MISSION DASHBOARD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=3">
-  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=4">
+  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=4" width="100%"/>
 </picture>
 
 <br/><br/>
@@ -132,6 +133,29 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 ---
 
+## ❄️ Published npm Package — `@abhi5heksah/snoweffect`
+
+[![npm](https://img.shields.io/npm/v/%40abhi5heksah%2Fsnoweffect?color=00e5ff&style=flat-square&logo=npm)](https://www.npmjs.com/package/@abhi5heksah/snoweffect)
+[![npm downloads](https://img.shields.io/npm/dt/%40abhi5heksah%2Fsnoweffect?color=2fd48a&style=flat-square)](https://www.npmjs.com/package/@abhi5heksah/snoweffect)
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffb52e?style=flat-square)](https://github.com/abhi5heksah/snoweffect/blob/main/LICENSE)
+
+A tiny, **zero-dependency Canvas snow effect** for any website — SSR-safe, `prefers-reduced-motion` aware, `pointer-events: none`, dual ESM/CJS with TypeScript definitions, and compatible with vanilla HTML, React, Next.js, Vue, Svelte, and CDN (`unpkg`).
+
+```bash
+npm i @abhi5heksah/snoweffect
+```
+
+```ts
+import { startSnow } from "@abhi5heksah/snoweffect";
+
+const snow = startSnow({ count: 150, wind: 0.6, color: "#cde7ff" });
+// snow.stop() | snow.start() | snow.destroy()
+```
+
+🔗 **Links:** [npm Package](https://www.npmjs.com/package/@abhi5heksah/snoweffect) · [GitHub Repo (`abhi5heksah/snoweffect`)](https://github.com/abhi5heksah/snoweffect) · [Live Demo (Shikhar)](https://shikhardemo.netlify.app)
+
+---
+
 ## ⚡ Omega-Level Missions
 
 <table>
@@ -141,6 +165,13 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
     <th>Scope</th>
     <th>Core Stack</th>
     <th align="center">Telemetry</th>
+  </tr>
+  <tr>
+    <td>❄️ <b>Thor · OSS</b></td>
+    <td><a href="https://www.npmjs.com/package/@abhi5heksah/snoweffect"><b>@abhi5heksah/snoweffect</b></a> (<a href="https://github.com/abhi5heksah/snoweffect">repo</a>)</td>
+    <td>Published · npm</td>
+    <td><code>TypeScript</code> <code>HTML5 Canvas</code> <code>ESM / CJS</code> <code>Zero-Dep</code></td>
+    <td align="center"><b>npm</b> · <a href="https://shikhardemo.netlify.app">Live Demo</a></td>
   </tr>
   <tr>
     <td>🦾 <b>Iron Man</b></td>
@@ -246,9 +277,9 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 📡 LIVE TELEMETRY, LANGUAGE MIX & TIMELINE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=4">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=4">
-  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=4" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=5">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=5">
+  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=5" width="100%"/>
 </picture>
 
 <br/><br/>

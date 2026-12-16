@@ -79,7 +79,15 @@ Interactive 3D developer portfolio featuring React Three Fiber / Three.js scenes
 
 ---
 
-## 7. 🛡️ CompliSec & Earlier Flagships (2025 – H1 2026)
+## 7. ❄️ `@abhi5heksah/snoweffect` — Published Zero-Dependency npm Package
+**Published:** Dec 2026 | **npm:** [`@abhi5heksah/snoweffect`](https://www.npmjs.com/package/@abhi5heksah/snoweffect) | **Repo:** [`abhi5heksah/snoweffect`](https://github.com/abhi5heksah/snoweffect) | **Demo:** [shikhardemo.netlify.app](https://shikhardemo.netlify.app)
+
+- **Install:** `npm i @abhi5heksah/snoweffect`
+- **Engineering Highlights:** Dual ESM/CJS + TypeScript declarations (`dist/index.mjs`, `dist/index.cjs`, `dist/index.d.ts`), HTML5 Canvas animation loop with `startSnow()`, `stop()`, `start()`, `destroy()`, `target` container scoping, `prefers-reduced-motion` support, `pointer-events: none`, SSR-safe across Next.js, React, Vue, Svelte, and CDN (`unpkg`), MIT licensed.
+
+---
+
+## 8. 🛡️ CompliSec & Earlier Flagships (2025 – H1 2026)
 - **CompliSec (`compli_sec`):** Automated network & web vulnerability scanner built with Python, Flask, Next.js, PostgreSQL, Nmap, OpenVAS, and Nikto during **Yukti Sangam Hackathon 2025**.
 - **Parlour Booking System (`parlour_booking_system`):** Full-stack TypeScript/MERN booking platform with Google SSO, dynamic discount rules, and React Native companion (`BP_Mobile_apps`).
 - **SyncHub:** Real-time team messaging & voice/video backend built with Go, TypeScript, and PostgreSQL.

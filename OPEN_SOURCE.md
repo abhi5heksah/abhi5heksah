@@ -1,6 +1,14 @@
 # 🌟 Public Repositories & Open Source
 
-An index of my public repositories on [github.com/abhi5heksah](https://github.com/abhi5heksah) and upcoming open-source releases.
+An index of my published npm packages and public repositories on [github.com/abhi5heksah](https://github.com/abhi5heksah).
+
+---
+
+## ❄️ Published npm Package — [`@abhi5heksah/snoweffect`](https://www.npmjs.com/package/@abhi5heksah/snoweffect)
+
+- **Install:** `npm i @abhi5heksah/snoweffect`
+- **Repository:** [github.com/abhi5heksah/snoweffect](https://github.com/abhi5heksah/snoweffect) · **Live Demo:** [shikhardemo.netlify.app](https://shikhardemo.netlify.app)
+- **Highlights:** Zero-dependency HTML5 Canvas snow effect (`startSnow()`, `stop()`, `start()`, `destroy()`), dual ESM/CJS builds with TypeScript types, SSR-safe (Next.js, React, Vue, Svelte, CDN), `prefers-reduced-motion` aware, `pointer-events: none`, and MIT licensed.
 
 ---
 
@@ -8,6 +16,7 @@ An index of my public repositories on [github.com/abhi5heksah](https://github.co
 
 | Repository | Domain | Highlights |
 | :--- | :--- | :--- |
+| **[@abhi5heksah/snoweffect](https://github.com/abhi5heksah/snoweffect)** | npm Package / Canvas | Zero-dependency, SSR-safe snow effect library published on [npm](https://www.npmjs.com/package/@abhi5heksah/snoweffect) (`startSnow()`). |
 | **[parlour_booking_system](https://github.com/abhi5heksah/parlour_booking_system)** | Full Stack | Parlour booking platform with dynamic discount management and Google SSO authentication. |
 | **[compli_sec](https://github.com/abhi5heksah/compli_sec)** | Security | Automated vulnerability scanning platform (Next.js, Python/Flask, Nmap, OpenVAS, Nikto) built for Yukti Sangam Hackathon 2025. |
 | **[Accessibitity-Tool-](https://github.com/abhi5heksah/Accessibitity-Tool-)** | Accessibility | WCAG 2.2 AA compliance documentation, system architecture, and implementation checklists. |

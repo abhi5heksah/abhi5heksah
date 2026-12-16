@@ -1654,9 +1654,9 @@ def build_telemetry(p, d):
             "EKJYOT",
             "ArogyaDesk",
             "Dailyearn_web",
+            "snoweffect",
             "parlour_booking_system",
             "compli_sec",
-            "rest_graphql_tanstack_api_integration_with_expressjs",
         )
     ]
     hero_col_map = {

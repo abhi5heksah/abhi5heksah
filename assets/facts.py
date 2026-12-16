@@ -149,6 +149,16 @@ FLAGSHIPS = [
         blurb="Expo & React Native app: 42 screens, SecureStore, PayU WebView checkout, GPS & Expo Push.",
     ),
     dict(
+        name="snoweffect",
+        display="@abhi5heksah/snoweffect",
+        domain="Frontend & UI",
+        hero="Thor",
+        lang="TypeScript",
+        tag="NPM",
+        private=False,
+        blurb="Zero-dependency Canvas snow effect npm package: startSnow(), SSR-safe, ESM/CJS/TS & reduced-motion.",
+    ),
+    dict(
         name="parlour_booking_system",
         display="parlour_booking_system",
         domain="Full Stack Development",
