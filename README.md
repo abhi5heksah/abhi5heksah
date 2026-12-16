@@ -246,9 +246,9 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 📡 LIVE TELEMETRY, LANGUAGE MIX & TIMELINE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=3">
-  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=4">
+  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=4" width="100%"/>
 </picture>
 
 <br/><br/>

@@ -1628,52 +1628,26 @@ def build_benchmarks_roadmap(p):
 
 
 # ---------------------------------------------------------------------------
-# 7. LIVE TELEMETRY, LANGUAGE MIX TREEMAP & JOURNEY TIMELINE (1280 x 560)
+# 7. S.H.I.E.L.D. HELICARRIER FLIGHT DECK, ORBITAL LANG RING & BIFROST (1280 x 640)
 # ---------------------------------------------------------------------------
-def _squarify(sizes, x, y, dx, dy):
-    rects = []
-    total = sum(s for _, s in sizes) or 1
-    rem_x, rem_y, rem_dx, rem_dy = x, y, dx, dy
-    rem_total = total
-    for idx, (label, sz) in enumerate(sizes):
-        if idx == len(sizes) - 1:
-            rects.append((label, sz, rem_x, rem_y, rem_dx, rem_dy))
-            break
-        frac = sz / rem_total
-        if rem_dx >= rem_dy:
-            w = rem_dx * frac
-            rects.append((label, sz, rem_x, rem_y, w, rem_dy))
-            rem_x += w
-            rem_dx -= w
-        else:
-            h = rem_dy * frac
-            rects.append((label, sz, rem_x, rem_y, rem_dx, h))
-            rem_y += h
-            rem_dy -= h
-        rem_total -= sz
-    return rects
-
-
 def build_telemetry(p, d):
-    defs_shell, rect_shell = panel_shell(1280, 560, p, "tm", "cyan", "pink")
+    extra = (
+        ".scanx{animation:sx 5.4s ease-in-out infinite}\n"
+        "@keyframes sx{0%{transform:translateX(0);opacity:0}15%{opacity:.65}85%{opacity:.65}100%{transform:translateX(620px);opacity:0}}\n"
+    )
+    defs_shell, rect_shell = panel_shell(1280, 640, p, "tm", "cyan", "pink")
 
-    items = sorted(d["lang_bytes"].items(), key=lambda kv: kv[1], reverse=True)[:7]
-    total_b = sum(v for _, v in items) or 1
-    rects = _squarify(items, 748, 114, 484, 198)
-    tree_svgs = []
-    for lang, sz, rx, ry, rw, rh in rects:
-        col = facts.LANG_COLORS.get(lang, p["cyan"])
-        pct = (sz / total_b) * 100
-        tree_svgs.append(
-            f'<rect x="{rx+2:.1f}" y="{ry+2:.1f}" width="{max(rw-4, 4):.1f}" height="{max(rh-4, 4):.1f}" '
-            f'rx="8" fill="{col}" fill-opacity=".22" stroke="{col}" stroke-opacity=".75" stroke-width="1.3"/>'
-        )
-        if rw > 62 and rh > 38:
-            tree_svgs.append(
-                f'<text class="sg" x="{rx+12:.1f}" y="{ry+26:.1f}" font-size="13" fill="{p["ink"]}">{esc(lang)}</text>'
-                f'<text class="jb" x="{rx+12:.1f}" y="{ry+43:.1f}" font-size="10.5" fill="{p["muted"]}">{pct:.1f}%</text>'
-            )
+    tm_defs = (
+        f'<linearGradient id="bifrostG" x1="0" y1="1" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{p["cyan"]}"/><stop offset=".25" stop-color="{p["blue"]}"/>'
+        f'<stop offset=".5" stop-color="{p["orange"]}"/><stop offset=".75" stop-color="{p["pink"]}"/>'
+        f'<stop offset="1" stop-color="{p["green"]}"/></linearGradient>'
+        f'<radialGradient id="tmGlow1"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".18"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="tmGlow2"><stop offset="0" stop-color="{p["pink"]}" stop-opacity=".18"/><stop offset="1" stop-color="{p["pink"]}" stop-opacity="0"/></radialGradient>'
+        f'<clipPath id="bladeClip"><rect x="42" y="114" width="684" height="252" rx="18"/></clipPath>'
+    )
 
+    # 1. Top-Left: Supersonic Slanted Flight-Deck Mission Blades (6 items)
     tele_items = [
         next(f for f in facts.FLAGSHIPS if f["name"] == n)
         for n in (
@@ -1685,58 +1659,150 @@ def build_telemetry(p, d):
             "rest_graphql_tanstack_api_integration_with_expressjs",
         )
     ]
-    tele_rows = []
-    ty = 122
-    for f in tele_items:
+    hero_col_map = {
+        "Iron Man": p["cyan"],
+        "Hulk": p["green"],
+        "Captain America": p["red"],
+        "Thor": p["blue"],
+        "Wanda": p["pink"],
+        "Rocket": p["orange"],
+        "Doctor Strange": p["gold"],
+    }
+    blades = []
+    for idx, f in enumerate(tele_items):
         name = f["name"]
         disp = f.get("display", name)
+        hcol = hero_col_map.get(f["hero"], p["cyan"])
+        by = 122 + idx * 40
+        bh = 33
+        bx, bw = 52, 664
+        # Slanted aerospace parallelogram blade
+        blade_d = f"M{bx+10} {by} H{bx+bw} L{bx+bw-10} {by+bh} H{bx} Z"
+        wing_d = f"M{bx+10} {by} H{bx+24} L{bx+14} {by+bh} H{bx} Z"
+
         if d["accessible"].get(name):
             age = rel_age(d["lastcommit"].get(name))
             ci = d["ci"].get(name) or "ACTIVE"
             badge_col = p["green"] if ci == "success" else p["cyan"]
             status_txt = f"LIVE · {age}"
+            sig_bars = 5
         else:
             badge_col = p["gold"] if f.get("org") else p["pink"]
             status_txt = f.get("status_note", "VERIFIED")
-        tele_rows.append(
-            f'<rect x="48" y="{ty}" width="668" height="30" rx="8" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<circle cx="64" cy="{ty+15}" r="4" fill="{badge_col}"/>'
-            f'<text class="jbb" x="78" y="{ty+19}" font-size="11.5" fill="{p["ink"]}">{esc(disp)}</text>'
-            f'<text class="jb" x="280" y="{ty+19}" font-size="10.5" fill="{p["muted"]}">{esc(f["hero"])} &#183; {esc(f["lang"])}</text>'
-            f'<text class="jbb" x="700" y="{ty+19}" font-size="10" fill="{badge_col}" text-anchor="end">{esc(status_txt)}</text>'
-        )
-        ty += 34
+            sig_bars = 5 if f.get("org") else 4
 
-    nodes = []
-    nx = 104
-    step = 178
-    nodes.append(f'<line x1="104" y1="436" x2="{104 + step * (len(facts.JOURNEY_MILES)-1)}" y2="436" stroke="{p["border"]}" stroke-width="2.5"/>')
-    for idx, m in enumerate(facts.JOURNEY_MILES):
-        col = p[m["accent"]]
-        above = idx % 2 == 0
-        ly = 398 if above else 468
-        sy = 414 if above else 484
-        nodes.append(
-            f'<circle cx="{nx}" cy="436" r="8" fill="{p["card"]}" stroke="{col}" stroke-width="3"/>'
-            f'<text class="jbb" x="{nx}" y="{ly}" font-size="11.5" fill="{p["ink"]}" text-anchor="middle">{esc(m["label"])}</text>'
-            f'<text class="jb" x="{nx}" y="{sy}" font-size="9.5" fill="{p["muted"]}" text-anchor="middle">{esc(m["date"])} &#183; {esc(m["sub"])}</text>'
+        # 5-bar avionics telemetry signal meter at x=462..494
+        bars = []
+        for bi in range(5):
+            bh_i = 5 + bi * 3
+            bx_i = 464 + bi * 6
+            by_i = by + 24 - bh_i
+            bfill = badge_col if bi < sig_bars else p["border"]
+            bars.append(f'<rect x="{bx_i}" y="{by_i}" width="3.5" height="{bh_i}" rx="1.5" fill="{bfill}"/>')
+
+        blades.append(
+            f'<g class="fl" style="animation-delay:{0.18 + idx*0.07:.2f}s">'
+            f'<path d="{blade_d}" fill="{p["card"]}" fill-opacity=".86" stroke="{hcol}" stroke-opacity=".34"/>'
+            f'<path d="{wing_d}" fill="{hcol}"/>'
+            f'<circle cx="{bx+34}" cy="{by+16.5}" r="3.5" fill="{badge_col}">'
+            f'<animate attributeName="opacity" values="1;.35;1" dur="2.1s" begin="{idx*0.3:.1f}s" repeatCount="indefinite"/></circle>'
+            f'<text class="jbb" x="{bx+46}" y="{by+20}" font-size="11.2" fill="{p["ink"]}">{esc(disp)}</text>'
+            f'<text class="jb" x="{bx+234}" y="{by+20}" font-size="9.8" fill="{p["muted"]}">{esc(f["hero"])} &#183; {esc(f["lang"])}</text>'
+            f'{"".join(bars)}'
+            f'<text class="jbb" x="{bx+bw-20}" y="{by+20}" font-size="9.5" fill="{badge_col}" text-anchor="end">{esc(status_txt)}</text>'
+            f'</g>'
         )
-        nx += step
+
+    # 2. Top-Right: Animated Orbital Codebase Spectrum Ring (Donut + Satellite Legend)
+    items = sorted(d["lang_bytes"].items(), key=lambda kv: kv[1], reverse=True)[:7]
+    total_b = sum(v for _, v in items) or 1
+    ocx, ocy, orad = 866, 240, 74
+    circ = 2 * math.pi * orad
+    gap = 4.5
+    arcs, legend_rows = [], []
+    offset_acc = 0.0
+    for idx, (lang, sz) in enumerate(items):
+        col = facts.LANG_COLORS.get(lang, p["cyan"])
+        pct = sz / total_b
+        seg_len = max(6.0, circ * pct - gap)
+        # Rotate each segment progressively around the donut ring
+        arcs.append(
+            f'<circle cx="{ocx}" cy="{ocy}" r="{orad}" fill="none" stroke="{col}" stroke-width="16" '
+            f'stroke-dasharray="{seg_len:.2f} {circ:.2f}" stroke-dashoffset="{-offset_acc:.2f}" '
+            f'transform="rotate(-90 {ocx} {ocy})">'
+            f'<animate attributeName="stroke-dasharray" values="0 {circ:.2f};{seg_len:.2f} {circ:.2f}" dur="{0.8 + idx*0.14:.2f}s" fill="freeze"/>'
+            f'</circle>'
+        )
+        offset_acc += circ * pct
+
+        ly = 148 + idx * 29
+        bar_w = max(8.0, round(68 * pct, 1))
+        legend_rows.append(
+            f'<rect x="976" y="{ly-9}" width="4" height="14" rx="2" fill="{col}"/>'
+            f'<text class="jbb" x="988" y="{ly+2}" font-size="11" fill="{p["ink"]}">{esc(lang)}</text>'
+            f'<rect x="1084" y="{ly-5}" width="68" height="5" rx="2.5" fill="{p["bar_bg"]}"/>'
+            f'<rect x="1084" y="{ly-5}" width="{bar_w}" height="5" rx="2.5" fill="{col}"/>'
+            f'<text class="jb" x="1216" y="{ly+2}" font-size="10.2" fill="{p["muted"]}" text-anchor="end">{pct*100:.1f}%</text>'
+        )
+
+    # 3. Bottom: Ascending Bifrost Quantum Trajectory (2020 -> 2026)
+    n_miles = len(facts.JOURNEY_MILES)
+    pts_b = [(122 + i * 172, 562 - i * 21) for i in range(n_miles)]
+    bifrost_d = f"M{pts_b[0][0]} {pts_b[0][1]} " + " ".join(f"L{x} {y}" for x, y in pts_b[1:])
+    nodes = []
+    for idx, (m, (nx, ny)) in enumerate(zip(facts.JOURNEY_MILES, pts_b)):
+        col = p[m["accent"]]
+        # Place even nodes above (0,2,4) and odd + peak node below (1,3,5,6) so zero collisions occur
+        above = idx in (0, 2, 4)
+        pin_end = ny - 20 if above else ny + 20
+        ly = ny - 42 if above else ny + 38
+        sy = ny - 27 if above else ny + 53
+        nodes.append(
+            f'<line x1="{nx}" y1="{ny}" x2="{nx}" y2="{pin_end}" stroke="{col}" stroke-opacity=".55" stroke-width="1.5"/>'
+            f'<circle cx="{nx}" cy="{ny}" r="9" fill="{col}" fill-opacity=".22">'
+            f'<animate attributeName="r" values="8;13;8" dur="2.6s" begin="{idx*0.35:.2f}s" repeatCount="indefinite"/></circle>'
+            f'<circle cx="{nx}" cy="{ny}" r="5.5" fill="{p["card"]}" stroke="{col}" stroke-width="2.5"/>'
+            f'<text class="jbb" x="{nx}" y="{ly}" font-size="11.5" fill="{p["ink"]}" text-anchor="middle">{esc(m["label"])}</text>'
+            f'<text class="jb" x="{nx}" y="{sy}" font-size="9.2" fill="{p["muted"]}" text-anchor="middle">{esc(m["date"])} &#183; {esc(m["sub"])}</text>'
+        )
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" '
-        f'role="img" aria-label="Live Telemetry, Language Mix and Journey">'
-        f'<title>Live GitHub Telemetry, Language Mix &amp; Engineering Journey</title>'
-        f'<defs>{base_styles()}{defs_shell}</defs>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" '
+        f'role="img" aria-label="S.H.I.E.L.D. Helicarrier Flight Deck, Orbital Language Ring and Bifrost Trajectory">'
+        f'<title>Live GitHub Telemetry, Orbital Language Mix &amp; Bifrost Trajectory</title>'
+        f'<defs>{base_styles(extra)}{defs_shell}{tm_defs}</defs>'
         f'{rect_shell}'
-        f'<text class="jbb" x="48" y="54" font-size="12" fill="{p["cyan"]}" letter-spacing="2.1">// SYSTEM STATUS TELEMETRY</text>'
-        f'<text class="sg" x="48" y="90" font-size="24" fill="{p["ink"]}">Flagship &amp; Live Repo Status</text>'
-        f'{"".join(tele_rows)}'
-        f'<text class="jbb" x="748" y="54" font-size="12" fill="{p["pink"]}" letter-spacing="2.1">// LANGUAGE MIX TREEMAP</text>'
-        f'<text class="sg" x="748" y="90" font-size="24" fill="{p["ink"]}">Public Codebase Composition</text>'
-        f'{"".join(tree_svgs)}'
-        f'<line x1="48" y1="344" x2="1232" y2="344" stroke="{p["border"]}" stroke-width="1"/>'
-        f'<text class="jbb" x="48" y="372" font-size="11.5" fill="{p["gold"]}" letter-spacing="2.0">// ENGINEERING TIMELINE &#183; 2020 TO 2026</text>'
+        f'<circle cx="320" cy="240" r="220" fill="url(#tmGlow1)" filter="url(#blur60)"/>'
+        f'<circle cx="960" cy="240" r="210" fill="url(#tmGlow2)" filter="url(#blur60)"/>'
+        # Headers
+        f'<text class="jbb" x="42" y="54" font-size="12" fill="{p["cyan"]}" letter-spacing="2.1">// HELICARRIER FLIGHT DECK &#183; TELEMETRY</text>'
+        f'<text class="sg" x="42" y="92" font-size="25" fill="{p["ink"]}">Flagship &amp; Live Repo Status</text>'
+        f'<text class="jbb" x="752" y="54" font-size="12" fill="{p["pink"]}" letter-spacing="2.1">// ORBITAL CODEBASE SPECTRUM</text>'
+        f'<text class="sg" x="752" y="92" font-size="25" fill="{p["ink"]}">Public Language Composition</text>'
+        # Top-Left Slanted Blade Bay + Laser Cursor Sweep
+        f'<rect x="42" y="114" width="684" height="252" rx="18" fill="{p["tile_fill"]}" stroke="{p["cyan"]}" stroke-opacity=".32"/>'
+        f'<g clip-path="url(#bladeClip)">'
+        f'<rect x="42" y="114" width="64" height="252" fill="{p["cyan"]}" fill-opacity=".06" class="scanx"/>'
+        f'</g>'
+        f'{"".join(blades)}'
+        # Top-Right Orbital Spectrum Ring Panel
+        f'<rect x="752" y="114" width="486" height="252" rx="18" fill="{p["tile_fill"]}" stroke="{p["pink"]}" stroke-opacity=".32"/>'
+        f'<circle cx="{ocx}" cy="{ocy}" r="{orad}" fill="none" stroke="{p["bar_bg"]}" stroke-width="16"/>'
+        f'{"".join(arcs)}'
+        f'<circle cx="{ocx}" cy="{ocy}" r="54" fill="none" stroke="{p["border"]}" stroke-width="1.2" stroke-dasharray="6 4" class="spin2"/>'
+        f'<text class="sg" x="{ocx}" y="{ocy+2}" font-size="22" fill="{p["ink"]}" text-anchor="middle">{len(items)}</text>'
+        f'<text class="jbb" x="{ocx}" y="{ocy+18}" font-size="8.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">LANGUAGES</text>'
+        f'{"".join(legend_rows)}'
+        # Bottom Ascending Bifrost Trajectory Panel
+        f'<rect x="42" y="384" width="1196" height="222" rx="18" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+        f'<text class="jbb" x="62" y="412" font-size="11" fill="{p["gold"]}" letter-spacing="1.9">// BIFROST ENGINEERING TRAJECTORY &#183; 2020 TO 2026</text>'
+        f'<rect x="1038" y="396" width="180" height="24" rx="12" fill="{p["gold"]}" fill-opacity=".12" stroke="{p["gold"]}" stroke-opacity=".42"/>'
+        f'<text class="jbb" x="1128" y="412" font-size="8.8" fill="{p["gold"]}" text-anchor="middle">6 YEARS &#183; 282+ COMMITS</text>'
+        # Glowing Bifrost Bridge Path + Traveling Light Orbs
+        f'<path d="{bifrost_d}" fill="none" stroke="url(#bifrostG)" stroke-width="6" stroke-opacity=".22" stroke-linecap="round"/>'
+        f'<path d="{bifrost_d}" fill="none" stroke="url(#bifrostG)" stroke-width="2.6" stroke-linecap="round"/>'
+        f'<circle r="4.5" fill="{p["cyan"]}" filter="url(#glow)"><animateMotion dur="4.6s" repeatCount="indefinite" path="{bifrost_d}"/></circle>'
+        f'<circle r="3.5" fill="{p["gold"]}" filter="url(#glow)"><animateMotion dur="4.6s" begin="2.3s" repeatCount="indefinite" path="{bifrost_d}"/></circle>'
         f'{"".join(nodes)}'
         f'</svg>'
     )
