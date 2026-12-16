@@ -38,9 +38,9 @@
 
 <!-- 🛡️ MY AVENGERS PROTOCOL (CAPTAIN AMERICA × MJOLNIR) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg?v=3">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg?v=3">
-  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg?v=3" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg?v=4">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg?v=4">
+  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg?v=4" width="100%"/>
 </picture>
 
 <br/><br/>

@@ -538,70 +538,176 @@ def build_hero(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 2. MY AVENGERS PROTOCOL (1280 x 520) — Real Animated Cap + Mjolnir Lightning
+# 2. AVENGERS TRINITY CITADEL & WORTHY SHIELD-GATE (1280 x 640)
 # ---------------------------------------------------------------------------
 def build_protocol(p, d):
-    defs_shell, rect_shell = panel_shell(1280, 520, p, "ap", "red", "cyan")
-    vx, vy, vw, vh = 28, 114, 520, 292
+    extra = (
+        ".ecg{stroke-dasharray:520;stroke-dashoffset:520;animation:ecg 3.6s linear infinite}\n"
+        "@keyframes ecg{0%{stroke-dashoffset:520;opacity:.35}50%{opacity:1}100%{stroke-dashoffset:0;opacity:.35}}\n"
+        ".shock{transform-box:fill-box;transform-origin:center;animation:shk 2.8s ease-out infinite}\n"
+        "@keyframes shk{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.45);opacity:0}}\n"
+    )
+    defs_shell, rect_shell = panel_shell(1280, 640, p, "ap", "red", "cyan")
+
+    vx, vy, vw, vh = 48, 140, 498, 280
     proto_defs = (
         f'<linearGradient id="artF" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="artFB" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".05" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".05" stop-color="#fff"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<mask id="amL" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
         f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="16" fill="url(#artF)"/></mask>'
         f'<mask id="amB" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
         f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="16" fill="url(#artFB)"/></mask>'
-        f'<radialGradient id="warmP"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".28"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="warmP"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".30"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="warmR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
     )
-    pillar_svgs = []
-    py = 176
-    for i, pil in enumerate(facts.HERO_PILLARS):
-        col = p[pil["accent"]]
-        delay = f"{0.45 + i * 0.16:.2f}s"
-        if pil["hero"] == "IRON MAN":
-            ico = f'<circle cx="0" cy="0" r="10" fill="none" stroke="{col}" stroke-width="2"/><polygon points="0,-6 5,4 -5,4" fill="{col}"/>'
-        elif pil["hero"] == "CAPTAIN AMERICA":
-            ico = f'<circle cx="0" cy="0" r="10" fill="none" stroke="{col}" stroke-width="2"/><circle cx="0" cy="0" r="5" fill="none" stroke="{col}" stroke-width="1.6"/><circle cx="0" cy="0" r="2" fill="{col}"/>'
-        else:
-            ico = f'<rect x="-9" y="-8" width="18" height="16" rx="3" fill="none" stroke="{col}" stroke-width="2"/><path d="M-4 0h8M0-4v8" stroke="{col}" stroke-width="2" stroke-linecap="round"/>'
 
-        pillar_svgs.append(
+    def _chamfer(x, y, w, h, cut=16):
+        return (
+            f"M{x+cut} {y} H{x+w-cut} L{x+w} {y+cut} V{y+h-cut} "
+            f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
+        )
+
+    cap_anim = frame_sequence_svg(MEDIA["protocol_cap"], vx, vy, vw, vh, preserve="xMidYMid meet")
+    gate_d = _chamfer(42, 118, 510, 316, 18)
+    mon_d = _chamfer(42, 450, 510, 148, 14)
+
+    # Animated Mjolnir Lightning Bolts crackling around the Shield-Gate
+    bolts = (
+        f'<path d="M58 148 L84 176 L70 184 L98 214" fill="none" stroke="{p["cyan"]}" stroke-width="2" stroke-linecap="round" filter="url(#glow)">'
+        f'<animate attributeName="opacity" values=".2;1;.3;.9;.2" dur="2.1s" repeatCount="indefinite"/></path>'
+        f'<path d="M538 148 L512 178 L526 186 L496 218" fill="none" stroke="{p["blue"]}" stroke-width="2" stroke-linecap="round" filter="url(#glow)">'
+        f'<animate attributeName="opacity" values=".9;.2;1;.3;.9" dur="2.4s" repeatCount="indefinite"/></path>'
+    )
+
+    # 3 Live Stat Pills inside Bottom-Left Resilience Monitor
+    stat_pills = []
+    for i, (val, lbl, col) in enumerate([
+        (f"{d['public_repos']} REPOS", "PUBLIC", p["cyan"]),
+        (f"{d['prod_commits_display']}", "COMMITS", p["gold"]),
+        (f"{d['followers']} FOLLOWERS", "NETWORK", p["green"]),
+    ]):
+        sx = 56 + i * 164
+        stat_pills.append(
+            f'<rect x="{sx}" y="544" width="154" height="38" rx="10" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".38"/>'
+            f'<circle cx="{sx+14}" cy="563" r="3.5" fill="{col}"/>'
+            f'<text class="jbb" x="{sx+25}" y="560" font-size="11" fill="{p["ink"]}">{esc(val)}</text>'
+            f'<text class="jb" x="{sx+25}" y="574" font-size="8" fill="{p["muted"]}" letter-spacing="1">{esc(lbl)}</text>'
+        )
+
+    # 3 Curved Energy Conduits from Shield-Gate (x=552) to 3 Citadels (x=608)
+    conduits = []
+    for idx, (cy_target, ccol) in enumerate([(192, p["cyan"]), (358, p["red"]), (524, p["green"])]):
+        path_d = f"M 552 276 C 584 276, 578 {cy_target}, 608 {cy_target}"
+        conduits.append(
+            f'<path d="{path_d}" fill="none" stroke="{ccol}" stroke-opacity=".42" stroke-width="2.2" stroke-dasharray="6 4"/>'
+            f'<circle r="4.5" fill="{ccol}" filter="url(#glow)">'
+            f'<animateMotion dur="{2.1 + idx*0.4:.1f}s" repeatCount="indefinite" path="{path_d}"/></circle>'
+        )
+
+    # 3 Monumental Chamfered Hero Protocol Citadels on Right (x=608..1238)
+    citadel_specs = [
+        dict(
+            hero="IRON MAN", code="MARK-85 FULL STACK", acc="cyan", pct=96,
+            title="Multi-Portal Web & Mobile Architecture",
+            desc="Next.js, React, Expo & React Native systems shipped to production",
+            tags=["MULTI-PORTAL UI", "NATIVE EXPO", "EDGE & SSR"],
+            emblem=lambda cx, cy: marvel_art.arc_reactor(cx, cy, r=32, p=p, spin=True),
+        ),
+        dict(
+            hero="CAPTAIN AMERICA", code="VIBRANIUM CRYPTO SHIELD", acc="red", pct=98,
+            title="Zero-Plaintext Security & Auth",
+            desc="AES-256-GCM (AAD), HMAC blind indexing, Verhoeff & TOTP 2FA",
+            tags=["AES-256-GCM AAD", "BLIND INDEX", "RFC 6238 TOTP"],
+            emblem=lambda cx, cy: f'<g class="spin2">{marvel_art.captain_shield(cx, cy, r=32, p=p)}</g>',
+        ),
+        dict(
+            hero="HULK", code="GAMMA DB CONCURRENCY", acc="green", pct=95,
+            title="Unbreakable Data & Ledger Integrity",
+            desc="PostgreSQL btree_gist exclusions, advisory locks & PayU ledgers",
+            tags=["BTREE_GIST LOCKS", "FOR UPDATE", "DOUBLE-ENTRY"],
+            emblem=lambda cx, cy: (
+                f'<g transform="translate({cx},{cy})">'
+                f'<circle cx="0" cy="0" r="32" fill="none" stroke="{p["green"]}" stroke-width="1.5" class="shock"/>'
+                f'</g>{marvel_art.hulk_gamma(cx, cy, scale=0.58, p=p)}'
+            ),
+        ),
+    ]
+
+    citadels = []
+    for idx, cs in enumerate(citadel_specs):
+        col = p[cs["acc"]]
+        cx_box, cy_box, cw_box, ch_box = 608, 118 + idx * 166, 630, 148
+        cd = _chamfer(cx_box, cy_box, cw_box, ch_box, 16)
+        em_cx, em_cy = cx_box + 56, cy_box + 74
+        delay = f"{0.22 + idx * 0.14:.2f}s"
+        scan_begin = f"{idx * 2.0:.1f}s"
+
+        tag_svgs = []
+        for ti, tg in enumerate(cs["tags"]):
+            tx = cx_box + 112 + ti * 144
+            tag_svgs.append(
+                f'<rect x="{tx}" y="{cy_box+108}" width="136" height="24" rx="7" fill="{col}" fill-opacity=".11" stroke="{col}" stroke-opacity=".38"/>'
+                f'<text class="jbb" x="{tx+68}" y="{cy_box+124}" font-size="8.6" fill="{col}" text-anchor="middle" letter-spacing="0.7">{esc(tg)}</text>'
+            )
+
+        citadels.append(
             f'<g class="fl" style="animation-delay:{delay}">'
-            f'<rect x="576" y="{py}" width="44" height="44" rx="12" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".4"/>'
-            f'<g transform="translate(598,{py+22})">{ico}</g>'
-            f'<text class="jbb" x="636" y="{py+13}" font-size="10.2" fill="{col}" letter-spacing="1.4">{esc(pil["hero"])} &#183; {esc(pil["codename"])}</text>'
-            f'<text class="sg" x="636" y="{py+32}" font-size="17" fill="{p["ink"]}">{esc(pil["title"])}</text>'
-            f'<text class="jb" x="636" y="{py+52}" font-size="11.8" fill="{p["muted"]}">{esc(pil["desc"])}</text>'
+            f'<path d="{cd}" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".35" stroke-width="1.2"/>'
+            f'<path d="{cd}" fill="none" stroke="{col}" stroke-width="2" stroke-opacity="0">'
+            f'<animate attributeName="stroke-opacity" values="0;.9;0;0" keyTimes="0;.10;.28;1" dur="6s" begin="{scan_begin}" repeatCount="indefinite"/>'
+            f'</path>'
+            f'<rect x="{cx_box+2}" y="{cy_box+20}" width="4" height="{ch_box-40}" rx="2" fill="{col}"/>'
+            # Hero Animated Emblem Socket
+            f'<circle cx="{em_cx}" cy="{em_cy}" r="42" fill="{col}" fill-opacity=".07" stroke="{col}" stroke-opacity=".28" stroke-dasharray="4 4"/>'
+            f'{cs["emblem"](em_cx, em_cy)}'
+            # Copy & Blueprint Tags
+            f'<text class="jbb" x="{cx_box+112}" y="{cy_box+32}" font-size="10" fill="{col}" letter-spacing="1.4">{esc(cs["hero"])} &#183; {esc(cs["code"])}</text>'
+            f'<text class="sg" x="{cx_box+112}" y="{cy_box+60}" font-size="19" fill="{p["ink"]}">{esc(cs["title"])}</text>'
+            f'<text class="jb" x="{cx_box+112}" y="{cy_box+86}" font-size="11.5" fill="{p["muted"]}">{esc(cs["desc"])}</text>'
+            f'{"".join(tag_svgs)}'
+            # Top-right Power Readiness Pill
+            f'<rect x="{cx_box+cw_box-88}" y="{cy_box+18}" width="68" height="24" rx="12" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".48"/>'
+            f'<text class="jbb" x="{cx_box+cw_box-54}" y="{cy_box+34}" font-size="9.5" fill="{col}" text-anchor="middle">{cs["pct"]}%</text>'
             f'</g>'
         )
-        py += 86
-
-    cap_anim = frame_sequence_svg(MEDIA["protocol_cap"], 28, 114, 520, 292, preserve="xMidYMid meet")
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" '
-        f'role="img" aria-label="My Avengers Protocol">'
-        f'<title>My Avengers Protocol — How I Engineer</title>'
-        f'<defs>{base_styles()}{defs_shell}{proto_defs}</defs>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" '
+        f'role="img" aria-label="Avengers Trinity Citadel — Systems That Never Break">'
+        f'<title>My Avengers Protocol — Assemble Systems That Never Break</title>'
+        f'<defs>{base_styles(extra)}{defs_shell}{proto_defs}</defs>'
         f'{rect_shell}'
         f'<circle cx="290" cy="270" r="230" fill="url(#warmP)" filter="url(#blur60)"/>'
-        # Left Real Animated Cap + Mjolnir Lightning Sequence (Uncropped 16:9 HUD Viewport)
-        f'<rect x="28" y="108" width="520" height="304" rx="18" fill="{p["tile_fill"]}" stroke="{p["cyan"]}" stroke-opacity=".3"/>'
-        f'<g mask="url(#amL)"><g mask="url(#amB)">{cap_anim}</g></g>'
-        f'<rect x="46" y="70" width="184" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["cyan"]}" stroke-opacity=".45"/>'
-        f'<text class="jbb" x="138" y="87" font-size="9.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">CAPTAIN &#215; MJOLNIR</text>'
-        f'<text class="jb" x="288" y="446" font-size="10.5" fill="{p["muted"]}" text-anchor="middle" letter-spacing="1.5">SECURITY SHIELD &#215; REAL-TIME THUNDER</text>'
-        # Right Editorial Stack
-        f'<g class="fu" style="animation-delay:.15s">'
-        f'<text class="jbb" x="576" y="64" font-size="12" fill="{p["red"]}" letter-spacing="2.1">// MY AVENGERS PROTOCOL</text>'
-        f'<text class="sg" x="576" y="106" font-size="29" fill="{p["ink"]}" letter-spacing="-.4">Assemble systems that never break</text>'
-        f'<text class="sgm" x="576" y="138" font-size="14.5" fill="{p["muted"]}">Full Stack &amp; React Native Dev @ Nerditia by day &#8212; high-integrity builder by night.</text>'
+        f'<circle cx="960" cy="340" r="240" fill="url(#warmR)" filter="url(#blur60)"/>'
+        # Header
+        f'<g class="fu" style="animation-delay:.1s">'
+        f'<text class="jbb" x="42" y="54" font-size="12" fill="{p["red"]}" letter-spacing="2.1">// AVENGERS TRINITY CITADEL &#183; PROTOCOL</text>'
+        f'<text class="sg" x="42" y="92" font-size="28" fill="{p["ink"]}" letter-spacing="-.4">Assemble systems that never break</text>'
+        f'<rect x="974" y="64" width="264" height="30" rx="15" fill="{p["red"]}" fill-opacity=".10" stroke="{p["red"]}" stroke-opacity=".45"/>'
+        f'<circle cx="992" cy="79" r="4" fill="{p["red"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="1112" y="83" font-size="9.8" fill="{p["red"]}" text-anchor="middle" letter-spacing="1.1">TRINITY DEFENSE // ZERO-FAIL</text>'
         f'</g>'
-        f'{"".join(pillar_svgs)}'
-        f'<line x1="576" y1="452" x2="1220" y2="452" stroke="{p["border"]}" stroke-width="1"/>'
-        f'<text class="jb fi" x="576" y="482" font-size="12" fill="{p["muted"]}" style="animation-delay:.9s">'
-        f'<tspan fill="{p["gold"]}">&#9670;</tspan> {d["public_repos"]} PUBLIC REPOS &#183; {d["prod_commits_display"]} COMMITS &#183; {d["followers"]} FOLLOWERS</text>'
+        # Left Worthy Shield-Gate (Uncropped Real Cap x Mjolnir Video + Lightning)
+        f'<path d="{gate_d}" fill="{p["tile_fill"]}" stroke="{p["cyan"]}" stroke-opacity=".42" stroke-width="1.4"/>'
+        f'<g mask="url(#amL)"><g mask="url(#amB)">{cap_anim}</g></g>'
+        f'{bolts}'
+        f'<rect x="58" y="128" width="246" height="22" rx="11" fill="#0b0d13" fill-opacity=".8" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
+        f'<text class="jbb" x="181" y="143" font-size="8.8" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.1">CAPTAIN &#215; MJOLNIR &#183; WORTHY</text>'
+        # Bottom-Left Stark Resilience ECG Monitor
+        f'<path d="{mon_d}" fill="{p["tile_fill"]}" stroke="{p["border"]}" stroke-width="1.2"/>'
+        f'<text class="jbb" x="58" y="476" font-size="10" fill="{p["cyan"]}" letter-spacing="1.4">RESILIENCE HEARTBEAT &#183; 99.98% INTEGRITY</text>'
+        f'<text class="jbb" x="536" y="476" font-size="9.5" fill="{p["green"]}" text-anchor="end">NERDITIA PROD</text>'
+        f'<path d="M58 514 H168 L184 494 L198 532 L214 486 L228 526 L242 514 H338 L354 498 L368 528 L382 492 L396 522 L410 514 H536" '
+        f'fill="none" stroke="{p["green"]}" stroke-opacity=".22" stroke-width="2"/>'
+        f'<path class="ecg" d="M58 514 H168 L184 494 L198 532 L214 486 L228 526 L242 514 H338 L354 498 L368 528 L382 492 L396 522 L410 514 H536" '
+        f'fill="none" stroke="{p["cyan"]}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>'
+        f'{"".join(stat_pills)}'
+        # Curved Energy Conduits
+        f'{"".join(conduits)}'
+        # Right 3 Monumental Citadels
+        f'{"".join(citadels)}'
         f'</svg>'
     )
 
