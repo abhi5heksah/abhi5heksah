@@ -92,10 +92,10 @@ LIGHT = dict(
 _RATE_LIMITED = False
 
 
-def api(path, params=None):
+def api(path, params=None, return_headers=False):
     global _RATE_LIMITED, TOKEN
     if _RATE_LIMITED:
-        return None
+        return (None, {}) if return_headers else None
     url = f"https://api.github.com{path}"
     if params:
         from urllib.parse import urlencode
@@ -108,7 +108,9 @@ def api(path, params=None):
         if tok:
             req.add_header("Authorization", f"Bearer {tok}")
         with urllib.request.urlopen(req, timeout=20) as r:
-            return json.loads(r.read().decode())
+            body = json.loads(r.read().decode())
+            hdrs = {k.lower(): v for k, v in r.headers.items()}
+            return (body, hdrs) if return_headers else body
 
     try:
         return _do(TOKEN)
@@ -120,12 +122,46 @@ def api(path, params=None):
             except urllib.error.HTTPError as e2:
                 if e2.code == 403:
                     _RATE_LIMITED = True
-                return None
+                return (None, {}) if return_headers else None
         if e.code == 403:
             _RATE_LIMITED = True
-        return None
+        return (None, {}) if return_headers else None
     except (urllib.error.URLError, TimeoutError, OSError):
+        return (None, {}) if return_headers else None
+
+
+def graphql(query, variables=None):
+    """Run a GitHub GraphQL query when a token is available."""
+    if not TOKEN or _RATE_LIMITED:
         return None
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=json.dumps({"query": query, "variables": variables or {}}).encode("utf-8"),
+        method="POST",
+    )
+    req.add_header("Content-Type", "application/json")
+    req.add_header("Accept", "application/vnd.github+json")
+    req.add_header("User-Agent", "abhi5heksah-marvel-profile")
+    req.add_header("Authorization", f"Bearer {TOKEN}")
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            res = json.loads(r.read().decode())
+            return res.get("data")
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError):
+        return None
+
+
+def count_commits(owner, repo):
+    """Exact repo commit count via Link rel=last header (1 lightweight request)."""
+    import re
+    body, hdrs = api(f"/repos/{owner}/{repo}/commits", {"per_page": 1}, return_headers=True)
+    if not body or not isinstance(body, list):
+        return None
+    link = hdrs.get("link", "")
+    m = re.search(r'[?&]page=(\d+)>;\s*rel="last"', link)
+    if m:
+        return int(m.group(1))
+    return len(body)
 
 
 def _iso(s):
@@ -149,11 +185,14 @@ def rel_age(dt):
 
 
 def gather():
-    """Collect live GitHub data with verified offline fallbacks."""
+    """Collect live GitHub REST + GraphQL data with verified offline fallbacks."""
     data = {
         "followers": 8,
         "public_repos": 41,
         "stars_total": 0,
+        "contributions_year": None,
+        "prod_commits_display": f"{facts.PRIVATE_COMMITS_TOTAL}+",
+        "mission_commits": {},
         "lang_bytes": {
             "TypeScript": 480000,
             "JavaScript": 210000,
@@ -176,9 +215,40 @@ def gather():
         if user.get("public_repos") is not None:
             data["public_repos"] = user["public_repos"]
 
+    # Check if TOKEN is a user-scoped PAT (e.g. GH_PROFILE_TOKEN) so we can read private/org telemetry too
+    auth_user = api("/user") if TOKEN else None
+    has_user_pat = bool(auth_user and auth_user.get("login", "").lower() == OWNER.lower())
+
+    if has_user_pat:
+        gql = graphql(
+            """
+            query($login: String!) {
+              user(login: $login) {
+                followers { totalCount }
+                contributionsCollection {
+                  totalCommitContributions
+                  restrictedContributionsCount
+                  contributionCalendar { totalContributions }
+                }
+              }
+            }
+            """,
+            {"login": OWNER},
+        )
+        if gql and gql.get("user"):
+            u = gql["user"]
+            cc = u.get("contributionsCollection") or {}
+            total_c = cc.get("contributionCalendar", {}).get("totalContributions")
+            if total_c:
+                data["contributions_year"] = total_c
+                if total_c > facts.PRIVATE_COMMITS_TOTAL:
+                    data["prod_commits_display"] = f"{total_c}+"
+
     repos, page = [], 1
+    repo_endpoint = "/user/repos" if has_user_pat else f"/users/{OWNER}/repos"
+    repo_params = {"per_page": 100, "affiliation": "owner,organization_member"} if has_user_pat else {"per_page": 100, "type": "owner"}
     while True:
-        chunk = api(f"/users/{OWNER}/repos", {"per_page": 100, "page": page, "type": "owner"})
+        chunk = api(repo_endpoint, {**repo_params, "page": page})
         if not chunk:
             break
         repos.extend(chunk)
@@ -191,10 +261,12 @@ def gather():
         data["public_repos"] = len(non_forks)
         data["stars_total"] = sum(r.get("stargazers_count", 0) for r in non_forks)
         live_langs = {}
-        pub_sorted = sorted(non_forks, key=lambda r: r.get("pushed_at") or "", reverse=True)
-        for r in pub_sorted[:18]:
+        scan_repos = [r for r in repos if not r.get("fork")] if has_user_pat else non_forks
+        pub_sorted = sorted(scan_repos, key=lambda r: r.get("pushed_at") or "", reverse=True)
+        for r in pub_sorted[:25]:
             if r.get("language"):
-                langs = api(f"/repos/{OWNER}/{r['name']}/languages")
+                r_owner = r.get("owner", {}).get("login", OWNER)
+                langs = api(f"/repos/{r_owner}/{r['name']}/languages")
                 if langs:
                     for k, v in langs.items():
                         live_langs[k] = live_langs.get(k, 0) + v
@@ -203,10 +275,11 @@ def gather():
 
     flagship_map = {f["name"]: f for f in facts.FLAGSHIPS}
     for name, f in flagship_map.items():
-        if f.get("org") or (f.get("private") and not TOKEN):
+        if (f.get("org") or f.get("private")) and not has_user_pat:
             data["accessible"][name] = False
             continue
-        meta = api(f"/repos/{f.get('owner', OWNER)}/{name}")
+        r_owner = f.get("owner", OWNER)
+        meta = api(f"/repos/{r_owner}/{name}")
         if not meta:
             data["accessible"][name] = False
             continue
@@ -214,9 +287,12 @@ def gather():
         data["stars"][name] = meta.get("stargazers_count", 0)
         if meta.get("pushed_at"):
             data["lastcommit"][name] = _iso(meta["pushed_at"])
-        runs = api(f"/repos/{f.get('owner', OWNER)}/{name}/actions/runs", {"per_page": 5})
+        runs = api(f"/repos/{r_owner}/{name}/actions/runs", {"per_page": 5})
         if runs and runs.get("workflow_runs"):
             data["ci"][name] = runs["workflow_runs"][0].get("conclusion")
+        cnt = count_commits(r_owner, name)
+        if cnt is not None:
+            data["mission_commits"][name] = cnt
 
     return data
 
@@ -383,7 +459,7 @@ def build_hero(p, d):
 
     stats = [
         (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
-        (f"{facts.PRIVATE_COMMITS_TOTAL}+", "PROD COMMITS", p["gold"]),
+        (d["prod_commits_display"], "COMMITS (LIVE)" if d["contributions_year"] else "PROD COMMITS", p["gold"]),
         (str(len(facts.FLAGSHIPS)), "FLAGSHIPS", p["red"]),
         ("OPEN TO", "COLLAB", p["green"]),
     ]
@@ -526,7 +602,7 @@ def build_protocol(p, d):
         f'{"".join(pillar_svgs)}'
         f'<line x1="576" y1="452" x2="1220" y2="452" stroke="{p["border"]}" stroke-width="1"/>'
         f'<text class="jb fi" x="576" y="482" font-size="12" fill="{p["muted"]}" style="animation-delay:.9s">'
-        f'<tspan fill="{p["gold"]}">&#9670;</tspan> {d["public_repos"]} PUBLIC REPOS &#183; {facts.PRIVATE_COMMITS_TOTAL}+ VERIFIED PROD COMMITS &#183; {d["followers"]} FOLLOWERS</text>'
+        f'<tspan fill="{p["gold"]}">&#9670;</tspan> {d["public_repos"]} PUBLIC REPOS &#183; {d["prod_commits_display"]} COMMITS &#183; {d["followers"]} FOLLOWERS</text>'
         f'</svg>'
     )
 
@@ -643,7 +719,7 @@ def build_shield_id(p, d):
 
     tiles = [
         (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
-        (f"{facts.PRIVATE_COMMITS_TOTAL}+", "PROD COMMITS", p["gold"]),
+        (d["prod_commits_display"], "YEAR CONTRIBUTIONS" if d["contributions_year"] else "PROD COMMITS", p["gold"]),
         (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", p["red"]),
         (str(d["followers"]), "FOLLOWERS", p["green"]),
     ]
@@ -663,10 +739,24 @@ def build_shield_id(p, d):
         )
         tx += 208.5
 
-    max_c = max(m["commits"] for m in facts.TOP_MISSIONS)
+    mission_repo_map = {
+        "Ek Jyot Monorepo": "EKJYOT",
+        "Safar-e-90s": "safar",
+        "ArogyaDesk": "ArogyaDesk",
+        "abhisheksah_portfolio": "abhisheksah_portfolio",
+        "DailyEarn": "Dailyearn_web",
+        "Ek Jyot Mobile": "Ek_Jyot_Mobile",
+    }
+    missions = []
+    for m in facts.TOP_MISSIONS:
+        rkey = mission_repo_map.get(m["name"])
+        live_c = d["mission_commits"].get(rkey)
+        missions.append({**m, "commits": live_c if live_c else m["commits"]})
+
+    max_c = max(m["commits"] for m in missions)
     bars = []
     by = 304
-    for idx, m in enumerate(facts.TOP_MISSIONS):
+    for idx, m in enumerate(missions):
         col = p[m["accent"]]
         bw = (m["commits"] / max_c) * 190.0
         dur = f"{1.2 + idx * 0.15:.2f}s"
@@ -699,7 +789,7 @@ def build_shield_id(p, d):
         )
         sy += 42
 
-    live_label = "LIVE &#183; GITHUB API" if d["live"] else "VERIFIED &#183; DEC 2026"
+    live_label = f"LIVE &#183; {NOW.strftime('%b %d, %Y').upper()}" if d["live"] else "VERIFIED &#183; DEC 2026"
     avatar_uri = f"data:image/jpeg;base64,{MEDIA['avatar_b64']}"
 
     return (

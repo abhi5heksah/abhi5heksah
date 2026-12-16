@@ -2,16 +2,10 @@ name: Refresh Stark Profile Assets
 
 on:
   schedule:
-    - cron: "17 6 * * *"
+    - cron: "17 6 * * *"   # daily at 06:17 UTC
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "assets/generate.py"
-      - "assets/facts.py"
-      - "assets/marvel_art.py"
-      - "assets/media_frames.py"
-      - ".github/workflows/profile-assets.yml"
 
 permissions:
   contents: write
@@ -31,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Marvel dashboard SVGs
+      - name: Generate live Marvel dashboard SVGs
         env:
           GH_PROFILE_TOKEN: ${{ secrets.GH_PROFILE_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -45,6 +39,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No asset changes."
           else
-            git commit -m "chore: refresh Stark profile dashboard assets [skip ci]"
+            git commit -m "chore: refresh live Stark profile data [skip ci]"
             git push
           fi
