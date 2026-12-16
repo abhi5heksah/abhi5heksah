@@ -1195,78 +1195,204 @@ def build_shield_id(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 5. SQUAD DOMAIN RADAR & PRODUCTION ARCHITECTURE (1280 x 520)
+# 5. STARK TACTICAL RADAR & 3-TIER END-TO-END SYSTEM REACTOR (1280 x 640)
 # ---------------------------------------------------------------------------
 def build_squad_domains(p):
-    defs_shell, rect_shell = panel_shell(1280, 520, p, "sd", "blue", "green")
-    rcx, rcy, rr = 300, 292, 146
+    extra = (
+        ".sweep{transform-box:fill-box;transform-origin:0px 0px;animation:spin 6s linear infinite}\n"
+        ".pulse{animation:pls 2.8s ease-in-out infinite}\n"
+        "@keyframes pls{0%,100%{opacity:.45}50%{opacity:1}}\n"
+    )
+    defs_shell, rect_shell = panel_shell(1280, 640, p, "sd", "blue", "green")
+
+    def _chamfer(x, y, w, h, cut=14):
+        return (
+            f"M{x+cut} {y} H{x+w-cut} L{x+w} {y+cut} V{y+h-cut} "
+            f"L{x+w-cut} {y+h} H{x+cut} L{x} {y+h-cut} V{y+cut} Z"
+        )
+
+    rcx, rcy, rr = 298, 316, 122
+    sd_defs = (
+        f'<linearGradient id="sweepG" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".35"/>'
+        f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></linearGradient>'
+        f'<radialGradient id="sdGlow1"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+        f'<radialGradient id="sdGlow2"><stop offset="0" stop-color="{p["green"]}" stop-opacity=".18"/><stop offset="1" stop-color="{p["green"]}" stop-opacity="0"/></radialGradient>'
+    )
+
     scores = [0.96, 0.90, 0.92, 0.94, 0.88]
     rings = []
     for frac in [0.25, 0.5, 0.75, 1.0]:
-        pts = []
-        for i in range(5):
-            ang = -math.pi / 2 + i * 2 * math.pi / 5
-            pts.append(f"{rcx + rr*frac*math.cos(ang):.1f},{rcy + rr*frac*math.sin(ang):.1f}")
+        pts = [
+            f"{rcx + rr*frac*math.cos(-math.pi/2 + i*2*math.pi/5):.1f},{rcy + rr*frac*math.sin(-math.pi/2 + i*2*math.pi/5):.1f}"
+            for i in range(5)
+        ]
         rings.append(f'<polygon points="{" ".join(pts)}" fill="none" stroke="{p["border"]}" stroke-width="1.2"/>')
 
-    axes, poly_pts, labels = [], [], []
+    # Sweeping Radar Wedge Sector
+    sw_x = rr * math.cos(math.radians(-55))
+    sw_y = rr * math.sin(math.radians(-55))
+    radar_sweep = (
+        f'<g transform="translate({rcx},{rcy})">'
+        f'<path d="M0 0 L0 {-rr} A{rr} {rr} 0 0 1 {sw_x:.1f} {sw_y:.1f} Z" fill="url(#sweepG)">'
+        f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5.5s" repeatCount="indefinite"/>'
+        f'</path></g>'
+    )
+
+    axes, poly_pts, labels, bottom_pills = [], [], [], []
     for i, ((dom, hero, acc), sc) in enumerate(zip(facts.DOMAINS, scores)):
         ang = -math.pi / 2 + i * 2 * math.pi / 5
-        ax = rcx + rr * math.cos(ang)
-        ay = rcy + rr * math.sin(ang)
-        axes.append(f'<line x1="{rcx}" y1="{rcy}" x2="{ax:.1f}" y2="{ay:.1f}" stroke="{p["border"]}" stroke-width="1.2"/>')
-        px = rcx + rr * sc * math.cos(ang)
-        py = rcy + rr * sc * math.sin(ang)
-        poly_pts.append(f"{px:.1f},{py:.1f}")
-        lx = rcx + (rr + 36) * math.cos(ang)
-        ly = rcy + (rr + 28) * math.sin(ang)
+        ax, ay = rcx + rr * math.cos(ang), rcy + rr * math.sin(ang)
+        px, py = rcx + rr * sc * math.cos(ang), rcy + rr * sc * math.sin(ang)
+        lx, ly = rcx + (rr + 28) * math.cos(ang), rcy + (rr + 24) * math.sin(ang)
         anc = "middle" if abs(math.cos(ang)) < 0.25 else ("start" if math.cos(ang) > 0 else "end")
         col = p[acc]
+        axes.append(f'<line x1="{rcx}" y1="{rcy}" x2="{ax:.1f}" y2="{ay:.1f}" stroke="{p["border"]}" stroke-width="1.2"/>')
+        poly_pts.append(f"{px:.1f},{py:.1f}")
         labels.append(
-            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{col}" stroke="{p["card"]}" stroke-width="1.5"/>'
-            f'<text class="jbb" x="{lx:.1f}" y="{ly:.1f}" font-size="10.5" fill="{col}" text-anchor="{anc}">{esc(hero)}</text>'
-            f'<text class="jb" x="{lx:.1f}" y="{ly+14:.1f}" font-size="9.5" fill="{p["muted"]}" text-anchor="{anc}">{esc(dom.split(" ")[0].upper())}</text>'
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5" fill="{col}" stroke="{p["card"]}" stroke-width="1.5" filter="url(#glow)"/>'
+            f'<text class="jbb" x="{lx:.1f}" y="{ly:.1f}" font-size="9.5" fill="{col}" text-anchor="{anc}">{esc(hero)}</text>'
+            f'<text class="jb" x="{lx:.1f}" y="{ly+13:.1f}" font-size="8.6" fill="{p["muted"]}" text-anchor="{anc}">{int(sc*100)}%</text>'
+        )
+        # Bottom 5-domain score strip inside radar bay
+        bx = 56 + i * 99
+        bottom_pills.append(
+            f'<rect x="{bx}" y="524" width="92" height="58" rx="10" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".4"/>'
+            f'<rect x="{bx+10}" y="534" width="18" height="3" rx="1.5" fill="{col}"/>'
+            f'<text class="sg" x="{bx+10}" y="558" font-size="16" fill="{p["ink"]}">{int(sc*100)}%</text>'
+            f'<text class="jb" x="{bx+10}" y="573" font-size="8" fill="{p["muted"]}">{esc(dom.split(" ")[0].upper())}</text>'
         )
 
-    tiers = [
-        ("LAYER 01 · CLIENTS & MEDIA", "IRON MAN & WANDA", "cyan",
-         "Next.js (React Compiler) · Expo (42 RN screens) · Three.js R3F · Web Audio Synth"),
-        ("LAYER 02 · API, REAL-TIME & AUTH", "THOR & ROCKET", "blue",
-         "NestJS (18 modules) · Express (28 modules) · Socket.IO · @Sse() Streams · Jitsi WebRTC"),
-        ("LAYER 03 · DATA, CRYPTO & LEDGER", "HULK & CAPTAIN", "green",
-         "PostgreSQL (btree_gist, advisory locks) · Redis · MinIO S3 · AES-256-GCM AAD · PayU SHA-512"),
-    ]
-    tier_svgs = []
-    ty = 148
-    for idx, (title, squad, acc, desc) in enumerate(tiers):
-        col = p[acc]
-        tier_svgs.append(
-            f'<rect x="636" y="{ty}" width="596" height="96" rx="14" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".42"/>'
-            f'<rect x="636" y="{ty}" width="6" height="96" rx="3" fill="{col}"/>'
-            f'<text class="jbb" x="656" y="{ty+26}" font-size="10.5" fill="{col}" letter-spacing="1.4">{esc(title)}</text>'
-            f'<text class="jbb" x="1212" y="{ty+26}" font-size="10" fill="{p["muted"]}" text-anchor="end">{esc(squad)}</text>'
-            f'<text class="sgm" x="656" y="{ty+56}" font-size="13.5" fill="{p["ink"]}">{esc(desc[:74])}</text>'
-            f'<text class="jb" x="656" y="{ty+76}" font-size="11.5" fill="{p["muted"]}">{esc(desc[74:].lstrip(" ·")) if len(desc) > 74 else "Zero-plaintext security · Double-entry reconciliation · CI/CD verified"}</text>'
+    # Center Neural Data Bus from Radar (x=554) into 3 Architecture Tiers (x=614)
+    bus_paths = []
+    for idx, (ty, tcol) in enumerate([(186, p["cyan"]), (357, p["blue"]), (528, p["green"])]):
+        pd = f"M 554 357 C 588 357, 582 {ty}, 614 {ty}"
+        bus_paths.append(
+            f'<path d="{pd}" fill="none" stroke="{tcol}" stroke-opacity=".38" stroke-width="2" stroke-dasharray="5 4"/>'
+            f'<circle r="4" fill="{tcol}" filter="url(#glow)">'
+            f'<animateMotion dur="{2.0 + idx*0.4:.1f}s" repeatCount="indefinite" path="{pd}"/></circle>'
         )
-        if idx < 2:
-            tier_svgs.append(
-                f'<path d="M934 {ty+96}v22M928 {ty+112}l6 6 6-6" fill="none" stroke="{p["gold"]}" stroke-width="2" stroke-linecap="round"/>'
+
+    # Right 3 Monumental End-to-End Architecture Tiers (x=614..1238, y=114, 285, 456)
+    tiers = [
+        dict(
+            num="TIER 01", title="EDGE & CLIENTS", squad="IRON MAN × WANDA", pill="UI + MOBILE", acc="cyan",
+            ico='<rect x="-8" y="-7" width="16" height="14" rx="2.5" fill="none" stroke="C" stroke-width="1.7"/><path d="M-8-2.5h16M-2-2.5V7" stroke="C" stroke-width="1.5"/>',
+            nodes=[
+                ("Next.js", "App Router · SSR"),
+                ("Expo / RN", "42 Native Screens"),
+                ("Three.js & Audio", "R3F · Canvas · Synth"),
+            ],
+        ),
+        dict(
+            num="TIER 02", title="API, STREAMS & AUTH", squad="THOR × ROCKET", pill="SSE · WEBRTC", acc="blue",
+            ico='<path d="M2-9l-6 9h5l-3 9 8-10h-5z" fill="C"/>',
+            nodes=[
+                ("NestJS & Express", "46 Modules · REST"),
+                ("Socket.IO & @Sse()", "Live Queues & Chat"),
+                ("Jitsi WebRTC", "Gated Telehealth"),
+            ],
+        ),
+        dict(
+            num="TIER 03", title="DATA, CRYPTO & LEDGER", squad="HULK × CAPTAIN", pill="ZERO-PLAINTEXT", acc="green",
+            ico='<path d="M0-9l7 3.5v4.5c0 4.5-3 7.5-7 9.5-4-2-7-5-7-9.5v-4.5z" fill="none" stroke="C" stroke-width="1.7"/><circle cx="0" cy="0" r="2.5" fill="C"/>',
+            nodes=[
+                ("PostgreSQL & Redis", "GiST · Advisory Lock"),
+                ("AES-256-GCM", "AAD · Blind Index"),
+                ("MinIO & PayU", "S3 · Double-Entry"),
+            ],
+        ),
+    ]
+
+    tier_svgs = []
+    for idx, t in enumerate(tiers):
+        col = p[t["acc"]]
+        tx, ty, tw, th = 614, 114 + idx * 171, 624, 144
+        td = _chamfer(tx, ty, tw, th, 15)
+        hx, hy = tx + 42, ty + 72
+        hex_pts = " ".join(
+            f"{hx + 24*math.cos(math.radians(60*k + 30)):.1f},{hy + 24*math.sin(math.radians(60*k + 30)):.1f}"
+            for k in range(6)
+        )
+        ico = t["ico"].replace("C", col)
+        scan_begin = f"{idx * 1.9:.1f}s"
+
+        # 3 Sub-Node Modules inside each Tier
+        sub_svgs = []
+        for ni, (nname, ndesc) in enumerate(t["nodes"]):
+            nx = tx + 86 + ni * 176
+            ny = ty + 58
+            nw, nh = 166, 68
+            nd = _chamfer(nx, ny, nw, nh, 9)
+            sub_svgs.append(
+                f'<path d="{nd}" fill="{p["card"]}" fill-opacity=".88" stroke="{col}" stroke-opacity=".40" stroke-width="1.1"/>'
+                f'<circle cx="{nx+12}" cy="{ny+18}" r="3.2" fill="{col}" filter="url(#glow)"/>'
+                f'<text class="sg" x="{nx+22}" y="{ny+22}" font-size="12.5" fill="{p["ink"]}">{esc(nname)}</text>'
+                f'<text class="jb" x="{nx+12}" y="{ny+46}" font-size="9.6" fill="{p["muted"]}">{esc(ndesc)}</text>'
+                f'<rect x="{nx+12}" y="{ny+56}" width="{nw-24}" height="2.5" rx="1.2" fill="{col}" fill-opacity=".5"/>'
             )
-        ty += 118
+
+        tier_svgs.append(
+            f'<g class="fu" style="animation-delay:{0.2 + idx*0.12:.2f}s">'
+            f'<path d="{td}" fill="{p["tile_fill"]}" stroke="{col}" stroke-opacity=".38" stroke-width="1.2"/>'
+            f'<path d="{td}" fill="none" stroke="{col}" stroke-width="1.9" stroke-opacity="0">'
+            f'<animate attributeName="stroke-opacity" values="0;.88;0;0" keyTimes="0;.09;.25;1" dur="5.7s" begin="{scan_begin}" repeatCount="indefinite"/>'
+            f'</path>'
+            f'<rect x="{tx+2}" y="{ty+18}" width="4" height="{th-36}" rx="2" fill="{col}"/>'
+            # Left Hex Socket
+            f'<polygon points="{hex_pts}" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".58" stroke-width="1.5"/>'
+            f'<g transform="translate({hx},{hy})">{ico}</g>'
+            # Tier Header & Squad Tag
+            f'<text class="jbb" x="{tx+86}" y="{ty+28}" font-size="10" fill="{col}" letter-spacing="1.3">{esc(t["num"])} &#183; {esc(t["title"])}</text>'
+            f'<text class="jbb" x="{tx+tw-118}" y="{ty+28}" font-size="9.2" fill="{p["muted"]}" text-anchor="end">{esc(t["squad"])}</text>'
+            f'<rect x="{tx+tw-106}" y="{ty+14}" width="88" height="20" rx="10" fill="{col}" fill-opacity=".14" stroke="{col}" stroke-opacity=".45"/>'
+            f'<text class="jbb" x="{tx+tw-62}" y="{ty+27}" font-size="7.8" fill="{col}" text-anchor="middle">{esc(t["pill"])}</text>'
+            f'{"".join(sub_svgs)}'
+            f'</g>'
+        )
+
+        # Inter-Tier Vertical Animated Data Conduits between Tier 1->2 and Tier 2->3
+        if idx < 2:
+            y_top = ty + th
+            y_bot = ty + 171
+            for ci, (cx_pipe, pcol) in enumerate([(783, p["cyan"]), (959, p["gold"]), (1135, p["green"])]):
+                tier_svgs.append(
+                    f'<line x1="{cx_pipe}" y1="{y_top}" x2="{cx_pipe}" y2="{y_bot}" stroke="{pcol}" stroke-opacity=".42" stroke-width="1.8" stroke-dasharray="4 3"/>'
+                    f'<circle cx="{cx_pipe}" r="3.2" fill="{pcol}" filter="url(#glow)">'
+                    f'<animate attributeName="cy" values="{y_top};{y_bot}" dur="{1.2 + ci*0.3:.1f}s" repeatCount="indefinite"/></circle>'
+                )
+
+    radar_bay_d = _chamfer(42, 114, 512, 486, 18)
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" '
-        f'role="img" aria-label="Squad Domain Radar and Production Architecture">'
-        f'<title>Squad Domain Radar &amp; Production Systems Architecture</title>'
-        f'<defs>{base_styles()}{defs_shell}</defs>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" '
+        f'role="img" aria-label="Stark Tactical Radar and End-to-End System Stack">'
+        f'<title>Squad Domain Radar &amp; End-to-End Production Architecture</title>'
+        f'<defs>{base_styles(extra)}{defs_shell}{sd_defs}</defs>'
         f'{rect_shell}'
-        f'<text class="jbb" x="48" y="54" font-size="12" fill="{p["blue"]}" letter-spacing="2.1">// SQUAD DOMAIN RADAR</text>'
-        f'<text class="sg" x="48" y="92" font-size="25" fill="{p["ink"]}">5 Engineering Domains</text>'
+        f'<circle cx="298" cy="340" r="220" fill="url(#sdGlow1)" filter="url(#blur60)"/>'
+        f'<circle cx="940" cy="350" r="230" fill="url(#sdGlow2)" filter="url(#blur60)"/>'
+        # Header
+        f'<g class="fu" style="animation-delay:.1s">'
+        f'<text class="jbb" x="42" y="54" font-size="12" fill="{p["blue"]}" letter-spacing="2.1">// SQUAD TACTICAL RADAR</text>'
+        f'<text class="sg" x="42" y="92" font-size="26" fill="{p["ink"]}">5 Engineering Domains</text>'
+        f'<text class="jbb" x="614" y="54" font-size="12" fill="{p["green"]}" letter-spacing="2.1">// STARK PRODUCTION ARCHITECTURE</text>'
+        f'<text class="sg" x="614" y="92" font-size="26" fill="{p["ink"]}">End-to-End System Stack</text>'
+        f'<rect x="1032" y="64" width="206" height="28" rx="14" fill="{p["green"]}" fill-opacity=".10" stroke="{p["green"]}" stroke-opacity=".42"/>'
+        f'<circle cx="1048" cy="78" r="4" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="1142" y="82" font-size="9.5" fill="{p["green"]}" text-anchor="middle" letter-spacing="1">3-TIER LIVE PIPELINE</text>'
+        f'</g>'
+        # Left Radar Chamber
+        f'<path d="{radar_bay_d}" fill="{p["tile_fill"]}" stroke="{p["blue"]}" stroke-opacity=".35" stroke-width="1.3"/>'
         f'{"".join(rings)}{"".join(axes)}'
+        f'{radar_sweep}'
         f'<polygon points="{" ".join(poly_pts)}" fill="{p["cyan"]}" fill-opacity=".20" stroke="{p["cyan"]}" stroke-width="2.4"/>'
+        f'{marvel_art.arc_reactor(rcx, rcy, r=18, p=p, spin=True)}'
         f'{"".join(labels)}'
-        f'<text class="jbb" x="636" y="54" font-size="12" fill="{p["green"]}" letter-spacing="2.1">// STARK PRODUCTION ARCHITECTURE</text>'
-        f'<text class="sg" x="636" y="92" font-size="25" fill="{p["ink"]}">End-to-End System Stack</text>'
+        f'{"".join(bottom_pills)}'
+        # Center Neural Data Bus
+        f'{"".join(bus_paths)}'
+        # Right 3 End-to-End System Reactor Tiers
         f'{"".join(tier_svgs)}'
         f'</svg>'
     )
