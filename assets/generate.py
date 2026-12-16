@@ -339,13 +339,16 @@ def panel_shell(w, h, p, pid, c1="cyan", c2="red"):
 # ---------------------------------------------------------------------------
 def build_hero(p, d):
     extra = (
-        ".role{animation:role 13.2s cubic-bezier(.2,.8,.2,1) infinite}\n"
+        ".role{opacity:0;animation:role 13.2s cubic-bezier(.2,.8,.2,1) infinite}\n"
         "@keyframes role{0%{opacity:0;transform:translateY(14px)}3.5%{opacity:1;transform:translateY(0)}"
         "21%{opacity:1;transform:translateY(0)}24%{opacity:0;transform:translateY(-14px)}100%{opacity:0;transform:translateY(-14px)}}\n"
         ".chakra{animation:rise 5s ease-in-out infinite}\n"
         "@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-110px);opacity:0}}\n"
+        "@media (prefers-reduced-motion:reduce){.role-extra{display:none!important}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 560, p, "h", "cyan", "red")
+    # Video placement: 360x508 uncropped portrait on right (x=864..1224, y=26..534)
+    vx, vy, vw, vh = 864, 26, 360, 508
     hero_defs = (
         f'<linearGradient id="nameG" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">'
         f'<stop offset="0" stop-color="{p["cyan"]}"/><stop offset=".5" stop-color="{p["gold"]}"/>'
@@ -353,29 +356,29 @@ def build_hero(p, d):
         f'<animateTransform attributeName="gradientTransform" type="translate" values="-.25 0;.25 0;-.25 0" dur="7s" repeatCount="indefinite"/>'
         f'</linearGradient>'
         f'<linearGradient id="vfadeL" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".24" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="vfadeB" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="vmaskL" maskUnits="userSpaceOnUse" x="688" y="28" width="556" height="500">'
-        f'<rect x="688" y="28" width="556" height="500" fill="url(#vfadeL)"/></mask>'
-        f'<mask id="vmaskB" maskUnits="userSpaceOnUse" x="688" y="28" width="556" height="500">'
-        f'<rect x="688" y="28" width="556" height="500" fill="url(#vfadeB)"/></mask>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".02" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="vmaskL" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
+        f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="url(#vfadeL)"/></mask>'
+        f'<mask id="vmaskB" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
+        f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="url(#vfadeB)"/></mask>'
         f'<radialGradient id="auraC"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".24"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="auraR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
         f'<clipPath id="cardClip"><rect width="1280" height="560" rx="24"/></clipPath>'
     )
     roles = [
-        ("Full Stack &amp; React Native Architect", p["cyan"], "0s"),
-        ("Next.js 16 &amp; Expo SDK 58 Builder", p["gold"], "3.3s"),
-        ("Zero-Plaintext Crypto &amp; FinTech", p["red"], "6.6s"),
-        ("PostgreSQL Concurrency Engineer", p["green"], "9.9s"),
+        ("Full Stack &amp; React Native Architect", p["cyan"], "0s", ""),
+        ("Next.js &amp; Expo Mobile Builder", p["gold"], "3.3s", " role-extra"),
+        ("Zero-Plaintext Crypto &amp; FinTech", p["red"], "6.6s", " role-extra"),
+        ("PostgreSQL Concurrency Engineer", p["green"], "9.9s", " role-extra"),
     ]
     role_svg = "".join(
-        f'<g class="role" style="animation-delay:{delay}">'
-        f'<rect x="52" y="256" width="8" height="24" rx="4" fill="{col}"/>'
-        f'<text class="sg" x="72" y="275" font-size="22" fill="{p["ink"]}">{label}</text>'
+        f'<g class="role{extra_cls}" style="animation-delay:{delay}">'
+        f'<rect x="52" y="236" width="8" height="24" rx="4" fill="{col}"/>'
+        f'<text class="sg" x="72" y="255" font-size="22" fill="{p["ink"]}">{label}</text>'
         f'</g>'
-        for label, col, delay in roles
+        for label, col, delay, extra_cls in roles
     )
 
     stats = [
@@ -390,10 +393,10 @@ def build_hero(p, d):
         w = 138 if len(val) <= 4 else 150
         pills.append(
             f'<g class="fu" style="animation-delay:.7s">'
-            f'<rect x="{px}" y="392" width="{w}" height="68" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-            f'<rect x="{px+14}" y="404" width="22" height="3" rx="1.5" fill="{col}"/>'
-            f'<text class="sg" x="{px+14}" y="434" font-size="22" fill="{p["ink"]}">{val}</text>'
-            f'<text class="jb" x="{px+14}" y="450" font-size="9.5" fill="{p["muted"]}" letter-spacing="1.3">{lbl}</text>'
+            f'<rect x="{px}" y="388" width="{w}" height="68" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+            f'<rect x="{px+14}" y="400" width="22" height="3" rx="1.5" fill="{col}"/>'
+            f'<text class="sg" x="{px+14}" y="430" font-size="22" fill="{p["ink"]}">{val}</text>'
+            f'<text class="jb" x="{px+14}" y="446" font-size="9.5" fill="{p["muted"]}" letter-spacing="1.3">{lbl}</text>'
             f'</g>'
         )
         px += w + 14
@@ -401,15 +404,15 @@ def build_hero(p, d):
     particles = "".join(
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}" class="chakra" style="animation-delay:{dl}"/>'
         for cx, cy, r, col, dl in [
-            (780, 470, 2.5, p["cyan"], "0s"),
-            (850, 490, 3.0, p["gold"], "1.1s"),
-            (1130, 460, 2.2, p["cyan"], "2.3s"),
-            (1180, 440, 2.8, p["red"], "0.7s"),
-            (930, 495, 2.0, p["gold"], "3.1s"),
+            (850, 470, 2.5, p["cyan"], "0s"),
+            (920, 490, 3.0, p["gold"], "1.1s"),
+            (1160, 460, 2.2, p["cyan"], "2.3s"),
+            (1200, 440, 2.8, p["red"], "0.7s"),
+            (980, 495, 2.0, p["gold"], "3.1s"),
         ]
     )
 
-    video_block = frame_sequence_svg(MEDIA["hero_im"], 716, 32, 520, 492)
+    video_block = frame_sequence_svg(MEDIA["hero_im"], vx, vy, vw, vh, preserve="xMidYMid meet")
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" '
@@ -420,40 +423,40 @@ def build_hero(p, d):
         f'{rect_shell}'
         f'<g filter="url(#blur60)">'
         f'<circle cx="240" cy="140" r="190" fill="url(#auraR)"/>'
-        f'<circle cx="980" cy="290" r="240" fill="url(#auraC)"/>'
+        f'<circle cx="1044" cy="280" r="220" fill="url(#auraC)"/>'
         f'</g>'
         f'{marvel_art.avengers_crest(310, 320, scale=1.55, color=p["cyan"], opacity="0.045")}'
-        # Real Animated Mark-50 Iron Man Suit-Up Video Sequence on Right
+        # Real Animated Mark-50 Iron Man Suit-Up Video Sequence (Uncropped Full Head + Suit)
         f'<g mask="url(#vmaskL)"><g mask="url(#vmaskB)">{video_block}</g></g>'
-        # JARVIS Holographic Targeting Reticle Overlaid Beside Iron Man
-        f'<g opacity="0.55">'
-        f'<circle cx="976" cy="278" r="208" fill="none" stroke="{p["cyan"]}" stroke-width="1" stroke-dasharray="16 10 4 10" class="spin2"/>'
-        f'<circle cx="976" cy="278" r="180" fill="none" stroke="{p["gold"]}" stroke-width="1.2" stroke-dasharray="36 22" class="spin"/>'
+        # JARVIS Holographic Targeting Reticle Overlaid Around Iron Man
+        f'<g opacity="0.48">'
+        f'<circle cx="1044" cy="280" r="210" fill="none" stroke="{p["cyan"]}" stroke-width="1" stroke-dasharray="16 10 4 10" class="spin2"/>'
+        f'<circle cx="1044" cy="280" r="184" fill="none" stroke="{p["gold"]}" stroke-width="1.2" stroke-dasharray="36 22" class="spin"/>'
         f'</g>'
         f'{particles}'
         # Top Stark-OS Terminal Pill
         f'<g class="fi">'
-        f'<rect x="52" y="40" width="520" height="36" rx="10" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
-        f'<circle cx="72" cy="58" r="5" fill="{p["red"]}"/>'
-        f'<circle cx="90" cy="58" r="5" fill="{p["gold"]}"/>'
-        f'<circle cx="108" cy="58" r="5" fill="{p["green"]}"/>'
-        f'<text class="jb" x="128" y="62" font-size="12" fill="{p["muted"]}">jarvis@stark-tower:~$ assemble --profile abhi5heksah</text>'
-        f'<rect x="514" y="50" width="7" height="15" fill="{p["cyan"]}" class="blink"/>'
+        f'<rect x="52" y="38" width="520" height="36" rx="10" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
+        f'<circle cx="72" cy="56" r="5" fill="{p["red"]}"/>'
+        f'<circle cx="90" cy="56" r="5" fill="{p["gold"]}"/>'
+        f'<circle cx="108" cy="56" r="5" fill="{p["green"]}"/>'
+        f'<text class="jb" x="128" y="60" font-size="12" fill="{p["muted"]}">jarvis@stark-tower:~$ assemble --profile abhi5heksah</text>'
+        f'<rect x="514" y="48" width="7" height="15" fill="{p["cyan"]}" class="blink"/>'
         f'</g>'
         # Top-Right MARK-50 LIVE indicator
         f'<g class="fi">'
-        f'<rect x="1032" y="40" width="196" height="32" rx="16" fill="{p["card"]}" fill-opacity=".82" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
-        f'<circle cx="1050" cy="56" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
-        f'<text class="jbb" x="1064" y="60" font-size="10.2" fill="{p["cyan"]}" letter-spacing="1.2">MARK-50 &#183; JARVIS</text>'
+        f'<rect x="1032" y="38" width="196" height="32" rx="16" fill="{p["card"]}" fill-opacity=".82" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
+        f'<circle cx="1050" cy="54" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
+        f'<text class="jbb" x="1064" y="58" font-size="10.2" fill="{p["cyan"]}" letter-spacing="1.2">MARK-50 &#183; JARVIS</text>'
         f'</g>'
-        # Left Typography
-        f'<text class="sgm fu" x="52" y="136" font-size="22" fill="{p["muted"]}" style="animation-delay:.15s">Hi, I&#39;m</text>'
-        f'<text class="sg fu" x="50" y="206" font-size="56" fill="url(#nameG)" letter-spacing="-1.2" style="animation-delay:.25s">Abhishek Kumar Sah</text>'
+        # Left Typography (Clean separation from right video & clean vertical rhythm)
+        f'<text class="sgm fu" x="52" y="128" font-size="22" fill="{p["muted"]}" style="animation-delay:.15s">Hi, I&#39;m</text>'
+        f'<text class="sg fu" x="52" y="188" font-size="48" fill="url(#nameG)" letter-spacing="-0.8" style="animation-delay:.25s">Abhishek Kumar Sah</text>'
         f'{role_svg}'
-        f'<text class="sgm fu" x="52" y="328" font-size="16" fill="{p["muted"]}" style="animation-delay:.45s">Architecting multi-portal Next.js platforms, Expo React Native apps &amp;</text>'
-        f'<text class="sgm fu" x="52" y="352" font-size="16" fill="{p["muted"]}" style="animation-delay:.5s">zero-plaintext FinTech &amp; HealthTech systems &#8212; built to survive load.</text>'
+        f'<text class="sgm fu" x="52" y="308" font-size="16" fill="{p["muted"]}" style="animation-delay:.45s">Architecting multi-portal Next.js platforms, Expo React Native apps &amp;</text>'
+        f'<text class="sgm fu" x="52" y="334" font-size="16" fill="{p["muted"]}" style="animation-delay:.5s">zero-plaintext FinTech &amp; HealthTech systems &#8212; built to survive load.</text>'
         f'{"".join(pills)}'
-        f'<text class="jb fi" x="52" y="506" font-size="11.5" fill="{p["faint"]}" letter-spacing="1.3" style="animation-delay:.9s">'
+        f'<text class="jb fi" x="52" y="504" font-size="11.5" fill="{p["faint"]}" letter-spacing="1.3" style="animation-delay:.9s">'
         f'<tspan fill="{p["gold"]}">STARK PROTOCOL &#183;</tspan> &#8220;I don&#39;t just ship UI. I armor the entire stack.&#8221;</text>'
         f'</g></svg>'
     )
@@ -464,15 +467,16 @@ def build_hero(p, d):
 # ---------------------------------------------------------------------------
 def build_protocol(p, d):
     defs_shell, rect_shell = panel_shell(1280, 520, p, "ap", "red", "cyan")
+    vx, vy, vw, vh = 28, 114, 520, 292
     proto_defs = (
         f'<linearGradient id="artF" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="artFB" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="amL" maskUnits="userSpaceOnUse" x="28" y="34" width="520" height="450">'
-        f'<rect x="28" y="34" width="520" height="450" rx="18" fill="url(#artF)"/></mask>'
-        f'<mask id="amB" maskUnits="userSpaceOnUse" x="28" y="34" width="520" height="450">'
-        f'<rect x="28" y="34" width="520" height="450" rx="18" fill="url(#artFB)"/></mask>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".05" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="amL" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
+        f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="16" fill="url(#artF)"/></mask>'
+        f'<mask id="amB" maskUnits="userSpaceOnUse" x="{vx}" y="{vy}" width="{vw}" height="{vh}">'
+        f'<rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="16" fill="url(#artFB)"/></mask>'
         f'<radialGradient id="warmP"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".28"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
     )
     pillar_svgs = []
@@ -498,7 +502,7 @@ def build_protocol(p, d):
         )
         py += 86
 
-    cap_anim = frame_sequence_svg(MEDIA["protocol_cap"], 28, 36, 520, 446)
+    cap_anim = frame_sequence_svg(MEDIA["protocol_cap"], 28, 114, 520, 292, preserve="xMidYMid meet")
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" '
@@ -507,10 +511,12 @@ def build_protocol(p, d):
         f'<defs>{base_styles()}{defs_shell}{proto_defs}</defs>'
         f'{rect_shell}'
         f'<circle cx="290" cy="270" r="230" fill="url(#warmP)" filter="url(#blur60)"/>'
-        # Left Real Animated Cap + Mjolnir Lightning Sequence
+        # Left Real Animated Cap + Mjolnir Lightning Sequence (Uncropped 16:9 HUD Viewport)
+        f'<rect x="28" y="108" width="520" height="304" rx="18" fill="{p["tile_fill"]}" stroke="{p["cyan"]}" stroke-opacity=".3"/>'
         f'<g mask="url(#amL)"><g mask="url(#amB)">{cap_anim}</g></g>'
-        f'<rect x="46" y="54" width="174" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["cyan"]}" stroke-opacity=".45"/>'
-        f'<text class="jbb" x="133" y="71" font-size="9.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">CAPTAIN &#215; MJOLNIR</text>'
+        f'<rect x="46" y="70" width="184" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["cyan"]}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="138" y="87" font-size="9.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">CAPTAIN &#215; MJOLNIR</text>'
+        f'<text class="jb" x="288" y="446" font-size="10.5" fill="{p["muted"]}" text-anchor="middle" letter-spacing="1.5">SECURITY SHIELD &#215; REAL-TIME THUNDER</text>'
         # Right Editorial Stack
         f'<g class="fu" style="animation-delay:.15s">'
         f'<text class="jbb" x="576" y="64" font-size="12" fill="{p["red"]}" letter-spacing="2.1">// MY AVENGERS PROTOCOL</text>'
@@ -544,13 +550,13 @@ def build_arsenal(p):
         f'<stop offset=".22" stop-color="{p["cyan"]}" stop-opacity=".30"/>'
         f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity=".02"/></linearGradient>'
         f'<linearGradient id="artM_L" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="artM_B" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="arMaskL" maskUnits="userSpaceOnUse" x="24" y="42" width="420" height="416">'
-        f'<rect x="24" y="42" width="420" height="416" fill="url(#artM_L)"/></mask>'
-        f'<mask id="arMaskB" maskUnits="userSpaceOnUse" x="24" y="42" width="420" height="416">'
-        f'<rect x="24" y="42" width="420" height="416" fill="url(#artM_B)"/></mask>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="arMaskL" maskUnits="userSpaceOnUse" x="24" y="160" width="420" height="174">'
+        f'<rect x="24" y="160" width="420" height="174" fill="url(#artM_L)"/></mask>'
+        f'<mask id="arMaskB" maskUnits="userSpaceOnUse" x="24" y="160" width="420" height="174">'
+        f'<rect x="24" y="160" width="420" height="174" fill="url(#artM_B)"/></mask>'
         f'<radialGradient id="repCore"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>'
         f'<stop offset=".35" stop-color="{p["cyan"]}" stop-opacity=".5"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
         f'<filter id="softb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'
@@ -588,7 +594,7 @@ def build_arsenal(p):
         ]
     )
 
-    im_blast = frame_sequence_svg(MEDIA["arsenal_im"], 24, 42, 420, 416)
+    im_blast = frame_sequence_svg(MEDIA["arsenal_im"], 24, 160, 420, 174, preserve="xMidYMid meet")
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" '
@@ -598,12 +604,13 @@ def build_arsenal(p):
         f'{rect_shell}'
         # Repulsor beam cone shooting from Iron Man's palm across the chips
         f'<g class="beam">'
-        f'<path d="M352 222 L1254 58 L1254 452 Z" fill="url(#beamG)"/>'
-        f'<path d="M352 222 L1254 128 L1254 378 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
+        f'<path d="M352 246 L1254 58 L1254 452 Z" fill="url(#beamG)"/>'
+        f'<path d="M352 246 L1254 128 L1254 378 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
         f'</g>'
-        # Real Animated Iron Man Repulsor Blast Sequence on Left
+        # Real Animated Iron Man Repulsor Blast Sequence on Left (Uncropped Wide Frame)
+        f'<rect x="24" y="154" width="420" height="186" rx="16" fill="{p["tile_fill"]}" stroke="{p["gold"]}" stroke-opacity=".3"/>'
         f'<g mask="url(#arMaskL)"><g mask="url(#arMaskB)">{im_blast}</g></g>'
-        f'<circle cx="352" cy="222" r="54" fill="url(#repCore)" class="beam"/>'
+        f'<circle cx="352" cy="246" r="54" fill="url(#repCore)" class="beam"/>'
         f'{dust}'
         # Header
         f'<g class="fu" style="animation-delay:.12s">'
@@ -766,7 +773,7 @@ def build_shield_id(p, d):
         f'<rect x="86" y="446" width="252" height="28" rx="8" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".14"/>'
         f'<text class="jbb" x="212" y="464" font-size="10.2" fill="#ffd23f" text-anchor="middle" letter-spacing="1.2">FULL STACK &amp; RN ARCHITECT</text>'
         f'<text class="jb" x="212" y="498" font-size="11" fill="#94a3b8" text-anchor="middle">NERDITIA &#183; NOIDA, INDIA</text>'
-        f'<text class="jb" x="212" y="520" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT 16 &#183; EXPO 58 &#183; NESTJS &#183; PG</text>'
+        f'<text class="jb" x="212" y="520" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT &#183; EXPO &#183; NESTJS &#183; POSTGRES</text>'
         f'<rect x="96" y="538" width="232" height="18" rx="4" fill="#ffffff" fill-opacity=".08"/>'
         f'<path d="M110 542v10M116 542v10M124 542v10M130 542v10M142 542v10M150 542v10M162 542v10M170 542v10M184 542v10M194 542v10M208 542v10M220 542v10M232 542v10M244 542v10M256 542v10M268 542v10M280 542v10M294 542v10M306 542v10" stroke="#94a3b8" stroke-width="2"/>'
         f'<rect class="foil" x="56" y="148" width="140" height="432" fill="url(#foilG)"/>'
@@ -810,11 +817,11 @@ def build_squad_domains(p):
 
     tiers = [
         ("LAYER 01 · CLIENTS & MEDIA", "IRON MAN & WANDA", "cyan",
-         "Next.js 16 (React 19 Compiler) · Expo SDK 58 (42 RN screens) · Three.js R3F · Web Audio Synth"),
+         "Next.js (React Compiler) · Expo (42 RN screens) · Three.js R3F · Web Audio Synth"),
         ("LAYER 02 · API, REAL-TIME & AUTH", "THOR & ROCKET", "blue",
-         "NestJS 10 (18 modules) · Express 5 (28 modules) · Socket.IO · @Sse() Streams · Jitsi WebRTC"),
+         "NestJS (18 modules) · Express (28 modules) · Socket.IO · @Sse() Streams · Jitsi WebRTC"),
         ("LAYER 03 · DATA, CRYPTO & LEDGER", "HULK & CAPTAIN", "green",
-         "PostgreSQL 16 (btree_gist, advisory locks) · Redis · MinIO S3 · AES-256-GCM AAD · PayU SHA-512"),
+         "PostgreSQL (btree_gist, advisory locks) · Redis · MinIO S3 · AES-256-GCM AAD · PayU SHA-512"),
     ]
     tier_svgs = []
     ty = 148
@@ -1033,15 +1040,16 @@ def build_connect(p):
         "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 440, p, "cn", "pink", "gold")
+    wx, wy, ww, wh = 113, 24, 350, 392
     cn_defs = (
         f'<linearGradient id="kf" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
         f'<linearGradient id="kfb" x1="0" y1="0" x2="0" y2="1">'
-        f'<stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="kmL" maskUnits="userSpaceOnUse" x="28" y="40" width="520" height="360">'
-        f'<rect x="28" y="40" width="520" height="360" rx="18" fill="url(#kf)"/></mask>'
-        f'<mask id="kmB" maskUnits="userSpaceOnUse" x="28" y="40" width="520" height="360">'
-        f'<rect x="28" y="40" width="520" height="360" rx="18" fill="url(#kfb)"/></mask>'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".02" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="kmL" maskUnits="userSpaceOnUse" x="{wx}" y="{wy}" width="{ww}" height="{wh}">'
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="18" fill="url(#kf)"/></mask>'
+        f'<mask id="kmB" maskUnits="userSpaceOnUse" x="{wx}" y="{wy}" width="{ww}" height="{wh}">'
+        f'<rect x="{wx}" y="{wy}" width="{ww}" height="{wh}" rx="18" fill="url(#kfb)"/></mask>'
         f'<radialGradient id="cGlow1"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
     )
 
@@ -1072,7 +1080,7 @@ def build_connect(p):
             f'</g>'
         )
 
-    wanda_anim = frame_sequence_svg(MEDIA["connect_wanda"], 28, 40, 520, 360)
+    wanda_anim = frame_sequence_svg(MEDIA["connect_wanda"], 113, 24, 350, 392, preserve="xMidYMid meet")
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" '

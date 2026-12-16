@@ -9,9 +9,9 @@
 
 <!-- ⚡ MARK-50 STARK-OS CINEMATIC HERO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=2">
-  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=3">
+  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/>
@@ -29,27 +29,27 @@
 
 <!-- 🪪 S.H.I.E.L.D. LEVEL-10 BIOMETRIC ID (REAL PHOTO) + MISSION DASHBOARD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=2">
-  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=3">
+  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- 🛡️ MY AVENGERS PROTOCOL (CAPTAIN AMERICA × MJOLNIR) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg?v=2">
-  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg?v=3">
+  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- 🔋 INFINITY TECH ARSENAL (IRON MAN REPULSOR BEAM) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg?v=2">
-  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg?v=3">
+  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg?v=3" width="100%"/>
 </picture>
 
 </div>
@@ -85,7 +85,7 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
       <img src="./assets/gifs/ironman-hud.gif" width="250" alt="Iron Man JARVIS HUD"/><br/>
       <b>🦾 IRON MAN · FULL STACK</b><br/>
       <sub><b>Ek Jyot Monorepo</b> (89 commits)</sub><br/>
-      <sub><code>Next.js 16</code> · <code>Express 5</code> · <code>MinIO S3</code> · <code>PayU</code></sub>
+      <sub><code>Next.js</code> · <code>Express</code> · <code>MinIO S3</code> · <code>PayU</code></sub>
     </td>
     <td align="center" width="33%">
       <img src="./assets/gifs/captain-worthy.gif" width="250" alt="Captain America Worthy"/><br/>
@@ -97,7 +97,7 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
       <img src="./assets/gifs/hulk-gladiator.gif" width="250" alt="Gladiator Hulk"/><br/>
       <b>💚 HULK · DB CONCURRENCY</b><br/>
       <sub><b>ArogyaDesk EMR</b> (45 commits · 217 tests)</sub><br/>
-      <sub><code>PostgreSQL GiST</code> · <code>NestJS 10</code> · <code>WebRTC</code></sub>
+      <sub><code>PostgreSQL GiST</code> · <code>NestJS</code> · <code>WebRTC</code></sub>
     </td>
   </tr>
   <tr>
@@ -111,13 +111,13 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
       <img src="./assets/gifs/rocket-gotg.gif" width="250" alt="Rocket Raccoon"/><br/>
       <b>🦝 ROCKET · MOBILE HARDWARE</b><br/>
       <sub><b>Ek Jyot Mobile</b> (20 commits · 42 screens)</sub><br/>
-      <sub><code>Expo SDK 58</code> · <code>RN 0.88</code> · <code>SecureStore</code></sub>
+      <sub><code>Expo</code> · <code>React Native</code> · <code>SecureStore</code></sub>
     </td>
     <td align="center" width="33%">
       <img src="./assets/gifs/wanda-chaos.gif" width="250" alt="Scarlet Witch Wanda Chaos Magic"/><br/>
       <b>🔮 WANDA · REALITY &amp; AUDIO UI</b><br/>
       <sub><b>Safar-e-90s</b> (52 commits · 792 tracks)</sub><br/>
-      <sub><code>React 19.3</code> · <code>Web Audio Synth</code> · <code>Canvas</code></sub>
+      <sub><code>React</code> · <code>Web Audio Synth</code> · <code>Canvas</code></sub>
     </td>
   </tr>
 </table>
@@ -126,7 +126,7 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <img src="./assets/gifs/strange-portal.gif" width="260" alt="Doctor Strange Eldritch Portal"/><br/>
 <b>⏳ DOCTOR STRANGE · MULTIVERSE AI &amp; TIME-STONE ROADMAP</b><br/>
-<sub><a href="https://abhi5heksah.in/"><b>abhisheksah_portfolio</b></a> (43 commits · Live 3D) — <code>Next.js 16</code> · <code>Three.js R3F</code> · <code>Framer Motion</code> · <code>Groq AI</code></sub>
+<sub><a href="https://abhi5heksah.in/"><b>abhisheksah_portfolio</b></a> (43 commits · Live 3D) — <code>Next.js</code> · <code>Three.js R3F</code> · <code>Framer Motion</code> · <code>Groq AI</code></sub>
 
 </div>
 
@@ -146,42 +146,42 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
     <td>🦾 <b>Iron Man</b></td>
     <td><b>Ek Jyot Monorepo</b></td>
     <td>Nerditia · Case Study</td>
-    <td><code>Next.js 16</code> <code>React 19</code> <code>Express 5</code> <code>Prisma 7</code> <code>MinIO</code></td>
+    <td><code>Next.js</code> <code>React</code> <code>Express</code> <code>Prisma</code> <code>MinIO</code></td>
     <td align="center"><b>89 commits</b> · 61 suites</td>
   </tr>
   <tr>
     <td>🔮 <b>Wanda</b></td>
     <td><b>Safar-e-90s (<code>safar</code>)</b></td>
     <td>Personal · Flagship</td>
-    <td><code>React 19.3</code> <code>TS 7</code> <code>Vite 8</code> <code>Web Audio</code> <code>Canvas</code></td>
+    <td><code>React</code> <code>TypeScript</code> <code>Vite</code> <code>Web Audio</code> <code>Canvas</code></td>
     <td align="center"><b>52 commits</b> · 792 tracks</td>
   </tr>
   <tr>
     <td>💚 <b>Hulk</b></td>
     <td><b>ArogyaDesk</b></td>
     <td>Personal · Flagship</td>
-    <td><code>Next.js 15</code> <code>NestJS 10</code> <code>PostgreSQL 16</code> <code>Redis</code> <code>WebRTC</code></td>
+    <td><code>Next.js</code> <code>NestJS</code> <code>PostgreSQL</code> <code>Redis</code> <code>WebRTC</code></td>
     <td align="center"><b>45 commits</b> · 217 tests</td>
   </tr>
   <tr>
     <td>⏳ <b>Dr. Strange</b></td>
     <td><a href="https://abhi5heksah.in/"><b>abhisheksah_portfolio</b></a></td>
     <td>Personal · Live</td>
-    <td><code>Next.js 16</code> <code>Three.js R3F</code> <code>Framer Motion</code> <code>Groq AI</code></td>
+    <td><code>Next.js</code> <code>Three.js R3F</code> <code>Framer Motion</code> <code>Groq AI</code></td>
     <td align="center"><b>43 commits</b> · Live 3D</td>
   </tr>
   <tr>
     <td>🛡️ <b>Capt. America</b></td>
     <td><b>DailyEarn Platform</b></td>
     <td>Nerditia · Case Study</td>
-    <td><code>Express 4</code> <code>PostgreSQL</code> <code>AES-256-GCM</code> <code>Tesseract OCR</code></td>
+    <td><code>Express</code> <code>PostgreSQL</code> <code>AES-256-GCM</code> <code>Tesseract OCR</code></td>
     <td align="center"><b>33 commits</b> · 7 workers</td>
   </tr>
   <tr>
     <td>🦝 <b>Rocket</b></td>
     <td><b>Ek Jyot Mobile</b></td>
     <td>Nerditia · Case Study</td>
-    <td><code>Expo SDK 58</code> <code>RN 0.88</code> <code>Expo Router</code> <code>Zustand 5</code></td>
+    <td><code>Expo</code> <code>React Native</code> <code>Expo Router</code> <code>Zustand</code></td>
     <td align="center"><b>20 commits</b> · 42 screens</td>
   </tr>
   <tr>
@@ -189,7 +189,7 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
     <td><a href="https://github.com/abhi5heksah/compli_sec"><b>CompliSec</b></a> · <a href="https://github.com/abhi5heksah/parlour_booking_system"><b>Parlour System</b></a></td>
     <td>Public · OSS</td>
     <td><code>Python</code> <code>Flask</code> <code>TypeScript</code> <code>MongoDB</code> <code>Nmap</code></td>
-    <td align="center"><b>Public</b> · <code>v1.0.0</code></td>
+    <td align="center"><b>Public</b> · OSS</td>
   </tr>
 </table>
 
@@ -199,14 +199,14 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 <br/>
 
 1. **Ek Jyot — Faith-Tech Marketplace Monorepo & Mobile App (89 + 20 commits)**
-   - **Portals & Shared UI:** User/Vendor Next.js 16.4 portal (`babel-plugin-react-compiler`, Tailwind v4), Admin Ops portal (TanStack Query v5, TanStack Table v8, Recharts, Zustand, Framer Motion), and shared `packages/ui` design system.
+   - **Portals & Shared UI:** User/Vendor Next.js portal (`babel-plugin-react-compiler`, Tailwind CSS), Admin Ops portal (TanStack Query, TanStack Table, Recharts, Zustand, Framer Motion), and shared `packages/ui` design system.
    - **Self-Hosted MinIO S3 Migration:** Dual public/private buckets, magic-byte MIME validation (JPEG/PNG/WebP/PDF/MP4/WebM), path-traversal sanitization, 15-min presigned URLs, native Node.js object migrator with SHA-256 manifest checks.
    - **PayU & Double-Entry Ledger:** SHA-512 forward/reverse hash verification (`crypto.timingSafeEqual`), S2S webhooks, versioned `PaymentPolicy` multi-installment schedules, 2-way settlement (`Commission`, `GST`, `TDS`), `VendorWallet` + `WalletLedgerEntry` reconciliation.
-   - **Mobile Companion (`Expo SDK 58 / RN 0.88.1`):** 42 Expo Router screens, `expo-secure-store` tokens, PayU `react-native-webview` callback interception, `expo-location`, `expo-notifications`, Material 3 light/dark themes.
+   - **Mobile Companion (`Expo / React Native`):** 42 Expo Router screens, `expo-secure-store` tokens, PayU `react-native-webview` callback interception, `expo-location`, `expo-notifications`, Material 3 light/dark themes.
 
 2. **DailyEarn — Survey, OCR KYC & Payout Platform (33 commits)**
    - **Applied Cryptography (`crypto.js`):** AES-256-GCM envelope encryption (`v1:{iv}:{authTag}:{ciphertext}`) with AAD binding (`${userId}:${field}`), HMAC-SHA256 blind indexing (`timingSafeEqual`), and UIDAI Verhoeff $D_5$ Aadhaar validation.
-   - **OCR & Fuzzy Payout Matching:** `tesseract.js` v7 + `sharp` preprocessing & auto-rotation, Jaro-Winkler + Levenshtein + Token Sort composite name matching for penny-drop/UPI payouts, and atomic `SELECT ... FOR UPDATE` redemptions with idempotency keys.
+   - **OCR & Fuzzy Payout Matching:** `tesseract.js` + `sharp` preprocessing & auto-rotation, Jaro-Winkler + Levenshtein + Token Sort composite name matching for penny-drop/UPI payouts, and atomic `SELECT ... FOR UPDATE` redemptions with idempotency keys.
    - **Automation & Exports:** SSE live badges, 7 scheduled workers (`waveScheduler`, `purgeSweeper`, `exportWorker`, etc.), streamed ZIP exports (`archiver` + SHA-256 manifest) and `pdfkit` reports.
 
 3. **ArogyaDesk — Clinical EMR & Telehealth Platform (45 commits)**
@@ -228,27 +228,27 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 🕸️ SQUAD DOMAIN RADAR & STARK ARCHITECTURE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg?v=2">
-  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg?v=3">
+  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- ⏳ BENCHMARKS & TIME-STONE ROADMAP -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg?v=2">
-  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg?v=3">
+  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- 📡 LIVE TELEMETRY, LANGUAGE MIX & TIMELINE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=2">
-  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=3">
+  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/><br/>
@@ -273,9 +273,9 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 🔮 WANDA CHAOS PORTAL · ASSEMBLE THE SQUAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg?v=2">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=2">
-  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg?v=2" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg?v=3">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=3">
+  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg?v=3" width="100%"/>
 </picture>
 
 <br/>
