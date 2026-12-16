@@ -1,17 +1,17 @@
 <!--
-  Avengers / Stark-HUD GitHub Profile for Abhishek Kumar Sah (@abhi5heksah).
-  Blends character-driven animated SVG storytelling with live GitHub API
-  telemetry generated daily by assets/generate.py + .github/workflows/*.yml.
-  Dark & light themes are served natively via <picture>.
+  J.A.R.V.I.S. // STARK MULTIVERSE COMMAND DECK — GitHub Profile for @abhi5heksah.
+  Blends real animated Marvel character scenes, Abhishek's real GitHub avatar on
+  a swinging S.H.I.E.L.D. clearance badge, and live GitHub REST API telemetry
+  generated daily by assets/generate.py + .github/workflows/*.yml.
 -->
 
 <div align="center">
 
-<!-- ⚡ STARK-OS HERO BANNER -->
+<!-- ⚡ MARK-50 STARK-OS CINEMATIC HERO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/hero-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg?v=2">
+  <img alt="Abhishek Kumar Sah — Full Stack & React Native Architect (Stark HUD Hero)" src="./assets/hero-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/>
@@ -23,37 +23,33 @@
 
 <br/><br/>
 
+<img src="./assets/gifs/avengers-assemble.gif" alt="Avengers Assemble 360" width="320"/>
+
+<br/><br/>
+
+<!-- 🪪 S.H.I.E.L.D. LEVEL-10 BIOMETRIC ID (REAL PHOTO) + MISSION DASHBOARD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/divider-squad-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-squad-light.svg">
-  <img alt="Avengers Squad Animated Emblem Divider" src="./assets/divider-squad-dark.svg" width="760"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg?v=2">
+  <img alt="S.H.I.E.L.D. Clearance Card with Real Photo and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/><br/>
 
-<!-- 🛡️ MY AVENGERS PROTOCOL -->
+<!-- 🛡️ MY AVENGERS PROTOCOL (CAPTAIN AMERICA × MJOLNIR) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg">
-  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/avengers-protocol-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/avengers-protocol-light.svg?v=2">
+  <img alt="My Avengers Protocol — How I Engineer Production Systems" src="./assets/avengers-protocol-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/><br/>
 
-<!-- 🔋 INFINITY TECH ARSENAL -->
+<!-- 🔋 INFINITY TECH ARSENAL (IRON MAN REPULSOR BEAM) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg">
-  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg" width="100%"/>
-</picture>
-
-<br/><br/>
-
-<!-- 🪪 S.H.I.E.L.D. CLEARANCE BADGE + MISSION DASHBOARD -->
-<picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/shield-id-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/shield-id-light.svg">
-  <img alt="S.H.I.E.L.D. ID Card and Avengers Mission Dashboard" src="./assets/shield-id-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/arsenal-stack-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/arsenal-stack-light.svg?v=2">
+  <img alt="Infinity Tech Arsenal — Production Tech Stack" src="./assets/arsenal-stack-dark.svg?v=2" width="100%"/>
 </picture>
 
 </div>
@@ -74,6 +70,65 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 - 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_portfolio`).
 - 🛡️ **Zero-Plaintext & Concurrency:** AES-256-GCM (AAD) envelope encryption, HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusions, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, and self-hosted MinIO S3.
 - 🧭 **Explore Docs:** [Projects Deep-Dive](./PROJECTS.md) · [Skills Matrix](./SKILLS.md) · [Roadmap](./ROADMAP.md) · [Certifications](./CERTIFICATIONS.md) · [Writing](./BLOG.md) · [Open Source](./OPEN_SOURCE.md) · [FAQs](./FAQS.md) · [Contact](./CONTACT.md)
+
+---
+
+## 🎬 Avengers Multiverse Command Deck
+
+<div align="center">
+
+*Each Marvel Avenger commands a real production engineering domain across my stack.*
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/ironman-hud.gif" width="250" alt="Iron Man JARVIS HUD"/><br/>
+      <b>🦾 IRON MAN · FULL STACK</b><br/>
+      <sub><b>Ek Jyot Monorepo</b> (89 commits)</sub><br/>
+      <sub><code>Next.js 16</code> · <code>Express 5</code> · <code>MinIO S3</code> · <code>PayU</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/captain-worthy.gif" width="250" alt="Captain America Worthy"/><br/>
+      <b>🛡️ CAPTAIN AMERICA · SECURITY</b><br/>
+      <sub><b>DailyEarn Platform</b> (33 commits)</sub><br/>
+      <sub><code>AES-256-GCM AAD</code> · <code>Blind Index</code> · <code>OCR</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/hulk-gladiator.gif" width="250" alt="Gladiator Hulk"/><br/>
+      <b>💚 HULK · DB CONCURRENCY</b><br/>
+      <sub><b>ArogyaDesk EMR</b> (45 commits · 217 tests)</sub><br/>
+      <sub><code>PostgreSQL GiST</code> · <code>NestJS 10</code> · <code>WebRTC</code></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/thor-thunder.gif" width="250" alt="Thor Infinity War Lightning"/><br/>
+      <b>⚡ THOR · REAL-TIME &amp; SECOPS</b><br/>
+      <sub><b>SyncHub</b> &amp; <a href="https://github.com/abhi5heksah/compli_sec"><b>CompliSec</b></a></sub><br/>
+      <sub><code>Go</code> · <code>@Sse()</code> · <code>Socket.IO</code> · <code>Nmap/Nikto</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/rocket-gotg.gif" width="250" alt="Rocket Raccoon"/><br/>
+      <b>🦝 ROCKET · MOBILE HARDWARE</b><br/>
+      <sub><b>Ek Jyot Mobile</b> (20 commits · 42 screens)</sub><br/>
+      <sub><code>Expo SDK 58</code> · <code>RN 0.88</code> · <code>SecureStore</code></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="./assets/gifs/wanda-chaos.gif" width="250" alt="Scarlet Witch Wanda Chaos Magic"/><br/>
+      <b>🔮 WANDA · REALITY &amp; AUDIO UI</b><br/>
+      <sub><b>Safar-e-90s</b> (52 commits · 792 tracks)</sub><br/>
+      <sub><code>React 19.3</code> · <code>Web Audio Synth</code> · <code>Canvas</code></sub>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<img src="./assets/gifs/strange-portal.gif" width="260" alt="Doctor Strange Eldritch Portal"/><br/>
+<b>⏳ DOCTOR STRANGE · MULTIVERSE AI &amp; TIME-STONE ROADMAP</b><br/>
+<sub><a href="https://abhi5heksah.in/"><b>abhisheksah_portfolio</b></a> (43 commits · Live 3D) — <code>Next.js 16</code> · <code>Three.js R3F</code> · <code>Framer Motion</code> · <code>Groq AI</code></sub>
+
+</div>
 
 ---
 
@@ -173,27 +228,27 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <!-- 🕸️ SQUAD DOMAIN RADAR & STARK ARCHITECTURE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg">
-  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/squad-domains-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/squad-domains-light.svg?v=2">
+  <img alt="Avengers Squad Domain Radar and Stark Production Architecture" src="./assets/squad-domains-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- ⏳ BENCHMARKS & TIME-STONE ROADMAP -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg">
-  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/benchmarks-roadmap-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/benchmarks-roadmap-light.svg?v=2">
+  <img alt="Verified Engineering Benchmarks and Doctor Strange Time-Stone Roadmap" src="./assets/benchmarks-roadmap-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/><br/>
 
 <!-- 📡 LIVE TELEMETRY, LANGUAGE MIX & TIMELINE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg">
-  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/telemetry-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg?v=2">
+  <img alt="Live GitHub Repo Telemetry, Language Mix Treemap and Engineering Timeline" src="./assets/telemetry-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/><br/>
@@ -216,11 +271,11 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <br/><br/>
 
-<!-- 🔮 ASSEMBLE THE SQUAD / LET'S CONNECT -->
+<!-- 🔮 WANDA CHAOS PORTAL · ASSEMBLE THE SQUAD -->
 <picture>
-  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg">
-  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg" width="100%"/>
+  <source media="(prefers-color-scheme: dark)"  srcset="./assets/connect-dark.svg?v=2">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/connect-light.svg?v=2">
+  <img alt="Avengers Assemble — Connect with Abhishek Kumar Sah" src="./assets/connect-dark.svg?v=2" width="100%"/>
 </picture>
 
 <br/>
@@ -239,7 +294,11 @@ focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Ze
 
 <br/><br/>
 
+<img src="./assets/gifs/tony-chibi.gif" alt="Tony Stark pixel chibi suit up" width="90"/>
+
+<br/>
+
 <b>Avengers Assemble — keep building, keep shipping. 🦾🛡️⚡</b><br/>
-<sub>Custom Marvel-themed SVG instruments generated from live GitHub API data by <a href="./assets/generate.py"><code>assets/generate.py</code></a>, refreshed daily via GitHub Actions (<a href="./.github/workflows/profile-assets.yml">assets</a> · <a href="./.github/workflows/profile-3d.yml">3D skyline</a> · <a href="./.github/workflows/main.yml">snake</a>).</sub>
+<sub>Custom Marvel-themed SVG instruments &amp; animated scenes generated from live GitHub API data by <a href="./assets/generate.py"><code>assets/generate.py</code></a>, refreshed daily via GitHub Actions (<a href="./.github/workflows/profile-assets.yml">assets</a> · <a href="./.github/workflows/profile-3d.yml">3D skyline</a> · <a href="./.github/workflows/main.yml">snake</a>).</sub>
 
 </div>

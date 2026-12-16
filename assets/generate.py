@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Self-hosted Marvel-themed GitHub Profile Dashboard Generator for @abhi5heksah.
+Self-hosted Avengers / Stark-HUD GitHub Profile Dashboard Generator for @abhi5heksah.
 
 Fuses live GitHub REST API telemetry (public repos, followers, languages, CI,
-commit ages) + verified production case-study facts with custom animated Marvel
-vector artwork & Stark-HUD panels in matching Dark and Light variants.
+commit ages) + verified production case studies with REAL multi-frame animated
+Marvel character scenes, Abhishek's real GitHub profile photo on a swinging
+S.H.I.E.L.D. clearance ID card, and holographic Stark HUD instrumentation.
 
 Stdlib only. Falls back cleanly to verified baselines if offline/rate-limited.
 """
@@ -14,16 +15,18 @@ import os
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facts  # noqa: E402
 import fonts  # noqa: E402
 import marvel_art  # noqa: E402
+import media_frames  # noqa: E402
 
 OWNER = facts.OWNER
 OUT = Path(__file__).resolve().parent
+MEDIA = media_frames.MEDIA
 TOKEN = (
     os.environ.get("GH_PROFILE_TOKEN")
     or os.environ.get("GITHUB_TOKEN")
@@ -38,8 +41,8 @@ NOW = datetime.now(timezone.utc)
 # ---------------------------------------------------------------------------
 DARK = dict(
     bg="#0b0d13",
-    panel_top="#171b28",
-    panel_bot="#12151f",
+    panel_top="#151926",
+    panel_bot="#0e111a",
     card="#171b28",
     tile="#1d2233",
     border="#272e42",
@@ -54,15 +57,15 @@ DARK = dict(
     green="#2fd48a",
     pink="#ff4d94",
     dot_opacity="0.05",
-    tile_fill="rgba(255,255,255,0.03)",
-    bar_bg="rgba(255,255,255,0.05)",
-    shadow_op="0.55",
+    tile_fill="rgba(255,255,255,0.035)",
+    bar_bg="rgba(255,255,255,0.06)",
+    shadow_op="0.62",
 )
 
 LIGHT = dict(
     bg="#f4f6fb",
     panel_top="#ffffff",
-    panel_bot="#eef2fa",
+    panel_bot="#edf2fa",
     card="#ffffff",
     tile="#f7f9fe",
     border="#d4dce9",
@@ -77,10 +80,11 @@ LIGHT = dict(
     green="#059669",
     pink="#db2777",
     dot_opacity="0.06",
-    tile_fill="rgba(15,23,42,0.03)",
-    bar_bg="rgba(15,23,42,0.07)",
-    shadow_op="0.16",
+    tile_fill="rgba(15,23,42,0.035)",
+    bar_bg="rgba(15,23,42,0.08)",
+    shadow_op="0.18",
 )
+
 
 # ---------------------------------------------------------------------------
 # GitHub REST API Client
@@ -148,15 +152,15 @@ def gather():
     """Collect live GitHub data with verified offline fallbacks."""
     data = {
         "followers": 8,
-        "public_repos": 39,
+        "public_repos": 41,
         "stars_total": 0,
         "lang_bytes": {
             "TypeScript": 480000,
             "JavaScript": 210000,
-            "Python": 65000,
+            "Dart": 108000,
+            "Python": 85000,
+            "CSS": 66000,
             "HTML": 45000,
-            "CSS": 38000,
-            "Dart": 32000,
             "Go": 24000,
         },
         "ci": {},
@@ -218,7 +222,7 @@ def gather():
 
 
 # ---------------------------------------------------------------------------
-# Shared SVG Helpers
+# Shared SVG & SMIL Frame-Animation Helpers
 # ---------------------------------------------------------------------------
 def esc(s):
     return (
@@ -228,6 +232,44 @@ def esc(s):
         .replace(">", "&gt;")
         .replace('"', "&quot;")
     )
+
+
+def frame_sequence_svg(seq, x, y, w, h, preserve="xMidYMid slice"):
+    """Emit a smooth SMIL discrete-opacity looping sequence of real JPEG frames."""
+    frames = seq["frames"]
+    dur = seq["dur"]
+    n = len(frames)
+    if n == 0:
+        return ""
+    if n == 1:
+        return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/jpeg;base64,{frames[0]}" preserveAspectRatio="{preserve}"/>'
+
+    out = []
+    # Base static fallback frame underneath so frame 0 is always painted
+    out.append(
+        f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/jpeg;base64,{frames[0]}" preserveAspectRatio="{preserve}"/>'
+    )
+    for i in range(1, n):
+        t0 = i / n
+        t1 = (i + 1) / n
+        if i < n - 1:
+            anim = (
+                f'<animate attributeName="opacity" calcMode="discrete" '
+                f'values="0;1;0" keyTimes="0;{t0:.4f};{t1:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
+            )
+            op = "0"
+        else:
+            anim = (
+                f'<animate attributeName="opacity" calcMode="discrete" '
+                f'values="0;1" keyTimes="0;{t0:.4f}" dur="{dur}s" repeatCount="indefinite"/>'
+            )
+            op = "0"
+        out.append(
+            f'<g opacity="{op}">{anim}'
+            f'<image x="{x}" y="{y}" width="{w}" height="{h}" '
+            f'href="data:image/jpeg;base64,{frames[i]}" preserveAspectRatio="{preserve}"/></g>'
+        )
+    return "".join(out)
 
 
 def base_styles(extra=""):
@@ -242,8 +284,8 @@ def base_styles(extra=""):
         "@keyframes fadeIn{from{opacity:0}to{opacity:1}}\n"
         "@keyframes fadeL{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}\n"
         "@keyframes spin{to{transform:rotate(360deg)}}\n"
-        "@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}\n"
-        "@keyframes gp{0%,100%{opacity:.38}50%{opacity:.82}}\n"
+        "@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}\n"
+        "@keyframes gp{0%,100%{opacity:.38}50%{opacity:.85}}\n"
         "@keyframes bl{0%,50%{opacity:1}50.01%,100%{opacity:0}}\n"
         ".fu{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}\n"
         ".fi{animation:fadeIn .7s ease both}\n"
@@ -258,15 +300,27 @@ def base_styles(extra=""):
     )
 
 
+def hud_corners(w, h, color, inset=14, L=20):
+    """Stark-HUD targeting corner brackets."""
+    return (
+        f'<g fill="none" stroke="{color}" stroke-width="1.8" stroke-opacity="0.55" stroke-linecap="square">'
+        f'<path d="M{inset} {inset+L}V{inset}H{inset+L}"/>'
+        f'<path d="M{w-inset-L} {inset}H{w-inset}V{inset+L}"/>'
+        f'<path d="M{inset} {h-inset-L}V{h-inset}H{inset+L}"/>'
+        f'<path d="M{w-inset-L} {h-inset}H{w-inset}V{h-inset-L}"/>'
+        f'</g>'
+    )
+
+
 def panel_shell(w, h, p, pid, c1="cyan", c2="red"):
     dot_fill = "#ffffff" if p is DARK else "#0f172a"
     return (
         f'<linearGradient id="{pid}p" x1="0" y1="0" x2="0" y2="1">'
         f'<stop offset="0" stop-color="{p["panel_top"]}"/><stop offset="1" stop-color="{p["panel_bot"]}"/></linearGradient>'
         f'<linearGradient id="{pid}e" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{p[c1]}" stop-opacity=".6"/>'
+        f'<stop offset="0" stop-color="{p[c1]}" stop-opacity=".65"/>'
         f'<stop offset=".5" stop-color="{p["border"]}"/>'
-        f'<stop offset="1" stop-color="{p[c2]}" stop-opacity=".55"/></linearGradient>'
+        f'<stop offset="1" stop-color="{p[c2]}" stop-opacity=".6"/></linearGradient>'
         f'<pattern id="{pid}d" width="24" height="24" patternUnits="userSpaceOnUse">'
         f'<circle cx="12" cy="12" r=".9" fill="{dot_fill}" fill-opacity="{p["dot_opacity"]}"/></pattern>'
         f'<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">'
@@ -275,12 +329,13 @@ def panel_shell(w, h, p, pid, c1="cyan", c2="red"):
         f'<filter id="blur60" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>',
         f'<rect width="{w}" height="{h}" rx="24" fill="url(#{pid}p)"/>'
         f'<rect width="{w}" height="{h}" rx="24" fill="url(#{pid}d)"/>'
-        f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="23.25" fill="none" stroke="url(#{pid}e)" stroke-width="1.5"/>',
+        f'<rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="23.25" fill="none" stroke="url(#{pid}e)" stroke-width="1.5"/>'
+        f'{hud_corners(w, h, p[c1])}',
     )
 
 
 # ---------------------------------------------------------------------------
-# 1. HERO BANNER (1280 x 560) — Stark HUD + Iron Man Vector + Cycling Roles
+# 1. HERO BANNER (1280 x 560) — Real Animated Iron Man Mark-50 Suit-Up + HUD
 # ---------------------------------------------------------------------------
 def build_hero(p, d):
     extra = (
@@ -291,14 +346,23 @@ def build_hero(p, d):
         "@keyframes rise{0%{transform:translateY(0);opacity:0}18%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-110px);opacity:0}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 560, p, "h", "cyan", "red")
-    grad_name = (
+    hero_defs = (
         f'<linearGradient id="nameG" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">'
         f'<stop offset="0" stop-color="{p["cyan"]}"/><stop offset=".5" stop-color="{p["gold"]}"/>'
         f'<stop offset="1" stop-color="{p["red"]}"/>'
         f'<animateTransform attributeName="gradientTransform" type="translate" values="-.25 0;.25 0;-.25 0" dur="7s" repeatCount="indefinite"/>'
         f'</linearGradient>'
+        f'<linearGradient id="vfadeL" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".24" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<linearGradient id="vfadeB" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="vmaskL" maskUnits="userSpaceOnUse" x="688" y="28" width="556" height="500">'
+        f'<rect x="688" y="28" width="556" height="500" fill="url(#vfadeL)"/></mask>'
+        f'<mask id="vmaskB" maskUnits="userSpaceOnUse" x="688" y="28" width="556" height="500">'
+        f'<rect x="688" y="28" width="556" height="500" fill="url(#vfadeB)"/></mask>'
         f'<radialGradient id="auraC"><stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".24"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
         f'<radialGradient id="auraR"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
+        f'<clipPath id="cardClip"><rect width="1280" height="560" rx="24"/></clipPath>'
     )
     roles = [
         ("Full Stack &amp; React Native Architect", p["cyan"], "0s"),
@@ -323,7 +387,7 @@ def build_hero(p, d):
     pills = []
     px = 52
     for val, lbl, col in stats:
-        w = 136 if len(val) <= 4 else 148
+        w = 138 if len(val) <= 4 else 150
         pills.append(
             f'<g class="fu" style="animation-delay:.7s">'
             f'<rect x="{px}" y="392" width="{w}" height="68" rx="14" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
@@ -337,25 +401,36 @@ def build_hero(p, d):
     particles = "".join(
         f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{col}" class="chakra" style="animation-delay:{dl}"/>'
         for cx, cy, r, col, dl in [
-            (790, 460, 2.5, p["cyan"], "0s"),
-            (850, 480, 3.0, p["gold"], "1.1s"),
-            (1080, 470, 2.2, p["cyan"], "2.3s"),
-            (1140, 450, 2.8, p["red"], "0.7s"),
-            (920, 490, 2.0, p["gold"], "3.1s"),
+            (780, 470, 2.5, p["cyan"], "0s"),
+            (850, 490, 3.0, p["gold"], "1.1s"),
+            (1130, 460, 2.2, p["cyan"], "2.3s"),
+            (1180, 440, 2.8, p["red"], "0.7s"),
+            (930, 495, 2.0, p["gold"], "3.1s"),
         ]
     )
+
+    video_block = frame_sequence_svg(MEDIA["hero_im"], 716, 32, 520, 492)
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" '
         f'role="img" aria-label="Abhishek Kumar Sah — Stark HUD Hero">'
         f'<title>Abhishek Kumar Sah — Full Stack &amp; React Native Developer</title>'
-        f'<defs>{base_styles(extra)}{defs_shell}{grad_name}</defs>'
+        f'<defs>{base_styles(extra)}{defs_shell}{hero_defs}</defs>'
+        f'<g clip-path="url(#cardClip)">'
         f'{rect_shell}'
         f'<g filter="url(#blur60)">'
         f'<circle cx="240" cy="140" r="190" fill="url(#auraR)"/>'
-        f'<circle cx="960" cy="290" r="230" fill="url(#auraC)"/>'
+        f'<circle cx="980" cy="290" r="240" fill="url(#auraC)"/>'
         f'</g>'
         f'{marvel_art.avengers_crest(310, 320, scale=1.55, color=p["cyan"], opacity="0.045")}'
+        # Real Animated Mark-50 Iron Man Suit-Up Video Sequence on Right
+        f'<g mask="url(#vmaskL)"><g mask="url(#vmaskB)">{video_block}</g></g>'
+        # JARVIS Holographic Targeting Reticle Overlaid Beside Iron Man
+        f'<g opacity="0.55">'
+        f'<circle cx="976" cy="278" r="208" fill="none" stroke="{p["cyan"]}" stroke-width="1" stroke-dasharray="16 10 4 10" class="spin2"/>'
+        f'<circle cx="976" cy="278" r="180" fill="none" stroke="{p["gold"]}" stroke-width="1.2" stroke-dasharray="36 22" class="spin"/>'
+        f'</g>'
+        f'{particles}'
         # Top Stark-OS Terminal Pill
         f'<g class="fi">'
         f'<rect x="52" y="40" width="520" height="36" rx="10" fill="{p["tile_fill"]}" stroke="{p["border"]}"/>'
@@ -365,55 +440,41 @@ def build_hero(p, d):
         f'<text class="jb" x="128" y="62" font-size="12" fill="{p["muted"]}">jarvis@stark-tower:~$ assemble --profile abhi5heksah</text>'
         f'<rect x="514" y="50" width="7" height="15" fill="{p["cyan"]}" class="blink"/>'
         f'</g>'
-        # Right-top HUD tag
+        # Top-Right MARK-50 LIVE indicator
         f'<g class="fi">'
-        f'<rect x="1032" y="40" width="196" height="32" rx="16" fill="{p["cyan"]}" fill-opacity=".09" stroke="{p["cyan"]}" stroke-opacity=".38"/>'
+        f'<rect x="1032" y="40" width="196" height="32" rx="16" fill="{p["card"]}" fill-opacity=".82" stroke="{p["cyan"]}" stroke-opacity=".48"/>'
         f'<circle cx="1050" cy="56" r="4.5" fill="{p["green"]}"><animate attributeName="opacity" values="1;.25;1" dur="1.7s" repeatCount="indefinite"/></circle>'
-        f'<text class="jbb" x="1064" y="60" font-size="10.2" fill="{p["cyan"]}" letter-spacing="1.2">STARK-OS &#183; MARK-85</text>'
+        f'<text class="jbb" x="1064" y="60" font-size="10.2" fill="{p["cyan"]}" letter-spacing="1.2">MARK-50 &#183; JARVIS</text>'
         f'</g>'
         # Left Typography
         f'<text class="sgm fu" x="52" y="136" font-size="22" fill="{p["muted"]}" style="animation-delay:.15s">Hi, I&#39;m</text>'
-        f'<text class="sg fu" x="50" y="206" font-size="58" fill="url(#nameG)" letter-spacing="-1.2" style="animation-delay:.25s">Abhishek Kumar Sah</text>'
+        f'<text class="sg fu" x="50" y="206" font-size="56" fill="url(#nameG)" letter-spacing="-1.2" style="animation-delay:.25s">Abhishek Kumar Sah</text>'
         f'{role_svg}'
         f'<text class="sgm fu" x="52" y="328" font-size="16" fill="{p["muted"]}" style="animation-delay:.45s">Architecting multi-portal Next.js platforms, Expo React Native apps &amp;</text>'
         f'<text class="sgm fu" x="52" y="352" font-size="16" fill="{p["muted"]}" style="animation-delay:.5s">zero-plaintext FinTech &amp; HealthTech systems &#8212; built to survive load.</text>'
         f'{"".join(pills)}'
         f'<text class="jb fi" x="52" y="506" font-size="11.5" fill="{p["faint"]}" letter-spacing="1.3" style="animation-delay:.9s">'
         f'<tspan fill="{p["gold"]}">STARK PROTOCOL &#183;</tspan> &#8220;I don&#39;t just ship UI. I armor the entire stack.&#8221;</text>'
-        # Right Hero Character: Iron Man Vector + Particles
-        f'{particles}'
-        f'<g class="float">{marvel_art.iron_man_hero(978, 304, scale=1.08, p=p)}</g>'
-        f'</svg>'
+        f'</g></svg>'
     )
 
 
 # ---------------------------------------------------------------------------
-# 2. ANIMATED MARVEL SQUAD DIVIDER (760 x 92)
-# ---------------------------------------------------------------------------
-def build_divider(p):
-    defs_shell, _ = panel_shell(760, 92, p, "dv", "cyan", "gold")
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 92" width="760" height="92" '
-        f'role="img" aria-label="Avengers Squad Emblem Bar">'
-        f'<defs>{base_styles()}{defs_shell}</defs>'
-        f'<line x1="28" y1="46" x2="732" y2="46" stroke="{p["border"]}" stroke-width="2" stroke-dasharray="6 6"/>'
-        f'<circle cx="28" cy="46" r="4" fill="{p["cyan"]}"/>'
-        f'<circle cx="732" cy="46" r="4" fill="{p["red"]}"/>'
-        f'<g class="float" style="animation-delay:0s">{marvel_art.arc_reactor(110, 46, r=24, p=p, spin=True)}</g>'
-        f'<g class="float" style="animation-delay:.3s">{marvel_art.captain_shield(220, 46, r=23, p=p)}</g>'
-        f'<g class="float" style="animation-delay:.6s" transform="translate(330,44) scale(0.45)">{marvel_art.thor_mjolnir(0, -14, scale=1.0, p=p)}</g>'
-        f'<g class="float" style="animation-delay:.9s" transform="translate(440,46) scale(0.46)">{marvel_art.hulk_gamma(0, 0, scale=1.0, p=p)}</g>'
-        f'<g class="float" style="animation-delay:1.2s" transform="translate(550,46) scale(0.48)">{marvel_art.rocket_crest(0, 0, scale=1.0, p=p)}</g>'
-        f'<g class="float" style="animation-delay:1.5s" transform="translate(656,46) scale(0.42)">{marvel_art.wanda_chaos(0, 0, scale=1.0, p=p)}</g>'
-        f'</svg>'
-    )
-
-
-# ---------------------------------------------------------------------------
-# 3. MY AVENGERS PROTOCOL (1280 x 520) — Like Megha's ninja-way.svg
+# 2. MY AVENGERS PROTOCOL (1280 x 520) — Real Animated Cap + Mjolnir Lightning
 # ---------------------------------------------------------------------------
 def build_protocol(p, d):
     defs_shell, rect_shell = panel_shell(1280, 520, p, "ap", "red", "cyan")
+    proto_defs = (
+        f'<linearGradient id="artF" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<linearGradient id="artFB" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".90" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="amL" maskUnits="userSpaceOnUse" x="28" y="34" width="520" height="450">'
+        f'<rect x="28" y="34" width="520" height="450" rx="18" fill="url(#artF)"/></mask>'
+        f'<mask id="amB" maskUnits="userSpaceOnUse" x="28" y="34" width="520" height="450">'
+        f'<rect x="28" y="34" width="520" height="450" rx="18" fill="url(#artFB)"/></mask>'
+        f'<radialGradient id="warmP"><stop offset="0" stop-color="{p["blue"]}" stop-opacity=".28"/><stop offset="1" stop-color="{p["blue"]}" stop-opacity="0"/></radialGradient>'
+    )
     pillar_svgs = []
     py = 176
     for i, pil in enumerate(facts.HERO_PILLARS):
@@ -437,17 +498,19 @@ def build_protocol(p, d):
         )
         py += 86
 
+    cap_anim = frame_sequence_svg(MEDIA["protocol_cap"], 28, 36, 520, 446)
+
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520" '
         f'role="img" aria-label="My Avengers Protocol">'
         f'<title>My Avengers Protocol — How I Engineer</title>'
-        f'<defs>{base_styles()}{defs_shell}'
-        f'<radialGradient id="warmP"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
-        f'</defs>'
+        f'<defs>{base_styles()}{defs_shell}{proto_defs}</defs>'
         f'{rect_shell}'
         f'<circle cx="290" cy="270" r="230" fill="url(#warmP)" filter="url(#blur60)"/>'
-        # Left Squad Montage
-        f'{marvel_art.squad_montage(286, 260, p=p)}'
+        # Left Real Animated Cap + Mjolnir Lightning Sequence
+        f'<g mask="url(#amL)"><g mask="url(#amB)">{cap_anim}</g></g>'
+        f'<rect x="46" y="54" width="174" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["cyan"]}" stroke-opacity=".45"/>'
+        f'<text class="jbb" x="133" y="71" font-size="9.5" fill="{p["cyan"]}" text-anchor="middle" letter-spacing="1.2">CAPTAIN &#215; MJOLNIR</text>'
         # Right Editorial Stack
         f'<g class="fu" style="animation-delay:.15s">'
         f'<text class="jbb" x="576" y="64" font-size="12" fill="{p["red"]}" letter-spacing="2.1">// MY AVENGERS PROTOCOL</text>'
@@ -463,7 +526,7 @@ def build_protocol(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 4. INFINITY TECH ARSENAL (1280 x 500) — Like Megha's jutsu-stack.svg
+# 3. INFINITY TECH ARSENAL (1280 x 500) — Real Animated Iron Man Repulsor Beam
 # ---------------------------------------------------------------------------
 def build_arsenal(p):
     extra = (
@@ -475,6 +538,23 @@ def build_arsenal(p):
         "@keyframes drift{0%{transform:translate(0,0);opacity:0}18%{opacity:.75}85%{opacity:.5}100%{transform:translate(46px,-26px);opacity:0}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 500, p, "ar", "gold", "cyan")
+    ar_defs = (
+        f'<linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#ffe9b0" stop-opacity=".85"/>'
+        f'<stop offset=".22" stop-color="{p["cyan"]}" stop-opacity=".30"/>'
+        f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity=".02"/></linearGradient>'
+        f'<linearGradient id="artM_L" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".68" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<linearGradient id="artM_B" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="arMaskL" maskUnits="userSpaceOnUse" x="24" y="42" width="420" height="416">'
+        f'<rect x="24" y="42" width="420" height="416" fill="url(#artM_L)"/></mask>'
+        f'<mask id="arMaskB" maskUnits="userSpaceOnUse" x="24" y="42" width="420" height="416">'
+        f'<rect x="24" y="42" width="420" height="416" fill="url(#artM_B)"/></mask>'
+        f'<radialGradient id="repCore"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/>'
+        f'<stop offset=".35" stop-color="{p["cyan"]}" stop-opacity=".5"/><stop offset="1" stop-color="{p["cyan"]}" stop-opacity="0"/></radialGradient>'
+        f'<filter id="softb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'
+    )
 
     chips = []
     cols = 3
@@ -490,7 +570,7 @@ def build_arsenal(p):
         delay = f"{0.25 + idx * 0.045:.2f}s"
         chips.append(
             f'<g class="chip" style="animation-delay:{delay}">'
-            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".45" stroke-width="1.3"/>'
+            f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}" rx="12" fill="{p["card"]}" fill-opacity=".86" stroke="{col}" stroke-opacity=".48" stroke-width="1.3"/>'
             f'<circle cx="{x+18}" cy="{y+23}" r="4.5" fill="{col}"/>'
             f'<text class="sg" x="{x+32}" y="{y+28}" font-size="14" fill="{p["ink"]}">{esc(tech)}</text>'
             f'<text class="jb" x="{x+cw-12}" y="{y+27}" font-size="9" fill="{p["muted"]}" text-anchor="end" letter-spacing="0.8">{esc(hero)}</text>'
@@ -508,26 +588,22 @@ def build_arsenal(p):
         ]
     )
 
+    im_blast = frame_sequence_svg(MEDIA["arsenal_im"], 24, 42, 420, 416)
+
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 500" width="1280" height="500" '
         f'role="img" aria-label="Infinity Tech Arsenal">'
         f'<title>Infinity Tech Arsenal — Production Stack</title>'
-        f'<defs>{base_styles(extra)}{defs_shell}'
-        f'<linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{p["cyan"]}" stop-opacity=".72"/>'
-        f'<stop offset=".25" stop-color="{p["gold"]}" stop-opacity=".22"/>'
-        f'<stop offset="1" stop-color="{p["cyan"]}" stop-opacity=".02"/></linearGradient>'
-        f'<filter id="softb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>'
-        f'</defs>'
+        f'<defs>{base_styles(extra)}{defs_shell}{ar_defs}</defs>'
         f'{rect_shell}'
-        # Repulsor beam cone
+        # Repulsor beam cone shooting from Iron Man's palm across the chips
         f'<g class="beam">'
-        f'<path d="M292 256 L1254 68 L1254 458 Z" fill="url(#beamG)"/>'
-        f'<path d="M292 256 L1254 134 L1254 380 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
+        f'<path d="M352 222 L1254 58 L1254 452 Z" fill="url(#beamG)"/>'
+        f'<path d="M352 222 L1254 128 L1254 378 Z" fill="url(#beamG)" opacity=".55" filter="url(#softb)"/>'
         f'</g>'
-        # Iron Man Gauntlet + Rocket Crest on Left
-        f'{marvel_art.rocket_crest(150, 130, scale=0.82, p=p)}'
-        f'{marvel_art.stark_repulsor_gauntlet(234, 256, scale=1.08, p=p)}'
+        # Real Animated Iron Man Repulsor Blast Sequence on Left
+        f'<g mask="url(#arMaskL)"><g mask="url(#arMaskB)">{im_blast}</g></g>'
+        f'<circle cx="352" cy="222" r="54" fill="url(#repCore)" class="beam"/>'
         f'{dust}'
         # Header
         f'<g class="fu" style="animation-delay:.12s">'
@@ -542,7 +618,7 @@ def build_arsenal(p):
 
 
 # ---------------------------------------------------------------------------
-# 5. SWINGING S.H.I.E.L.D. ID + LIVE MISSION DASHBOARD (1280 x 620)
+# 4. SWINGING S.H.I.E.L.D. ID (REAL GITHUB PHOTO!) + LIVE DASHBOARD (1280 x 620)
 # ---------------------------------------------------------------------------
 def build_shield_id(p, d):
     extra = (
@@ -553,18 +629,20 @@ def build_shield_id(p, d):
         "@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}\n"
         ".foil{animation:foil 6.5s ease-in-out infinite}\n"
         "@keyframes foil{0%{transform:translateX(-330px)}55%,100%{transform:translateX(370px)}}\n"
+        ".scan{animation:scan 3.4s ease-in-out infinite}\n"
+        "@keyframes scan{0%,100%{transform:translateY(0px);opacity:.85}50%{transform:translateY(164px);opacity:.35}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 620, p, "sid", "cyan", "red")
 
     tiles = [
-        (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"], "folder"),
-        (f"{facts.PRIVATE_COMMITS_TOTAL}+", "PROD COMMITS", p["gold"], "commit"),
-        (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", p["red"], "shield"),
-        (str(d["followers"]), "FOLLOWERS", p["green"], "user"),
+        (str(d["public_repos"]), "PUBLIC REPOS", p["cyan"]),
+        (f"{facts.PRIVATE_COMMITS_TOTAL}+", "PROD COMMITS", p["gold"]),
+        (str(len(facts.FLAGSHIPS)), "FLAGSHIP SYSTEMS", p["red"]),
+        (str(d["followers"]), "FOLLOWERS", p["green"]),
     ]
     tile_svgs = []
     tx = 420.0
-    for idx, (val, lbl, col, kind) in enumerate(tiles):
+    for idx, (val, lbl, col) in enumerate(tiles):
         delay = f"{0.45 + idx * 0.1:.2f}s"
         tile_svgs.append(
             f'<g class="fu" style="animation-delay:{delay}">'
@@ -578,7 +656,6 @@ def build_shield_id(p, d):
         )
         tx += 208.5
 
-    # Top Missions Bar Chart
     max_c = max(m["commits"] for m in facts.TOP_MISSIONS)
     bars = []
     by = 304
@@ -597,7 +674,6 @@ def build_shield_id(p, d):
         )
         by += 44
 
-    # Right Squad Roster Card
     squad_rows = []
     sy = 306
     for hero, domain, acc in [
@@ -617,10 +693,11 @@ def build_shield_id(p, d):
         sy += 42
 
     live_label = "LIVE &#183; GITHUB API" if d["live"] else "VERIFIED &#183; DEC 2026"
+    avatar_uri = f"data:image/jpeg;base64,{MEDIA['avatar_b64']}"
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 620" width="1280" height="620" '
-        f'role="img" aria-label="S.H.I.E.L.D. ID Card and Avengers Mission Dashboard">'
+        f'role="img" aria-label="S.H.I.E.L.D. ID Card with Real Photo and Avengers Mission Dashboard">'
         f'<title>S.H.I.E.L.D. Clearance Card &amp; Avengers Mission Dashboard</title>'
         f'<defs>{base_styles(extra)}{defs_shell}'
         f'<linearGradient id="strapG" x1="0" y1="0" x2="1" y2="0">'
@@ -634,7 +711,7 @@ def build_shield_id(p, d):
         f'<stop offset=".5" stop-color="#ffffff" stop-opacity=".22"/><stop offset=".6" stop-color="{p["gold"]}" stop-opacity=".14"/>'
         f'<stop offset="1" stop-color="{p["gold"]}" stop-opacity="0"/></linearGradient>'
         f'<clipPath id="idClip"><rect x="56" y="148" width="312" height="432" rx="20"/></clipPath>'
-        f'<clipPath id="photoClip"><rect x="132" y="206" width="160" height="162" rx="16"/></clipPath>'
+        f'<clipPath id="photoClip"><rect x="130" y="198" width="164" height="178" rx="16"/></clipPath>'
         f'<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">'
         f'<feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="{p["shadow_op"]}"/></filter>'
         f'</defs>'
@@ -661,31 +738,35 @@ def build_shield_id(p, d):
         f'<text class="jbb" x="918" y="274" font-size="10.5" fill="{p["muted"]}" letter-spacing="1.7">AVENGERS SQUAD ASSIGNMENTS</text>'
         f'{"".join(squad_rows)}'
         f'</g>'
-        # Swinging Lanyard ID Badge (Left)
+        # Swinging Lanyard ID Badge (Left) with Abhishek's REAL GitHub Profile Photo
         f'<g class="swing">'
-        # Lanyard strap + clip
         f'<path d="M188 -44 L198 134 L226 134 L236 -44 Z" fill="url(#strapG)"/>'
         f'<text class="jbb" x="212" y="64" font-size="8.5" fill="#ffd9a0" text-anchor="middle" letter-spacing="1.4" transform="rotate(-90 212 64)">STARK &#183; LEVEL 10</text>'
         f'<rect x="194" y="128" width="36" height="24" rx="6" fill="url(#metal)" stroke="#64748b" stroke-width="1.2"/>'
         f'<circle cx="212" cy="140" r="4" fill="#1e293b"/>'
-        # ID Card Body
         f'<g filter="url(#shadow)">'
-        f'<rect x="56" y="148" width="312" height="432" rx="20" fill="url(#idbg)" stroke="{p["cyan"]}" stroke-opacity=".55" stroke-width="1.5"/>'
+        f'<rect x="56" y="148" width="312" height="432" rx="20" fill="url(#idbg)" stroke="{p["cyan"]}" stroke-opacity=".6" stroke-width="1.6"/>'
         f'</g>'
         f'<g clip-path="url(#idClip)">'
-        f'<text class="jbb" x="78" y="182" font-size="9.5" fill="{p["cyan"]}" letter-spacing="1.8">S.H.I.E.L.D. / STARK ID</text>'
-        f'<text class="jbb" x="346" y="182" font-size="9.5" fill="{p["gold"]}" text-anchor="end">LVL-10</text>'
-        # Portrait Window
-        f'<rect x="132" y="206" width="160" height="162" rx="16" fill="#0d1220" stroke="{p["gold"]}" stroke-opacity=".5" stroke-width="1.4"/>'
-        f'<g clip-path="url(#photoClip)">{marvel_art.iron_man_hero(212, 290, scale=0.45, p=DARK)}</g>'
+        f'<text class="jbb" x="78" y="180" font-size="9.5" fill="#00e5ff" letter-spacing="1.8">S.H.I.E.L.D. / STARK ID</text>'
+        f'<text class="jbb" x="346" y="180" font-size="9.5" fill="#ffb52e" text-anchor="end">LVL-10</text>'
+        # Real GitHub Profile Photo inside Biometric Scanner Frame
+        f'<g clip-path="url(#photoClip)">'
+        f'<image x="130" y="198" width="164" height="178" href="{avatar_uri}" preserveAspectRatio="xMidYMid slice"/>'
+        f'<rect x="130" y="200" width="164" height="3" fill="#00e5ff" opacity="0.7" class="scan"/>'
+        f'</g>'
+        f'<rect x="130" y="198" width="164" height="178" rx="16" fill="none" stroke="#00e5ff" stroke-opacity=".75" stroke-width="1.6"/>'
+        # Corner reticles around photo
+        f'<path d="M138 214v-8h8M278 206h8v8M138 360v8h8M278 368h8v-8" fill="none" stroke="#ffb52e" stroke-width="2"/>'
+        # Mini verified green dot
+        f'<circle cx="282" cy="364" r="7" fill="#141824"/><circle cx="282" cy="364" r="4.5" fill="#2fd48a"/>'
         # Identity Text
-        f'<text class="sg" x="212" y="404" font-size="20" fill="#eef1f7" text-anchor="middle">Abhishek Kumar Sah</text>'
-        f'<text class="jb" x="212" y="426" font-size="12" fill="{p["cyan"]}" text-anchor="middle">@abhi5heksah</text>'
-        f'<rect x="86" y="444" width="252" height="28" rx="8" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".12"/>'
-        f'<text class="jbb" x="212" y="462" font-size="10.2" fill="#ffd23f" text-anchor="middle" letter-spacing="1.2">FULL STACK &amp; RN ARCHITECT</text>'
-        f'<text class="jb" x="212" y="496" font-size="11" fill="#94a3b8" text-anchor="middle">NERDITIA &#183; NOIDA, INDIA</text>'
-        f'<text class="jb" x="212" y="518" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT 16 &#183; EXPO 58 &#183; NESTJS &#183; PG</text>'
-        # Barcode + holographic sweep
+        f'<text class="sg" x="212" y="408" font-size="20" fill="#eef1f7" text-anchor="middle">Abhishek Kumar Sah</text>'
+        f'<text class="jb" x="212" y="430" font-size="12" fill="#00e5ff" text-anchor="middle">@abhi5heksah</text>'
+        f'<rect x="86" y="446" width="252" height="28" rx="8" fill="#ffffff" fill-opacity=".06" stroke="#ffffff" stroke-opacity=".14"/>'
+        f'<text class="jbb" x="212" y="464" font-size="10.2" fill="#ffd23f" text-anchor="middle" letter-spacing="1.2">FULL STACK &amp; RN ARCHITECT</text>'
+        f'<text class="jb" x="212" y="498" font-size="11" fill="#94a3b8" text-anchor="middle">NERDITIA &#183; NOIDA, INDIA</text>'
+        f'<text class="jb" x="212" y="520" font-size="10.5" fill="#cbd5e1" text-anchor="middle">NEXT 16 &#183; EXPO 58 &#183; NESTJS &#183; PG</text>'
         f'<rect x="96" y="538" width="232" height="18" rx="4" fill="#ffffff" fill-opacity=".08"/>'
         f'<path d="M110 542v10M116 542v10M124 542v10M130 542v10M142 542v10M150 542v10M162 542v10M170 542v10M184 542v10M194 542v10M208 542v10M220 542v10M232 542v10M244 542v10M256 542v10M268 542v10M280 542v10M294 542v10M306 542v10" stroke="#94a3b8" stroke-width="2"/>'
         f'<rect class="foil" x="56" y="148" width="140" height="432" fill="url(#foilG)"/>'
@@ -694,13 +775,12 @@ def build_shield_id(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 6. SQUAD DOMAIN RADAR & PRODUCTION ARCHITECTURE (1280 x 520)
+# 5. SQUAD DOMAIN RADAR & PRODUCTION ARCHITECTURE (1280 x 520)
 # ---------------------------------------------------------------------------
 def build_squad_domains(p):
     defs_shell, rect_shell = panel_shell(1280, 520, p, "sd", "blue", "green")
-    # 5-axis radar centered at (300, 290), radius 150
     rcx, rcy, rr = 300, 292, 146
-    scores = [0.96, 0.90, 0.92, 0.94, 0.88]  # FS, FE, BE, SEC, MOB
+    scores = [0.96, 0.90, 0.92, 0.94, 0.88]
     rings = []
     for frac in [0.25, 0.5, 0.75, 1.0]:
         pts = []
@@ -709,9 +789,7 @@ def build_squad_domains(p):
             pts.append(f"{rcx + rr*frac*math.cos(ang):.1f},{rcy + rr*frac*math.sin(ang):.1f}")
         rings.append(f'<polygon points="{" ".join(pts)}" fill="none" stroke="{p["border"]}" stroke-width="1.2"/>')
 
-    axes = []
-    poly_pts = []
-    labels = []
+    axes, poly_pts, labels = [], [], []
     for i, ((dom, hero, acc), sc) in enumerate(zip(facts.DOMAINS, scores)):
         ang = -math.pi / 2 + i * 2 * math.pi / 5
         ax = rcx + rr * math.cos(ang)
@@ -730,7 +808,6 @@ def build_squad_domains(p):
             f'<text class="jb" x="{lx:.1f}" y="{ly+14:.1f}" font-size="9.5" fill="{p["muted"]}" text-anchor="{anc}">{esc(dom.split(" ")[0].upper())}</text>'
         )
 
-    # Right side: 3-tier Stark Architecture schematic
     tiers = [
         ("LAYER 01 · CLIENTS & MEDIA", "IRON MAN & WANDA", "cyan",
          "Next.js 16 (React 19 Compiler) · Expo SDK 58 (42 RN screens) · Three.js R3F · Web Audio Synth"),
@@ -776,7 +853,7 @@ def build_squad_domains(p):
 
 
 # ---------------------------------------------------------------------------
-# 7. VERIFIED BENCHMARKS & TIME-STONE ROADMAP (1280 x 540)
+# 6. VERIFIED BENCHMARKS & TIME-STONE ROADMAP (1280 x 540)
 # ---------------------------------------------------------------------------
 def build_benchmarks_roadmap(p):
     defs_shell, rect_shell = panel_shell(1280, 540, p, "br", "green", "gold")
@@ -821,7 +898,7 @@ def build_benchmarks_roadmap(p):
         f'<title>Verified Benchmarks &amp; Doctor Strange Time-Stone Roadmap</title>'
         f'<defs>{base_styles()}{defs_shell}</defs>'
         f'{rect_shell}'
-        f'<g opacity=".12">{marvel_art.strange_mandala(1170, 90, r=68, p=p)}</g>'
+        f'<g opacity=".14">{marvel_art.strange_mandala(1170, 90, r=68, p=p)}</g>'
         f'<text class="jbb" x="48" y="54" font-size="12" fill="{p["green"]}" letter-spacing="2.1">// VERIFIED BENCHMARKS</text>'
         f'<text class="sg" x="48" y="92" font-size="25" fill="{p["ink"]}">Battle-Tested Metrics</text>'
         f'{"".join(b_cards)}'
@@ -833,10 +910,9 @@ def build_benchmarks_roadmap(p):
 
 
 # ---------------------------------------------------------------------------
-# 8. LIVE TELEMETRY, LANGUAGE MIX TREEMAP & JOURNEY TIMELINE (1280 x 560)
+# 7. LIVE TELEMETRY, LANGUAGE MIX TREEMAP & JOURNEY TIMELINE (1280 x 560)
 # ---------------------------------------------------------------------------
 def _squarify(sizes, x, y, dx, dy):
-    """Simple proportional slice-and-dice treemap for clean SVG blocks."""
     rects = []
     total = sum(s for _, s in sizes) or 1
     rem_x, rem_y, rem_dx, rem_dy = x, y, dx, dy
@@ -863,7 +939,6 @@ def _squarify(sizes, x, y, dx, dy):
 def build_telemetry(p, d):
     defs_shell, rect_shell = panel_shell(1280, 560, p, "tm", "cyan", "pink")
 
-    # Language Mix Treemap (Right top)
     items = sorted(d["lang_bytes"].items(), key=lambda kv: kv[1], reverse=True)[:7]
     total_b = sum(v for _, v in items) or 1
     rects = _squarify(items, 748, 114, 484, 198)
@@ -881,7 +956,6 @@ def build_telemetry(p, d):
                 f'<text class="jb" x="{rx+12:.1f}" y="{ry+43:.1f}" font-size="10.5" fill="{p["muted"]}">{pct:.1f}%</text>'
             )
 
-    # Top-Left: Live GitHub Telemetry Rows (3 live public + 3 flagship systems)
     tele_items = [
         next(f for f in facts.FLAGSHIPS if f["name"] == n)
         for n in (
@@ -898,7 +972,6 @@ def build_telemetry(p, d):
     for f in tele_items:
         name = f["name"]
         disp = f.get("display", name)
-        is_pub = not f.get("private") and not f.get("org")
         if d["accessible"].get(name):
             age = rel_age(d["lastcommit"].get(name))
             ci = d["ci"].get(name) or "ACTIVE"
@@ -916,7 +989,6 @@ def build_telemetry(p, d):
         )
         ty += 34
 
-    # Bottom: 2020–2026 Journey Timeline
     nodes = []
     nx = 104
     step = 178
@@ -953,7 +1025,7 @@ def build_telemetry(p, d):
 
 
 # ---------------------------------------------------------------------------
-# 9. ASSEMBLE THE SQUAD / LET'S CONNECT (1280 x 440) — Like Megha's connect.svg
+# 8. ASSEMBLE THE SQUAD / LET'S CONNECT (1280 x 440) — Real Animated Wanda Chaos
 # ---------------------------------------------------------------------------
 def build_connect(p):
     extra = (
@@ -961,6 +1033,17 @@ def build_connect(p):
         "@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}\n"
     )
     defs_shell, rect_shell = panel_shell(1280, 440, p, "cn", "pink", "gold")
+    cn_defs = (
+        f'<linearGradient id="kf" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<linearGradient id="kfb" x1="0" y1="0" x2="0" y2="1">'
+        f'<stop offset="0" stop-color="#000"/><stop offset=".10" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="kmL" maskUnits="userSpaceOnUse" x="28" y="40" width="520" height="360">'
+        f'<rect x="28" y="40" width="520" height="360" rx="18" fill="url(#kf)"/></mask>'
+        f'<mask id="kmB" maskUnits="userSpaceOnUse" x="28" y="40" width="520" height="360">'
+        f'<rect x="28" y="40" width="520" height="360" rx="18" fill="url(#kfb)"/></mask>'
+        f'<radialGradient id="cGlow1"><stop offset="0" stop-color="{p["red"]}" stop-opacity=".26"/><stop offset="1" stop-color="{p["red"]}" stop-opacity="0"/></radialGradient>'
+    )
 
     links = [
         ("Portfolio", "abhi5heksah.in", p["pink"]),
@@ -989,21 +1072,20 @@ def build_connect(p):
             f'</g>'
         )
 
+    wanda_anim = frame_sequence_svg(MEDIA["connect_wanda"], 28, 40, 520, 360)
+
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" '
         f'role="img" aria-label="Assemble the Squad — Lets Connect">'
         f'<title>Avengers Assemble — Let&#39;s Connect</title>'
-        f'<defs>{base_styles(extra)}{defs_shell}'
-        f'<radialGradient id="cGlow1"><stop offset="0" stop-color="{p["pink"]}" stop-opacity=".22"/><stop offset="1" stop-color="{p["pink"]}" stop-opacity="0"/></radialGradient>'
-        f'<radialGradient id="cGlow2"><stop offset="0" stop-color="{p["gold"]}" stop-opacity=".20"/><stop offset="1" stop-color="{p["gold"]}" stop-opacity="0"/></radialGradient>'
-        f'</defs>'
+        f'<defs>{base_styles(extra)}{defs_shell}{cn_defs}</defs>'
         f'{rect_shell}'
-        f'<circle cx="190" cy="220" r="170" fill="url(#cGlow1)" filter="url(#blur60)"/>'
-        f'<circle cx="400" cy="220" r="170" fill="url(#cGlow2)" filter="url(#blur60)"/>'
-        # Left Wanda + Doctor Strange Cosmic Portal Scene
-        f'<g class="float">{marvel_art.wanda_chaos(186, 224, scale=1.55, p=p)}</g>'
-        f'<g class="float" style="animation-delay:1.2s">{marvel_art.strange_mandala(408, 224, r=92, p=p)}</g>'
-        f'<text class="jb" x="296" y="388" font-size="10.5" fill="{p["muted"]}" text-anchor="middle" letter-spacing="1.8">WANDA &#183; CHAOS UI &amp; STRANGE &#183; AI PORTAL</text>'
+        f'<circle cx="288" cy="220" r="210" fill="url(#cGlow1)" filter="url(#blur60)"/>'
+        # Left Real Animated Scarlet Witch Chaos Magic + Eldritch Mandala Ring
+        f'<g mask="url(#kmL)"><g mask="url(#kmB)">{wanda_anim}</g></g>'
+        f'<g opacity=".36">{marvel_art.strange_mandala(288, 220, r=154, p=p)}</g>'
+        f'<rect x="46" y="56" width="186" height="26" rx="13" fill="#0b0d13" fill-opacity=".75" stroke="{p["pink"]}" stroke-opacity=".5"/>'
+        f'<text class="jbb" x="139" y="73" font-size="9.5" fill="{p["pink"]}" text-anchor="middle" letter-spacing="1.2">WANDA &#183; CHAOS PORTAL</text>'
         # Right Connect Cards
         f'<text class="jbb" x="610" y="58" font-size="12" fill="{p["pink"]}" letter-spacing="2.1">// ASSEMBLE THE SQUAD</text>'
         f'<text class="sg" x="610" y="98" font-size="28" fill="{p["ink"]}">Let&#39;s build something legendary</text>'
@@ -1018,7 +1100,6 @@ def main():
     d = gather()
     panels = {
         "hero": lambda p: build_hero(p, d),
-        "divider-squad": lambda p: build_divider(p),
         "avengers-protocol": lambda p: build_protocol(p, d),
         "arsenal-stack": lambda p: build_arsenal(p),
         "shield-id": lambda p: build_shield_id(p, d),
