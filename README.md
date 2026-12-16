@@ -68,8 +68,8 @@ education: B.Tech in Computer Science & Engineering, Gandhi Engineering College 
 focus: Multi-Portal Next.js · Expo React Native · PostgreSQL Concurrency · Zero-Plaintext Crypto
 ```
 
-- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_portfolio`).
-- 🛡️ **Zero-Plaintext & Concurrency:** AES-256-GCM (AAD) envelope encryption, HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusions, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, and self-hosted MinIO S3.
+- 🚀 **Production Output:** **282+ verified commits** across **6 flagship web & mobile systems** (`Ek Jyot Web & Mobile`, `DailyEarn`, `ArogyaDesk`, `Safar-e-90s`, `abhisheksah_portfolio`) + published npm package [`@abhi5heksah/snoweffect`](https://www.npmjs.com/package/@abhi5heksah/snoweffect).
+- 🛡️ **Zero-Plaintext, Concurrency & Compliance:** AES-256-GCM (AAD) envelope encryption, HMAC-SHA256 blind indexing, UIDAI Verhoeff $D_5$, RFC 6238 TOTP 2FA, PostgreSQL `btree_gist` exclusions, `SELECT ... FOR UPDATE`, PayU SHA-512 double-entry ledgers, self-hosted MinIO S3, and [**DPDP Act, 2023 Certified (90% · Dec 2026)**](https://drive.google.com/file/d/16DZGMS0e73_7CzRjUmMN3LeKNXuy4j2p/view).
 - 🧭 **Explore Docs:** [Projects Deep-Dive](./PROJECTS.md) · [Skills Matrix](./SKILLS.md) · [Roadmap](./ROADMAP.md) · [Certifications](./CERTIFICATIONS.md) · [Writing](./BLOG.md) · [Open Source](./OPEN_SOURCE.md) · [FAQs](./FAQS.md) · [Contact](./CONTACT.md)
 
 ---

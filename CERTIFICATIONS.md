@@ -4,11 +4,17 @@
 
 ## 🏆 Certifications
 
-### 1. Web Development Certification
+### 1. Digital Personal Data Protection Act, 2023 (DPDP Act) Certification
+- **Issuer:** [DPDPA.com](https://www.dpdpa.com) (`07 December 2026`)
+- **Score:** **90%** *(Passing threshold: 85%)*
+- **Credential:** [View Certificate](https://drive.google.com/file/d/16DZGMS0e73_7CzRjUmMN3LeKNXuy4j2p/view)
+- **Details:** Passed the certification course & examination covering India's Digital Personal Data Protection Act, 2023 — data fiduciary obligations, consent management, data principal rights (access, correction, erasure), and security safeguards directly applied in `ArogyaDesk` (DPDP export & erasure, zero-PHI logging) and `DailyEarn` (zero-plaintext AES-256-GCM KYC).
+
+### 2. Web Development Certification
 - **Issuer:** Internshala (2024)
 - **Details:** Completed comprehensive MERN Stack (MongoDB, Express.js, React.js, Node.js) training covering full-stack web apps, REST APIs, and responsive UI engineering.
 
-### 2. SQL Certification
+### 3. SQL Certification
 - **Issuer:** HackerRank (2024)
 - **Details:** Verified proficiency in relational schema design, complex joins, aggregations, and query optimization.
 
