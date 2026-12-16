@@ -1069,6 +1069,7 @@ def build_shield_id(p, d):
         "abhisheksah_portfolio": "abhisheksah_portfolio",
         "DailyEarn": "Dailyearn_web",
         "Ek Jyot Mobile": "Ek_Jyot_Mobile",
+        "@abhi5heksah/snoweffect": "snoweffect",
     }
     missions = []
     for m in facts.TOP_MISSIONS:
@@ -1078,24 +1079,24 @@ def build_shield_id(p, d):
 
     max_c = max(m["commits"] for m in missions)
     bars = []
-    by = 304
+    by = 298
     for idx, m in enumerate(missions):
         col = p[m["accent"]]
-        bw = (m["commits"] / max_c) * 190.0
-        dur = f"{1.2 + idx * 0.15:.2f}s"
+        bw = max(14.0, (m["commits"] / max_c) * 190.0)
+        dur = f"{1.2 + idx * 0.14:.2f}s"
         bars.append(
-            f'<text class="jb" x="442" y="{by}" font-size="11.5" fill="{p["ink"]}">{esc(m["name"])}</text>'
-            f'<text class="jb" x="442" y="{by+13}" font-size="9.2" fill="{p["muted"]}">{esc(m["hero"])} &#183; {esc(m["note"])}</text>'
-            f'<rect x="618" y="{by-9}" width="190" height="14" rx="7" fill="{p["bar_bg"]}"/>'
-            f'<rect x="618" y="{by-9}" width="{bw:.1f}" height="14" rx="7" fill="{col}">'
+            f'<text class="jb" x="442" y="{by}" font-size="11.2" fill="{p["ink"]}">{esc(m["name"])}</text>'
+            f'<text class="jb" x="442" y="{by+12}" font-size="9" fill="{p["muted"]}">{esc(m["hero"])} &#183; {esc(m["note"])}</text>'
+            f'<rect x="618" y="{by-9}" width="190" height="13" rx="6.5" fill="{p["bar_bg"]}"/>'
+            f'<rect x="618" y="{by-9}" width="{bw:.1f}" height="13" rx="6.5" fill="{col}">'
             f'<animate attributeName="width" values="0;{bw:.1f}" dur="{dur}" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/>'
             f'</rect>'
-            f'<text class="jbb" x="{626 + bw:.1f}" y="{by+2}" font-size="11.5" fill="{p["ink"]}">{m["commits"]}</text>'
+            f'<text class="jbb" x="{626 + bw:.1f}" y="{by+1}" font-size="11" fill="{p["ink"]}">{m["commits"]}</text>'
         )
-        by += 44
+        by += 37
 
     squad_rows = []
-    sy = 306
+    sy = 304
     for hero, domain, acc in [
         ("Iron Man", "Ek Jyot · Full Stack", "cyan"),
         ("Wanda", "Safar-e-90s · Audio UI", "pink"),
@@ -1103,14 +1104,15 @@ def build_shield_id(p, d):
         ("Dr. Strange", "3D Portfolio · Groq AI", "gold"),
         ("Capt. America", "DailyEarn · AES-GCM", "red"),
         ("Rocket", "Ek Jyot Mobile · Expo", "orange"),
+        ("Thor", "@abhi5heksah/snoweffect · npm", "blue"),
     ]:
         col = p[acc]
         squad_rows.append(
             f'<circle cx="922" cy="{sy-4}" r="4.5" fill="{col}"/>'
-            f'<text class="jbb" x="936" y="{sy}" font-size="11.5" fill="{p["ink"]}">{esc(hero)}</text>'
-            f'<text class="jb" x="1220" y="{sy}" font-size="10.5" fill="{p["muted"]}" text-anchor="end">{esc(domain)}</text>'
+            f'<text class="jbb" x="936" y="{sy}" font-size="11.2" fill="{p["ink"]}">{esc(hero)}</text>'
+            f'<text class="jb" x="1220" y="{sy}" font-size="10.2" fill="{p["muted"]}" text-anchor="end">{esc(domain)}</text>'
         )
-        sy += 42
+        sy += 37
 
     live_label = f"LIVE &#183; {NOW.strftime('%b %d, %Y').upper()}" if d["live"] else "VERIFIED &#183; DEC 2026"
     avatar_uri = f"data:image/jpeg;base64,{MEDIA['avatar_b64']}"

@@ -238,6 +238,7 @@ TOP_MISSIONS = [
     dict(name="abhisheksah_portfolio", hero="Dr. Strange", commits=43, accent="gold", note="R3F 3D · Groq AI"),
     dict(name="DailyEarn", hero="Capt. America", commits=33, accent="red", note="AES-256-GCM · OCR KYC"),
     dict(name="Ek Jyot Mobile", hero="Rocket", commits=20, accent="orange", note="Expo · 42 screens"),
+    dict(name="@abhi5heksah/snoweffect", hero="Thor", commits=3, accent="blue", note="npm OSS · Zero-Dep Canvas"),
 ]
 
 # ---------------------------------------------------------------------------
